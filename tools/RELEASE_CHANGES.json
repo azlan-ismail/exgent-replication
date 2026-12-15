@@ -32,7 +32,7 @@
   },
   "README.md": {
    "original_sha256": "8322ae3d9145d00302317bfdf71fb9ab7bbf989eb313be28dda13207d276680a",
-   "release_sha256": "1fa675a491139b7717133a8606b86d19acd7185a7246f5d16aaa385c2789912f",
+   "release_sha256": "b860beb30748ee284592995ebcdda697f77ef023b7f9741230e04c1f42f90d4a",
    "reason": "rewritten for the public release"
   },
   "THIRD_PARTY.md": {

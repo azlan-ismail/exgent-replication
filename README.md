@@ -4,6 +4,8 @@ This is the replication package for the paper *ExGenT: Trait-Aware Transformatio
 
 The package holds the generator, the abstraction specifications, every generated PRISM model and property file, the experiment and reference scripts, and the recorded results and logs. The TCOF framework and the AFCEns application are not included; a script downloads them (see [Third-party sources](#third-party-sources)).
 
+**Which generator to use:** use [`exgent/`](exgent/README.md), the generator the paper describes. `exgent-v2/` is the earlier generator that lets several states of a `StateOr` be active at once; it is kept only for the RQ1 comparison of the two readings and because validation scripts and recorded hashes refer to its files.
+
 ## Quick check (about 5 minutes)
 
 Requirements: Linux x86-64, Python 3.12 with the packages in `validation/stage4/requirements.txt`, and git. The PRISM step also needs Java 17 and PRISM 4.9.
