@@ -1,0 +1,245 @@
+{
+  "spec": "/workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation/nominal/spec.json",
+  "mode": "aware",
+  "encoding": "product",
+  "target": "dtmc",
+  "overrides": {},
+  "coverage": [{
+      "note": "[PatrolMirror, ChargingMirror, IdleMirror]",
+      "name": "FarmMode",
+      "status": "extracted",
+      "construct": "Enumeration"
+    }, {
+      "note": "atomic",
+      "name": "Drone.Patrol",
+      "status": "extracted",
+      "construct": "State"
+    }, {
+      "note": "atomic",
+      "name": "Drone.Charging",
+      "status": "extracted",
+      "construct": "State"
+    }, {
+      "note": "atomic",
+      "name": "Drone.Idle",
+      "status": "extracted",
+      "construct": "State"
+    }, {
+      "note": "StateOr[Patrol, Charging, Idle]",
+      "name": "Drone.Operational",
+      "status": "extracted",
+      "construct": "State"
+    }, {
+      "note": "enum FarmMode, init IdleMirror",
+      "name": "Drone.mode",
+      "status": "extracted",
+      "construct": "Knowledge"
+    }, {
+      "note": "Operational && (Patrol -> (mode == PatrolMirror)) && (Charging <-> (lowBattery || recharging))",
+      "name": "Drone",
+      "status": "extracted",
+      "construct": "Constraint"
+    }, {
+      "note": "states.sum(s => if (s == Patrol) 1 else 0)",
+      "name": "Drone",
+      "status": "extracted",
+      "construct": "Utility"
+    }, {
+      "note": "2 rules, default IdleMirror",
+      "name": "Drone.mode",
+      "status": "extracted",
+      "construct": "SyncFields"
+    }, {
+      "note": "imperative actuation code: effects supplied by the abstraction spec",
+      "name": "Drone.actuation",
+      "status": "abstracted",
+      "construct": "Block"
+    }, {
+      "note": "no states: acts only as ensemble initiator; no CTMC module",
+      "name": "Station",
+      "status": "initiator",
+      "construct": "Component"
+    }, {
+      "note": "role drones:Drone [1..1], eligibility `mode != ChargingMirror && battery > 0`, utility priority, effect mode := PatrolMirror, initiator Station",
+      "name": "PatrolTeam",
+      "status": "modelled",
+      "construct": "Ensemble"
+    }, {
+      "note": "root ensemble constraint `true` holds by construction (one team instance; one knowledge value per member)",
+      "name": "Coordination",
+      "status": "discharged",
+      "construct": "Ensemble"
+    }, {
+      "note": "`battery == 0`",
+      "name": "Drone.lowBattery",
+      "status": "abstracted",
+      "construct": "Predicate"
+    }, {
+      "note": "`mode == ChargingMirror && battery < BMAX`",
+      "name": "Drone.recharging",
+      "status": "abstracted",
+      "construct": "Predicate"
+    }, {
+      "note": "timing via Map2DTrait",
+      "name": "Drone.flyToField",
+      "status": "abstracted",
+      "construct": "Action"
+    }, {
+      "note": "timing via Map2DTrait",
+      "name": "Drone.returnToCharger",
+      "status": "abstracted",
+      "construct": "Action"
+    }, {
+      "note": "timing via core",
+      "name": "Drone.patrolEnergy",
+      "status": "abstracted",
+      "construct": "Action"
+    }, {
+      "note": "timing via core",
+      "name": "Drone.charge",
+      "status": "abstracted",
+      "construct": "Action"
+    }, {
+      "note": "opaque Int; represented only through abstraction predicates/variables",
+      "name": "Drone.id",
+      "status": "abstracted-away",
+      "construct": "Knowledge"
+    }, {
+      "note": "finite abstraction (int)",
+      "name": "Environment.birds",
+      "status": "abstracted",
+      "construct": "Knowledge"
+    }, {
+      "note": "finite abstraction (int)",
+      "name": "Environment.damage",
+      "status": "abstracted",
+      "construct": "Knowledge"
+    }, {
+      "note": "timing via core",
+      "name": "Environment.arrival",
+      "status": "abstracted",
+      "construct": "Action"
+    }, {
+      "note": "timing via core",
+      "name": "Environment.repel",
+      "status": "abstracted",
+      "construct": "Action"
+    }, {
+      "note": "timing via core",
+      "name": "Environment.cropDamage",
+      "status": "abstracted",
+      "construct": "Action"
+    }, {
+      "note": "priority `100 + proximity(loc, Field)` via Map2DTrait",
+      "name": "PatrolTeam.priority",
+      "status": "abstracted",
+      "construct": "EnsembleUtility"
+    }],
+  "resolution": {
+    "Drone": {
+      "atoms": ["(mode == PatrolMirror)", "lowBattery", "recharging"],
+      "tieBreak": "max utility, then fewest states, then smallest state bitmask (declaration order)",
+      "rows": [{
+          "atoms": {
+            "(mode == PatrolMirror)": false,
+            "lowBattery": false,
+            "recharging": false
+          },
+          "selected": ["Idle"],
+          "mode": "IdleMirror"
+        }, {
+          "atoms": {
+            "(mode == PatrolMirror)": true,
+            "lowBattery": false,
+            "recharging": false
+          },
+          "selected": ["Patrol"],
+          "mode": "PatrolMirror"
+        }, {
+          "atoms": {
+            "(mode == PatrolMirror)": false,
+            "lowBattery": true,
+            "recharging": false
+          },
+          "selected": ["Charging"],
+          "mode": "ChargingMirror"
+        }, {
+          "atoms": {
+            "(mode == PatrolMirror)": true,
+            "lowBattery": true,
+            "recharging": false
+          },
+          "selected": ["Charging"],
+          "mode": "ChargingMirror"
+        }, {
+          "atoms": {
+            "(mode == PatrolMirror)": false,
+            "lowBattery": false,
+            "recharging": true
+          },
+          "selected": ["Charging"],
+          "mode": "ChargingMirror"
+        }, {
+          "atoms": {
+            "(mode == PatrolMirror)": true,
+            "lowBattery": false,
+            "recharging": true
+          },
+          "selected": ["Charging"],
+          "mode": "ChargingMirror"
+        }, {
+          "atoms": {
+            "(mode == PatrolMirror)": false,
+            "lowBattery": true,
+            "recharging": true
+          },
+          "selected": ["Charging"],
+          "mode": "ChargingMirror"
+        }, {
+          "atoms": {
+            "(mode == PatrolMirror)": true,
+            "lowBattery": true,
+            "recharging": true
+          },
+          "selected": ["Charging"],
+          "mode": "ChargingMirror"
+        }]
+    }
+  },
+  "traitFacts": {
+    "Map2DTrait.shortestPaths": {
+      "Home": {
+        "Home": 0,
+        "Field": 2,
+        "Charger": 1
+      },
+      "Field": {
+        "Home": 2,
+        "Field": 0,
+        "Charger": 1
+      },
+      "Charger": {
+        "Home": 1,
+        "Field": 1,
+        "Charger": 0
+      }
+    }
+  },
+  "targetSize": {
+    "modules": 9,
+    "variables": 11,
+    "commands": 27,
+    "formulas": 30,
+    "traceLinks": 52
+  },
+  "countingConfigurations": {},
+  "timing": {
+    "extract_ms": 90.014945,
+    "rules_ms": 35.920835,
+    "encode_ms": 53.76371,
+    "write_ms": 3.450519,
+    "transformation_total_ms": 183.150009
+  },
+  "warnings": [],
+  "errors": []
+}

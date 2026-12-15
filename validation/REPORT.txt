@@ -1,0 +1,59 @@
+ExGenT Stage 1 experiment report
+3 November 2026
+
+Outcome: experiment infrastructure is working. Baseline results were reproduced where reported below, and runtime-core tests exposed a state-composition mismatch. A separate corrected variant passed the targeted resolution tests.
+
+1. Fixed baselines and build qualification
+ExGenT baseline: 46e10b88c1ec7167be101cf0d39ee0fd37875950.
+TCOF core: a1ac8c824545768c5f4d87919659b91625b152f1.
+PRISM 4.9, Java 17, Eclipse compiler 3.38.0, EMF 2.10.0. TCOF compiled using Scala 2.12.20 and Choco 4.0.0. The original build requests Scala 2.12.0. One alternate Utils pretty-printing compilation unit disambiguates String.lines on Java 17; core solver, state, ensemble and action code is unchanged.
+Private repository direct clone was unavailable; the GitHub connection retrieved pinned text files. The complete upstream TCOF public repository was cloned for runtime-core compilation. SHA-256 tool dependencies and input-source hashes are included. GitHub main was not changed.
+
+2. Completed tests
+TCOF selection versus exhaustive subset oracle: 190/190 cases passed. Cases cover sizes 1-7, eligibility masks, ties, positive/zero/negative additive utilities and optional single-ensemble selection. These are constructed semantic tests, not independent application subjects.
+Rank-only top-M policy: 33 cases were not utility-optimal under these broader conditions. These are counterexamples to an unrestricted top-M equivalence claim, not evidence of a TCOF solver fault. The existing application fragment may satisfy stronger restrictions; these must be stated and checked.
+Two-round persistence probe: selected members changed from {0,1,2} to {1,2,3}; each selected set had size 3, while retained effects after round 2 belonged to {0,1,2,3}. This is a deliberately constructed set-only actuation example using TCOF core, not a full execution of ProtectScenario.
+Resolution comparison: original atomic-state selections matched 20/24 runtime valuations; original write-back values matched 23/24. Corrected selections and write-back both matched 24/24.
+Generated DTMC first-step assignment distributions: all 15 configurations passed the binomial oracle at tolerance 1e-12. N in {1,2,3,4,6}, delivery p in {0.25,0.5,1}, initially tied idle agents, frozen movement/environment. This validates only that specific initial-step policy.
+Product/counting CTMCs: four scenario/mode comparisons completed; largest absolute property-value difference 1.90496507457e-11. This numerical check is not a lumpability proof.
+Baseline DTMC reproduction: 56/56 committed property values have successful newly executed counterparts. Largest absolute difference 9.94759830064e-14. All successful reruns have matching state counts: True.
+Large free-flow N=3 initial sparse attempt: timeout; remaining-properties attempt: ok; all five completed across attempts: True. Completed individual property results are retained even where a later property timed out. See both logs; no missing result is filled using committed values.
+Local component lifecycle probe: sensing -> constraint construction/resolution -> ensemble-resolution action -> actuation. This does not determine the global ordering between station and brigade processes or message-delivery latency.
+
+Corrected product/counting maximum difference: 1.90496507457e-11.
+
+3. Confirmed semantic discrepancy and correction
+The pinned StateSetOr.scala enforces exactly one selected child when its parent is selected. ExGenT used inclusive OR, permitting multiple active children. Its Python reference simulators shared that interpretation. Upstream TECHNICAL.md says at least one child, so the executable implementation and prose documentation differ. The correction targets the pinned implementation; a language-wide semantic contract still requires clarification.
+Fire: for mirror=Protecting and either refilling-at-refuge or tank-empty, the original model selected Protecting and Refilling together. The runtime selected Refilling only. The write-back priority masked this mismatch in three cases.
+Home: mirror=Heating, comfortable=false, occupied=false, tooCold=true produced Heating+Eco in the original model and Heating write-back; the runtime selected Eco and wrote back Eco.
+The isolated patch rejects invalid flat-group selections before utility maximisation. StateAnd flat groups are constrained to all or none. Nested, unknown and empty composite groups fail explicitly in this experimental variant. The targeted runtime differential suite validates the two existing StateOr applications; it is not broad validation of every StateAnd/nested construct.
+Both reference simulators were corrected to require a singleton selection in their Operational StateOr. No baseline code or baseline results were overwritten.
+
+4. Corrected exploratory results (3000 simulator runs/configuration)
+case,N,property,model,simulator,95% CI,absolute error
+home,2,SH1,0.000000,0.000000,[0.000000;0.001279],0.000000
+home,2,SH2,26.694359,26.496667,[26.445053;26.548280],0.197692
+home,2,SH3,4.632283,4.562333,[4.524511;4.600156],0.069950
+home,2,SH4,0.686254,0.678333,[0.661399;0.694812],0.007920
+home,3,SH1,0.998801,0.962000,[0.954546;0.968272],0.036801
+home,3,SH2,39.525814,39.353833,[39.291521;39.416146],0.171981
+home,3,SH3,8.329318,8.157333,[8.109557;8.205109],0.171985
+home,3,SH4,0.110053,0.187000,[0.173451;0.201350],0.076947
+fire,2,FB1,0.000000,0.000000,[0.000000;0.001279],0.000000
+fire,2,FB2,1.000000,1.000000,[0.998721;1.000000],0.000000
+fire,2,FB3,39.771234,38.676000,[38.240522;39.111478],1.095234
+fire,2,FB4,0.562500,0.562667,[0.544847;0.580327],0.000167
+fire,2,FB5,0.000000,0.000000,[0.000000;0.001279],0.000000
+
+Home N=3 comfort probability remains discrepant: model approximately 0.110 versus simulator approximately 0.187. The corrected transformation is not yet validated against the full application runtime. No general accuracy or semantic-preservation claim follows from these numbers.
+Before/after simulator values are not paired causal comparisons: changing the admissible state sets changes random-number consumption even with the same seed. Confidence intervals measure Monte Carlo uncertainty, not abstraction error.
+
+5. Resource limitation and reproduction protocol
+The original explicit-engine fire N=3 free-flow attempt ran for over 600 seconds and reached roughly 5.5 GB resident memory. The original runner was interrupted through session control. This was an operational intervention after observing resource cost, not a prespecified benchmark timeout. The model was retried with the sparse engine; other remaining DTMC configurations also used sparse checking. These runs must not be used as clean cross-engine timing comparisons.
+The delivered default runner uses a documented 600-second per-model limit for sparse DTMCs, writes each status and result incrementally, and preserves failures. The longer original runner is retained for optional replication.
+
+6. Reproduction and evidence
+Read validation/README.txt. Run python validation/bootstrap.py and python validation/run_stage1.py from the package root. Dependency downloads are checksummed. Raw CSVs, JSON, PRISM models, reports, trace links, logs, input cases, runtime probe sources and the isolated code patch are included.
+Pinned implementation source: https://github.com/d3scomp/tcof/blob/a1ac8c824545768c5f4d87919659b91625b152f1/src/main/scala/tcof/StateSetOr.scala
+ExGenT source: exgent-v2/ in this repository
+The evidence identifies and repairs a mismatch in the reading of StateOr.

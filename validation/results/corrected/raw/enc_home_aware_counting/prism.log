@@ -1,0 +1,148 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 18:27:12 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=5g
+Command line: prism -javamaxmem 5g /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/enc_home_aware_counting/model.sm /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/enc_home_aware_counting/model.props
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/enc_home_aware_counting/model.sm"...
+
+Type:        CTMC
+Modules:     Heater_counts
+Variables:   n_Heater_0 n_Heater_1 n_Heater_2 n_Heater_3 n_Heater_4 n_Heater_5 n_Heater_6 n_Heater_7 n_Heater_8 n_Heater_9 n_Heater_10 n_Heater_11 n_Heater_12 n_Heater_13 n_Heater_14 n_Heater_15 n_Heater_16 n_Heater_17 n_Heater_18 n_Heater_19 n_Heater_20 n_Heater_21 n_Heater_22 n_Heater_23
+Labels:      "over_budget" "all_comfortable"
+Rewards:     "energy" "discomfort"
+
+Parsing properties file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/enc_home_aware_counting/model.props"...
+
+4 properties:
+(1) P=? [ F<=24 "over_budget" ]
+(2) R{"energy"}=? [ C<=24 ]
+(3) R{"discomfort"}=? [ C<=24 ]
+(4) P=? [ F<=8 "all_comfortable" ]
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=24 "over_budget" ]
+
+Building model (engine:symbolic)...
+
+Computing reachable states...
+
+Reachability (BFS): 19 iterations in 0.02 seconds (average 0.001053, setup 0.00)
+
+Time for model construction: 0.085 seconds.
+
+Type:        CTMC
+States:      2024 (1 initial)
+Transitions: 13893
+
+Rate matrix: 9440 nodes (37 terminal), 13893 minterms, vars: 48r/48c
+
+Computing probabilities...
+Engine: Hybrid
+
+Number of non-absorbing states: 1904 of 2024 (94.1%)
+
+Building hybrid MTBDD matrix... [levels=48, nodes=10106] [473.7 KB]
+Adding explicit sparse matrices... [levels=48, num=1, compact] [53.8 KB]
+Creating vector for diagonals... [dist=880, compact] [10.8 KB]
+Allocating iteration vectors... [3 x 15.8 KB]
+TOTAL: [585.8 KB]
+
+Uniformisation: q.t = 12.821400 x 24.000000 = 307.713600
+Fox-Glynn: left = 0, right = 405
+
+Starting iterations...
+
+Iterative method: 405 iterations in 0.03 seconds (average 0.000025, setup 0.02)
+
+Value in the initial state: 0.9533454254812114
+
+Time for model checking: 0.035 seconds.
+
+Result: 0.9533454254812114
+
+---------------------------------------------------------------------
+
+Model checking: R{"energy"}=? [ C<=24 ]
+
+Computing rewards...
+Engine: Hybrid
+
+Building hybrid MTBDD matrix... [levels=48, nodes=9440] [442.5 KB]
+Adding explicit sparse matrices... [levels=48, num=1, compact] [56.5 KB]
+Creating vector for diagonals... [dist=932, compact] [11.2 KB]
+Allocating iteration vectors... [3 x 15.8 KB]
+TOTAL: [557.7 KB]
+
+Uniformisation: q.t = 12.821400 x 24.000000 = 307.713600
+Fox-Glynn: left = 0, right = 405
+
+Starting iterations...
+
+Iterative method: 405 iterations in 0.02 seconds (average 0.000025, setup 0.01)
+
+Value in the initial state: 37.84974713626487
+
+Time for model checking: 0.025 seconds.
+
+Result: 37.84974713626487
+
+---------------------------------------------------------------------
+
+Model checking: R{"discomfort"}=? [ C<=24 ]
+
+Computing rewards...
+Engine: Hybrid
+
+Building hybrid MTBDD matrix... [levels=48, nodes=9440] [442.5 KB]
+Adding explicit sparse matrices... [levels=48, num=1, compact] [56.5 KB]
+Creating vector for diagonals... [dist=932, compact] [11.2 KB]
+Allocating iteration vectors... [3 x 15.8 KB]
+TOTAL: [557.7 KB]
+
+Uniformisation: q.t = 12.821400 x 24.000000 = 307.713600
+Fox-Glynn: left = 0, right = 405
+
+Starting iterations...
+
+Iterative method: 405 iterations in 0.02 seconds (average 0.000025, setup 0.01)
+
+Value in the initial state: 12.230096551546975
+
+Time for model checking: 0.025 seconds.
+
+Result: 12.230096551546975
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=8 "all_comfortable" ]
+
+Computing probabilities...
+Engine: Hybrid
+
+Number of non-absorbing states: 1804 of 2024 (89.1%)
+
+Building hybrid MTBDD matrix... [levels=48, nodes=9694] [454.4 KB]
+Adding explicit sparse matrices... [levels=48, num=1, compact] [51.3 KB]
+Creating vector for diagonals... [dist=886, compact] [10.9 KB]
+Allocating iteration vectors... [3 x 15.8 KB]
+TOTAL: [564.1 KB]
+
+Uniformisation: q.t = 12.821400 x 8.000000 = 102.571200
+Fox-Glynn: left = 0, right = 160
+
+Starting iterations...
+
+Iterative method: 160 iterations in 0.02 seconds (average 0.000063, setup 0.01)
+
+Value in the initial state: 0.2675573556170471
+
+Time for model checking: 0.019 seconds.
+
+Result: 0.2675573556170471
+
+Picked up JAVA_TOOL_OPTIONS: 

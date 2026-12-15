@@ -1,0 +1,7 @@
+{
+  "tcof_commit": "a1ac8c824545768c5f4d87919659b91625b152f1",
+  "original_application_matches_repository_ignoring_trailing_whitespace": true,
+  "upstream_application_sha256": "ddadd66b4312613112ec94a30607fd7ee53892508b6674d77755d7ee7bea405e",
+  "adapter_sha256": "34f78610568b1f0056d44dfd9063528c306ac092a49deae4d05427a066700d1e",
+  "compatibility": "Scala 2.12.20, Java17; Stage1 Utils String.lines disambiguation only; original scenario/solver/codec unmodified"
+}

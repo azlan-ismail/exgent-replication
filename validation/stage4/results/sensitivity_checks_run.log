@@ -1,0 +1,1 @@
+{'configurations': 324, 'runs_per_configuration': 40, 'outcome_checks': 51840, 'max_difference': 0, 'oracle': 'scalar exhaustive feasible-subset optimisation with independent state updates'}

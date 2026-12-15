@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="ASCII"?>
+<prismctmc:PrismModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:prismctmc="http://exgent/prismctmc" name="FireBrigade" encoding="counting" mode="trait-aware">
+  <constants name="N" type="int" value="3"/>
+  <constants name="XMAX" type="int" value="100"/>
+  <constants name="X0" type="int" value="30"/>
+  <constants name="G_c" type="double" value="4.5"/>
+  <constants name="SIGMA" type="double" value="1.5"/>
+  <constants name="E_c" type="int" value="4"/>
+  <constants name="WCAP" type="int" value="16"/>
+  <constants name="WUSE" type="int" value="1"/>
+  <constants name="REFILL" type="int" value="4"/>
+  <constants name="SPEED" type="int" value="4"/>
+  <constants name="TRAFFIC" type="double" value="0.8"/>
+  <constants name="PMSG" type="double" value="0.5"/>
+  <constants name="TIES" type="int" value="1"/>
+  <constants name="L" type="int" value="21"/>
+  <constants name="W_c" type="int" value="16"/>
+  <constants name="KT" type="int" value="8"/>
+  <constants name="PERIOD" type="int" value="1"/>
+  <constants name="SYNC_RATE" type="int" value="2"/>
+  <constants name="DEFAULT_RATE" type="int" value="1"/>
+  <constants name="ProtectingMirror" type="int" value="0"/>
+  <constants name="RefillingMirror" type="int" value="1"/>
+  <constants name="IdleMirror" type="int" value="2"/>
+  <constants name="Station" type="int" value="0"/>
+  <constants name="Fire" type="int" value="1"/>
+  <constants name="Refuge" type="int" value="2"/>
+  <formulas name="burning" expr="((fire > 0) &amp; (fire &lt; 21))"/>
+  <modules name="Environment">
+    <variables name="fire" type="int" high="21" init="6"/>
+    <commands action="fireGrow" guard="((burning &amp; !(((fire = 0) | (fire = L)))) &amp; (((max(0, (4.5 - (4 * (((((((((((((((n_FireBrigade_9 + n_FireBrigade_10) + n_FireBrigade_11) + n_FireBrigade_12) + n_FireBrigade_13) + n_FireBrigade_14) + n_FireBrigade_15) + n_FireBrigade_16) + n_FireBrigade_17) + n_FireBrigade_18) + n_FireBrigade_19) + n_FireBrigade_20) + n_FireBrigade_21) + n_FireBrigade_22) + n_FireBrigade_23) + n_FireBrigade_24)))) * 20) / 100) > 0))" rate="((max(0, (4.5 - (4 * (((((((((((((((n_FireBrigade_9 + n_FireBrigade_10) + n_FireBrigade_11) + n_FireBrigade_12) + n_FireBrigade_13) + n_FireBrigade_14) + n_FireBrigade_15) + n_FireBrigade_16) + n_FireBrigade_17) + n_FireBrigade_18) + n_FireBrigade_19) + n_FireBrigade_20) + n_FireBrigade_21) + n_FireBrigade_22) + n_FireBrigade_23) + n_FireBrigade_24)))) * 20) / 100)">
+      <assignments var="fire" expr="(fire + 1)"/>
+    </commands>
+    <commands action="fireShrink" guard="(((burning &amp; ((((((((((((((((n_FireBrigade_9 + n_FireBrigade_10) + n_FireBrigade_11) + n_FireBrigade_12) + n_FireBrigade_13) + n_FireBrigade_14) + n_FireBrigade_15) + n_FireBrigade_16) + n_FireBrigade_17) + n_FireBrigade_18) + n_FireBrigade_19) + n_FireBrigade_20) + n_FireBrigade_21) + n_FireBrigade_22) + n_FireBrigade_23) + n_FireBrigade_24) > 0)) &amp; !(((fire = 0) | (fire = L)))) &amp; (((max(0, ((4 * (((((((((((((((n_FireBrigade_9 + n_FireBrigade_10) + n_FireBrigade_11) + n_FireBrigade_12) + n_FireBrigade_13) + n_FireBrigade_14) + n_FireBrigade_15) + n_FireBrigade_16) + n_FireBrigade_17) + n_FireBrigade_18) + n_FireBrigade_19) + n_FireBrigade_20) + n_FireBrigade_21) + n_FireBrigade_22) + n_FireBrigade_23) + n_FireBrigade_24)) - 4.5)) * 20) / 100) > 0))" rate="((max(0, ((4 * (((((((((((((((n_FireBrigade_9 + n_FireBrigade_10) + n_FireBrigade_11) + n_FireBrigade_12) + n_FireBrigade_13) + n_FireBrigade_14) + n_FireBrigade_15) + n_FireBrigade_16) + n_FireBrigade_17) + n_FireBrigade_18) + n_FireBrigade_19) + n_FireBrigade_20) + n_FireBrigade_21) + n_FireBrigade_22) + n_FireBrigade_23) + n_FireBrigade_24)) - 4.5)) * 20) / 100)">
+      <assignments var="fire" expr="(fire - 1)"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_counts">
+    <variables name="n_FireBrigade_0" type="int" high="3" init="3"/>
+    <variables name="n_FireBrigade_1" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_2" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_3" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_4" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_5" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_6" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_7" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_8" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_9" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_10" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_11" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_12" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_13" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_14" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_15" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_16" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_17" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_18" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_19" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_20" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_21" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_22" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_23" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_24" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_25" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_26" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_27" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_28" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_29" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_30" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_31" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_32" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_33" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_34" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_35" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_36" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_37" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_38" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_39" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_40" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_41" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_42" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_43" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_44" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_45" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_46" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_47" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_48" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_49" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_50" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_51" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_52" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_53" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_54" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_55" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_56" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_57" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_58" type="int" high="3" init="0"/>
+    <variables name="n_FireBrigade_59" type="int" high="3" init="0"/>
+    <commands action="sync_IdleMirror" guard="(((n_FireBrigade_50 > 0) &amp; (n_FireBrigade_51 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_50 * 2)">
+      <assignments var="n_FireBrigade_50" expr="n_FireBrigade_50 - 1"/>
+      <assignments var="n_FireBrigade_51" expr="n_FireBrigade_51 + 1"/>
+    </commands>
+    <commands action="sync_RefillingMirror" guard="(((n_FireBrigade_25 > 0) &amp; (n_FireBrigade_26 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_25 * 2)">
+      <assignments var="n_FireBrigade_25" expr="n_FireBrigade_25 - 1"/>
+      <assignments var="n_FireBrigade_26" expr="n_FireBrigade_26 + 1"/>
+    </commands>
+    <commands action="moveToRefuge_phase" guard="(((n_FireBrigade_26 > 0) &amp; (n_FireBrigade_27 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_26 * 0.711111111111)">
+      <assignments var="n_FireBrigade_26" expr="n_FireBrigade_26 - 1"/>
+      <assignments var="n_FireBrigade_27" expr="n_FireBrigade_27 + 1"/>
+    </commands>
+    <commands action="moveToRefuge_phase" guard="(((n_FireBrigade_27 > 0) &amp; (n_FireBrigade_28 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_27 * 0.711111111111)">
+      <assignments var="n_FireBrigade_27" expr="n_FireBrigade_27 - 1"/>
+      <assignments var="n_FireBrigade_28" expr="n_FireBrigade_28 + 1"/>
+    </commands>
+    <commands action="moveToRefuge_phase" guard="(((n_FireBrigade_28 > 0) &amp; (n_FireBrigade_29 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_28 * 0.711111111111)">
+      <assignments var="n_FireBrigade_28" expr="n_FireBrigade_28 - 1"/>
+      <assignments var="n_FireBrigade_29" expr="n_FireBrigade_29 + 1"/>
+    </commands>
+    <commands action="moveToRefuge_phase" guard="(((n_FireBrigade_29 > 0) &amp; (n_FireBrigade_30 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_29 * 0.711111111111)">
+      <assignments var="n_FireBrigade_29" expr="n_FireBrigade_29 - 1"/>
+      <assignments var="n_FireBrigade_30" expr="n_FireBrigade_30 + 1"/>
+    </commands>
+    <commands action="moveToRefuge_phase" guard="(((n_FireBrigade_30 > 0) &amp; (n_FireBrigade_31 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_30 * 0.711111111111)">
+      <assignments var="n_FireBrigade_30" expr="n_FireBrigade_30 - 1"/>
+      <assignments var="n_FireBrigade_31" expr="n_FireBrigade_31 + 1"/>
+    </commands>
+    <commands action="moveToRefuge_phase" guard="(((n_FireBrigade_31 > 0) &amp; (n_FireBrigade_32 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_31 * 0.711111111111)">
+      <assignments var="n_FireBrigade_31" expr="n_FireBrigade_31 - 1"/>
+      <assignments var="n_FireBrigade_32" expr="n_FireBrigade_32 + 1"/>
+    </commands>
+    <commands action="moveToRefuge_phase" guard="(((n_FireBrigade_32 > 0) &amp; (n_FireBrigade_33 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_32 * 0.711111111111)">
+      <assignments var="n_FireBrigade_32" expr="n_FireBrigade_32 - 1"/>
+      <assignments var="n_FireBrigade_33" expr="n_FireBrigade_33 + 1"/>
+    </commands>
+    <commands action="moveToRefuge" guard="(((n_FireBrigade_33 > 0) &amp; (n_FireBrigade_34 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_33 * 0.711111111111)">
+      <assignments var="n_FireBrigade_33" expr="n_FireBrigade_33 - 1"/>
+      <assignments var="n_FireBrigade_34" expr="n_FireBrigade_34 + 1"/>
+    </commands>
+    <commands action="moveToFire_phase" guard="(((n_FireBrigade_1 > 0) &amp; (n_FireBrigade_2 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_1 * 0.581818181818)">
+      <assignments var="n_FireBrigade_1" expr="n_FireBrigade_1 - 1"/>
+      <assignments var="n_FireBrigade_2" expr="n_FireBrigade_2 + 1"/>
+    </commands>
+    <commands action="moveToFire_phase" guard="(((n_FireBrigade_2 > 0) &amp; (n_FireBrigade_3 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_2 * 0.581818181818)">
+      <assignments var="n_FireBrigade_2" expr="n_FireBrigade_2 - 1"/>
+      <assignments var="n_FireBrigade_3" expr="n_FireBrigade_3 + 1"/>
+    </commands>
+    <commands action="moveToFire_phase" guard="(((n_FireBrigade_3 > 0) &amp; (n_FireBrigade_4 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_3 * 0.581818181818)">
+      <assignments var="n_FireBrigade_3" expr="n_FireBrigade_3 - 1"/>
+      <assignments var="n_FireBrigade_4" expr="n_FireBrigade_4 + 1"/>
+    </commands>
+    <commands action="moveToFire_phase" guard="(((n_FireBrigade_4 > 0) &amp; (n_FireBrigade_5 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_4 * 0.581818181818)">
+      <assignments var="n_FireBrigade_4" expr="n_FireBrigade_4 - 1"/>
+      <assignments var="n_FireBrigade_5" expr="n_FireBrigade_5 + 1"/>
+    </commands>
+    <commands action="moveToFire_phase" guard="(((n_FireBrigade_5 > 0) &amp; (n_FireBrigade_6 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_5 * 0.581818181818)">
+      <assignments var="n_FireBrigade_5" expr="n_FireBrigade_5 - 1"/>
+      <assignments var="n_FireBrigade_6" expr="n_FireBrigade_6 + 1"/>
+    </commands>
+    <commands action="moveToFire_phase" guard="(((n_FireBrigade_6 > 0) &amp; (n_FireBrigade_7 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_6 * 0.581818181818)">
+      <assignments var="n_FireBrigade_6" expr="n_FireBrigade_6 - 1"/>
+      <assignments var="n_FireBrigade_7" expr="n_FireBrigade_7 + 1"/>
+    </commands>
+    <commands action="moveToFire_phase" guard="(((n_FireBrigade_7 > 0) &amp; (n_FireBrigade_8 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_7 * 0.581818181818)">
+      <assignments var="n_FireBrigade_7" expr="n_FireBrigade_7 - 1"/>
+      <assignments var="n_FireBrigade_8" expr="n_FireBrigade_8 + 1"/>
+    </commands>
+    <commands action="moveToFire_phase" guard="(((n_FireBrigade_52 > 0) &amp; (n_FireBrigade_53 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_52 * 0.711111111111)">
+      <assignments var="n_FireBrigade_52" expr="n_FireBrigade_52 - 1"/>
+      <assignments var="n_FireBrigade_53" expr="n_FireBrigade_53 + 1"/>
+    </commands>
+    <commands action="moveToFire_phase" guard="(((n_FireBrigade_53 > 0) &amp; (n_FireBrigade_54 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_53 * 0.711111111111)">
+      <assignments var="n_FireBrigade_53" expr="n_FireBrigade_53 - 1"/>
+      <assignments var="n_FireBrigade_54" expr="n_FireBrigade_54 + 1"/>
+    </commands>
+    <commands action="moveToFire_phase" guard="(((n_FireBrigade_54 > 0) &amp; (n_FireBrigade_55 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_54 * 0.711111111111)">
+      <assignments var="n_FireBrigade_54" expr="n_FireBrigade_54 - 1"/>
+      <assignments var="n_FireBrigade_55" expr="n_FireBrigade_55 + 1"/>
+    </commands>
+    <commands action="moveToFire_phase" guard="(((n_FireBrigade_55 > 0) &amp; (n_FireBrigade_56 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_55 * 0.711111111111)">
+      <assignments var="n_FireBrigade_55" expr="n_FireBrigade_55 - 1"/>
+      <assignments var="n_FireBrigade_56" expr="n_FireBrigade_56 + 1"/>
+    </commands>
+    <commands action="moveToFire_phase" guard="(((n_FireBrigade_56 > 0) &amp; (n_FireBrigade_57 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_56 * 0.711111111111)">
+      <assignments var="n_FireBrigade_56" expr="n_FireBrigade_56 - 1"/>
+      <assignments var="n_FireBrigade_57" expr="n_FireBrigade_57 + 1"/>
+    </commands>
+    <commands action="moveToFire_phase" guard="(((n_FireBrigade_57 > 0) &amp; (n_FireBrigade_58 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_57 * 0.711111111111)">
+      <assignments var="n_FireBrigade_57" expr="n_FireBrigade_57 - 1"/>
+      <assignments var="n_FireBrigade_58" expr="n_FireBrigade_58 + 1"/>
+    </commands>
+    <commands action="moveToFire_phase" guard="(((n_FireBrigade_58 > 0) &amp; (n_FireBrigade_59 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_58 * 0.711111111111)">
+      <assignments var="n_FireBrigade_58" expr="n_FireBrigade_58 - 1"/>
+      <assignments var="n_FireBrigade_59" expr="n_FireBrigade_59 + 1"/>
+    </commands>
+    <commands action="moveToFire" guard="(((n_FireBrigade_8 > 0) &amp; (n_FireBrigade_9 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_8 * 0.581818181818)">
+      <assignments var="n_FireBrigade_8" expr="n_FireBrigade_8 - 1"/>
+      <assignments var="n_FireBrigade_9" expr="n_FireBrigade_9 + 1"/>
+    </commands>
+    <commands action="moveToFire" guard="(((n_FireBrigade_59 > 0) &amp; (n_FireBrigade_9 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_59 * 0.711111111111)">
+      <assignments var="n_FireBrigade_59" expr="n_FireBrigade_59 - 1"/>
+      <assignments var="n_FireBrigade_9" expr="n_FireBrigade_9 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_9 > 0) &amp; (n_FireBrigade_10 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_9 * 1)">
+      <assignments var="n_FireBrigade_9" expr="n_FireBrigade_9 - 1"/>
+      <assignments var="n_FireBrigade_10" expr="n_FireBrigade_10 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_10 > 0) &amp; (n_FireBrigade_11 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_10 * 1)">
+      <assignments var="n_FireBrigade_10" expr="n_FireBrigade_10 - 1"/>
+      <assignments var="n_FireBrigade_11" expr="n_FireBrigade_11 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_11 > 0) &amp; (n_FireBrigade_12 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_11 * 1)">
+      <assignments var="n_FireBrigade_11" expr="n_FireBrigade_11 - 1"/>
+      <assignments var="n_FireBrigade_12" expr="n_FireBrigade_12 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_12 > 0) &amp; (n_FireBrigade_13 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_12 * 1)">
+      <assignments var="n_FireBrigade_12" expr="n_FireBrigade_12 - 1"/>
+      <assignments var="n_FireBrigade_13" expr="n_FireBrigade_13 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_13 > 0) &amp; (n_FireBrigade_14 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_13 * 1)">
+      <assignments var="n_FireBrigade_13" expr="n_FireBrigade_13 - 1"/>
+      <assignments var="n_FireBrigade_14" expr="n_FireBrigade_14 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_14 > 0) &amp; (n_FireBrigade_15 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_14 * 1)">
+      <assignments var="n_FireBrigade_14" expr="n_FireBrigade_14 - 1"/>
+      <assignments var="n_FireBrigade_15" expr="n_FireBrigade_15 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_15 > 0) &amp; (n_FireBrigade_16 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_15 * 1)">
+      <assignments var="n_FireBrigade_15" expr="n_FireBrigade_15 - 1"/>
+      <assignments var="n_FireBrigade_16" expr="n_FireBrigade_16 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_16 > 0) &amp; (n_FireBrigade_17 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_16 * 1)">
+      <assignments var="n_FireBrigade_16" expr="n_FireBrigade_16 - 1"/>
+      <assignments var="n_FireBrigade_17" expr="n_FireBrigade_17 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_17 > 0) &amp; (n_FireBrigade_18 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_17 * 1)">
+      <assignments var="n_FireBrigade_17" expr="n_FireBrigade_17 - 1"/>
+      <assignments var="n_FireBrigade_18" expr="n_FireBrigade_18 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_18 > 0) &amp; (n_FireBrigade_19 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_18 * 1)">
+      <assignments var="n_FireBrigade_18" expr="n_FireBrigade_18 - 1"/>
+      <assignments var="n_FireBrigade_19" expr="n_FireBrigade_19 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_19 > 0) &amp; (n_FireBrigade_20 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_19 * 1)">
+      <assignments var="n_FireBrigade_19" expr="n_FireBrigade_19 - 1"/>
+      <assignments var="n_FireBrigade_20" expr="n_FireBrigade_20 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_20 > 0) &amp; (n_FireBrigade_21 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_20 * 1)">
+      <assignments var="n_FireBrigade_20" expr="n_FireBrigade_20 - 1"/>
+      <assignments var="n_FireBrigade_21" expr="n_FireBrigade_21 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_21 > 0) &amp; (n_FireBrigade_22 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_21 * 1)">
+      <assignments var="n_FireBrigade_21" expr="n_FireBrigade_21 - 1"/>
+      <assignments var="n_FireBrigade_22" expr="n_FireBrigade_22 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_22 > 0) &amp; (n_FireBrigade_23 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_22 * 1)">
+      <assignments var="n_FireBrigade_22" expr="n_FireBrigade_22 - 1"/>
+      <assignments var="n_FireBrigade_23" expr="n_FireBrigade_23 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_23 > 0) &amp; (n_FireBrigade_24 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_23 * 1)">
+      <assignments var="n_FireBrigade_23" expr="n_FireBrigade_23 - 1"/>
+      <assignments var="n_FireBrigade_24" expr="n_FireBrigade_24 + 1"/>
+    </commands>
+    <commands action="useWater" guard="((((n_FireBrigade_24 > 0) &amp; (n_FireBrigade_25 &lt; 3)) &amp; burning) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_24 * 1)">
+      <assignments var="n_FireBrigade_24" expr="n_FireBrigade_24 - 1"/>
+      <assignments var="n_FireBrigade_25" expr="n_FireBrigade_25 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_34 > 0) &amp; (n_FireBrigade_35 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_34 * 4)">
+      <assignments var="n_FireBrigade_34" expr="n_FireBrigade_34 - 1"/>
+      <assignments var="n_FireBrigade_35" expr="n_FireBrigade_35 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_35 > 0) &amp; (n_FireBrigade_36 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_35 * 4)">
+      <assignments var="n_FireBrigade_35" expr="n_FireBrigade_35 - 1"/>
+      <assignments var="n_FireBrigade_36" expr="n_FireBrigade_36 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_36 > 0) &amp; (n_FireBrigade_37 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_36 * 4)">
+      <assignments var="n_FireBrigade_36" expr="n_FireBrigade_36 - 1"/>
+      <assignments var="n_FireBrigade_37" expr="n_FireBrigade_37 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_37 > 0) &amp; (n_FireBrigade_38 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_37 * 4)">
+      <assignments var="n_FireBrigade_37" expr="n_FireBrigade_37 - 1"/>
+      <assignments var="n_FireBrigade_38" expr="n_FireBrigade_38 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_38 > 0) &amp; (n_FireBrigade_39 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_38 * 4)">
+      <assignments var="n_FireBrigade_38" expr="n_FireBrigade_38 - 1"/>
+      <assignments var="n_FireBrigade_39" expr="n_FireBrigade_39 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_39 > 0) &amp; (n_FireBrigade_40 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_39 * 4)">
+      <assignments var="n_FireBrigade_39" expr="n_FireBrigade_39 - 1"/>
+      <assignments var="n_FireBrigade_40" expr="n_FireBrigade_40 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_40 > 0) &amp; (n_FireBrigade_41 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_40 * 4)">
+      <assignments var="n_FireBrigade_40" expr="n_FireBrigade_40 - 1"/>
+      <assignments var="n_FireBrigade_41" expr="n_FireBrigade_41 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_41 > 0) &amp; (n_FireBrigade_42 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_41 * 4)">
+      <assignments var="n_FireBrigade_41" expr="n_FireBrigade_41 - 1"/>
+      <assignments var="n_FireBrigade_42" expr="n_FireBrigade_42 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_42 > 0) &amp; (n_FireBrigade_43 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_42 * 4)">
+      <assignments var="n_FireBrigade_42" expr="n_FireBrigade_42 - 1"/>
+      <assignments var="n_FireBrigade_43" expr="n_FireBrigade_43 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_43 > 0) &amp; (n_FireBrigade_44 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_43 * 4)">
+      <assignments var="n_FireBrigade_43" expr="n_FireBrigade_43 - 1"/>
+      <assignments var="n_FireBrigade_44" expr="n_FireBrigade_44 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_44 > 0) &amp; (n_FireBrigade_45 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_44 * 4)">
+      <assignments var="n_FireBrigade_44" expr="n_FireBrigade_44 - 1"/>
+      <assignments var="n_FireBrigade_45" expr="n_FireBrigade_45 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_45 > 0) &amp; (n_FireBrigade_46 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_45 * 4)">
+      <assignments var="n_FireBrigade_45" expr="n_FireBrigade_45 - 1"/>
+      <assignments var="n_FireBrigade_46" expr="n_FireBrigade_46 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_46 > 0) &amp; (n_FireBrigade_47 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_46 * 4)">
+      <assignments var="n_FireBrigade_46" expr="n_FireBrigade_46 - 1"/>
+      <assignments var="n_FireBrigade_47" expr="n_FireBrigade_47 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_47 > 0) &amp; (n_FireBrigade_48 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_47 * 4)">
+      <assignments var="n_FireBrigade_47" expr="n_FireBrigade_47 - 1"/>
+      <assignments var="n_FireBrigade_48" expr="n_FireBrigade_48 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_48 > 0) &amp; (n_FireBrigade_49 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_48 * 4)">
+      <assignments var="n_FireBrigade_48" expr="n_FireBrigade_48 - 1"/>
+      <assignments var="n_FireBrigade_49" expr="n_FireBrigade_49 + 1"/>
+    </commands>
+    <commands action="refill" guard="(((n_FireBrigade_49 > 0) &amp; (n_FireBrigade_50 &lt; 3)) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_49 * 4)">
+      <assignments var="n_FireBrigade_49" expr="n_FireBrigade_49 - 1"/>
+      <assignments var="n_FireBrigade_50" expr="n_FireBrigade_50 + 1"/>
+    </commands>
+    <commands action="join_ProtectionTeam" guard="((((n_FireBrigade_0 > 0) &amp; (n_FireBrigade_1 &lt; 3)) &amp; ((((((((((((((((((((((((((((((((((((n_FireBrigade_0 + n_FireBrigade_1) + n_FireBrigade_2) + n_FireBrigade_3) + n_FireBrigade_4) + n_FireBrigade_5) + n_FireBrigade_6) + n_FireBrigade_7) + n_FireBrigade_8) + n_FireBrigade_9) + n_FireBrigade_10) + n_FireBrigade_11) + n_FireBrigade_12) + n_FireBrigade_13) + n_FireBrigade_14) + n_FireBrigade_15) + n_FireBrigade_16) + n_FireBrigade_17) + n_FireBrigade_18) + n_FireBrigade_19) + n_FireBrigade_20) + n_FireBrigade_21) + n_FireBrigade_22) + n_FireBrigade_23) + n_FireBrigade_24) + n_FireBrigade_25) + n_FireBrigade_51) + n_FireBrigade_52) + n_FireBrigade_53) + n_FireBrigade_54) + n_FireBrigade_55) + n_FireBrigade_56) + n_FireBrigade_57) + n_FireBrigade_58) + n_FireBrigade_59) >= 2) &amp; ((((((((((((((((((((((((((((((((((n_FireBrigade_1 + n_FireBrigade_2) + n_FireBrigade_3) + n_FireBrigade_4) + n_FireBrigade_5) + n_FireBrigade_6) + n_FireBrigade_7) + n_FireBrigade_8) + n_FireBrigade_9) + n_FireBrigade_10) + n_FireBrigade_11) + n_FireBrigade_12) + n_FireBrigade_13) + n_FireBrigade_14) + n_FireBrigade_15) + n_FireBrigade_16) + n_FireBrigade_17) + n_FireBrigade_18) + n_FireBrigade_19) + n_FireBrigade_20) + n_FireBrigade_21) + n_FireBrigade_22) + n_FireBrigade_23) + n_FireBrigade_24) + n_FireBrigade_25) + n_FireBrigade_51) + n_FireBrigade_52) + n_FireBrigade_53) + n_FireBrigade_54) + n_FireBrigade_55) + n_FireBrigade_56) + n_FireBrigade_57) + n_FireBrigade_58) + n_FireBrigade_59) &lt; 3))) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_0 * 0.666666666667)">
+      <assignments var="n_FireBrigade_0" expr="n_FireBrigade_0 - 1"/>
+      <assignments var="n_FireBrigade_1" expr="n_FireBrigade_1 + 1"/>
+    </commands>
+    <commands action="join_ProtectionTeam" guard="((((n_FireBrigade_51 > 0) &amp; (n_FireBrigade_52 &lt; 3)) &amp; ((((((((((((((((((((((((((((((((((((n_FireBrigade_0 + n_FireBrigade_1) + n_FireBrigade_2) + n_FireBrigade_3) + n_FireBrigade_4) + n_FireBrigade_5) + n_FireBrigade_6) + n_FireBrigade_7) + n_FireBrigade_8) + n_FireBrigade_9) + n_FireBrigade_10) + n_FireBrigade_11) + n_FireBrigade_12) + n_FireBrigade_13) + n_FireBrigade_14) + n_FireBrigade_15) + n_FireBrigade_16) + n_FireBrigade_17) + n_FireBrigade_18) + n_FireBrigade_19) + n_FireBrigade_20) + n_FireBrigade_21) + n_FireBrigade_22) + n_FireBrigade_23) + n_FireBrigade_24) + n_FireBrigade_25) + n_FireBrigade_51) + n_FireBrigade_52) + n_FireBrigade_53) + n_FireBrigade_54) + n_FireBrigade_55) + n_FireBrigade_56) + n_FireBrigade_57) + n_FireBrigade_58) + n_FireBrigade_59) >= 2) &amp; (((((((((((((((((((((((((n_FireBrigade_9 + n_FireBrigade_10) + n_FireBrigade_11) + n_FireBrigade_12) + n_FireBrigade_13) + n_FireBrigade_14) + n_FireBrigade_15) + n_FireBrigade_16) + n_FireBrigade_17) + n_FireBrigade_18) + n_FireBrigade_19) + n_FireBrigade_20) + n_FireBrigade_21) + n_FireBrigade_22) + n_FireBrigade_23) + n_FireBrigade_24) + n_FireBrigade_25) + n_FireBrigade_52) + n_FireBrigade_53) + n_FireBrigade_54) + n_FireBrigade_55) + n_FireBrigade_56) + n_FireBrigade_57) + n_FireBrigade_58) + n_FireBrigade_59) &lt; 3))) &amp; !(((fire = 0) | (fire = L))))" rate="(n_FireBrigade_51 * 0.666666666667)">
+      <assignments var="n_FireBrigade_51" expr="n_FireBrigade_51 - 1"/>
+      <assignments var="n_FireBrigade_52" expr="n_FireBrigade_52 + 1"/>
+    </commands>
+  </modules>
+  <labels name="fire_out" expr="(fire = 0)"/>
+  <labels name="burned_down" expr="(fire = 21)"/>
+  <labels name="done" expr="((fire = 0) | (fire = 21))"/>
+  <labels name="team_formed" expr="(((((((((((((((((((((((((((((((((n_FireBrigade_1 + n_FireBrigade_2) + n_FireBrigade_3) + n_FireBrigade_4) + n_FireBrigade_5) + n_FireBrigade_6) + n_FireBrigade_7) + n_FireBrigade_8) + n_FireBrigade_9) + n_FireBrigade_10) + n_FireBrigade_11) + n_FireBrigade_12) + n_FireBrigade_13) + n_FireBrigade_14) + n_FireBrigade_15) + n_FireBrigade_16) + n_FireBrigade_17) + n_FireBrigade_18) + n_FireBrigade_19) + n_FireBrigade_20) + n_FireBrigade_21) + n_FireBrigade_22) + n_FireBrigade_23) + n_FireBrigade_24) + n_FireBrigade_25) + n_FireBrigade_52) + n_FireBrigade_53) + n_FireBrigade_54) + n_FireBrigade_55) + n_FireBrigade_56) + n_FireBrigade_57) + n_FireBrigade_58) + n_FireBrigade_59) >= 2)"/>
+  <labels name="overstaffed" expr="(((((((((((((((((((((((((((((((((n_FireBrigade_1 + n_FireBrigade_2) + n_FireBrigade_3) + n_FireBrigade_4) + n_FireBrigade_5) + n_FireBrigade_6) + n_FireBrigade_7) + n_FireBrigade_8) + n_FireBrigade_9) + n_FireBrigade_10) + n_FireBrigade_11) + n_FireBrigade_12) + n_FireBrigade_13) + n_FireBrigade_14) + n_FireBrigade_15) + n_FireBrigade_16) + n_FireBrigade_17) + n_FireBrigade_18) + n_FireBrigade_19) + n_FireBrigade_20) + n_FireBrigade_21) + n_FireBrigade_22) + n_FireBrigade_23) + n_FireBrigade_24) + n_FireBrigade_25) + n_FireBrigade_52) + n_FireBrigade_53) + n_FireBrigade_54) + n_FireBrigade_55) + n_FireBrigade_56) + n_FireBrigade_57) + n_FireBrigade_58) + n_FireBrigade_59) > 3)"/>
+  <rewards name="time" expr="1"/>
+  <properties id="FB1" formula="P=? [ F&lt;=30 &quot;fire_out&quot; ]" requirement="The fire is extinguished within 30 periods."/>
+  <properties id="FB2" formula="P=? [ F &quot;burned_down&quot; ]" requirement="Probability that the building burns down (mission failure)."/>
+  <properties id="FB3" formula="R{&quot;time&quot;}=? [ F &quot;done&quot; ]" requirement="Expected mission duration until the fire is out or the building is lost."/>
+  <properties id="FB4" formula="P=? [ F&lt;=2 &quot;team_formed&quot; ]" requirement="A protection team of at least two brigades forms within 2 periods."/>
+  <properties id="FB5" formula="P=? [ F &quot;overstaffed&quot; ]" requirement="More than three brigades protect the fire (ensemble cardinality bound exceeded)."/>
+  <traces source="MirrorState.ProtectingMirror" target="const ProtectingMirror" rule="R1 Model2CTMC"/>
+  <traces source="MirrorState.RefillingMirror" target="const RefillingMirror" rule="R1 Model2CTMC"/>
+  <traces source="MirrorState.IdleMirror" target="const IdleMirror" rule="R1 Model2CTMC"/>
+  <traces source="FireBrigade_loc.Station" target="const Station" rule="R1 Model2CTMC"/>
+  <traces source="FireBrigade_loc.Fire" target="const Fire" rule="R1 Model2CTMC"/>
+  <traces source="FireBrigade_loc.Refuge" target="const Refuge" rule="R1 Model2CTMC"/>
+  <traces source="FireBrigade.brigadeState" target="var brigadeState_i / counters" rule="R2 Knowledge2Var"/>
+  <traces source="FireBrigade.loc" target="var loc_i / counters" rule="R2 Knowledge2Var"/>
+  <traces source="FireBrigade.water" target="var water_i / counters" rule="R2 Knowledge2Var"/>
+  <traces source="FireBrigade.refillingAtRefuge" target="formula refillingAtRefuge" rule="R3 Predicate2Formula"/>
+  <traces source="FireBrigade.tankEmpty" target="formula tankEmpty" rule="R3 Predicate2Formula"/>
+  <traces source="FireBrigade.sameLocations" target="formula sameLocations" rule="R3 Predicate2Formula"/>
+  <traces source="FireBrigade.extinguishing" target="formula extinguishing" rule="R3 Predicate2Formula"/>
+  <traces source="FireBrigade.Protecting" target="formula in_Protecting" rule="R4 Resolution2Formula"/>
+  <traces source="FireBrigade.Refilling" target="formula in_Refilling" rule="R4 Resolution2Formula"/>
+  <traces source="FireBrigade.Idle" target="formula in_Idle" rule="R4 Resolution2Formula"/>
+  <traces source="FireBrigade.Operational" target="formula in_Operational" rule="R4 Resolution2Formula"/>
+  <traces source="FireBrigade.syncFields -> IdleMirror" target="formula want_IdleMirror + sync command" rule="R5 Sync2Command"/>
+  <traces source="FireBrigade.syncFields -> ProtectingMirror" target="formula want_ProtectingMirror (no command: value only retained, never raised)" rule="R5 Sync2Command"/>
+  <traces source="FireBrigade.syncFields -> RefillingMirror" target="formula want_RefillingMirror + sync command" rule="R5 Sync2Command"/>
+  <traces source="FireBrigade.moveToRefuge timing" target="var prog [0..7]" rule="R6' PhaseRefinement (Erlang-8)"/>
+  <traces source="FireBrigade.moveToRefuge" target="command moveToRefuge" rule="R6 Action2Command + TR-Map2DTrait"/>
+  <traces source="FireBrigade.moveToFire" target="command moveToFire" rule="R6 Action2Command + TR-Map2DTrait"/>
+  <traces source="FireBrigade.useWater" target="command useWater" rule="R6 Action2Command + TR-RCRSConnectorTrait"/>
+  <traces source="FireBrigade.refill" target="command refill" rule="R6 Action2Command + TR-RCRSConnectorTrait"/>
+  <traces source="Environment.fire" target="var fire" rule="R2 Knowledge2Var"/>
+  <traces source="Environment.burning" target="formula burning" rule="R3 Predicate2Formula"/>
+  <traces source="Environment.fireGrow" target="command fireGrow" rule="R8 Environment2Module / R6 Action2Command + TR-RCRSConnectorTrait"/>
+  <traces source="Environment.fireShrink" target="command fireShrink" rule="R8 Environment2Module / R6 Action2Command + TR-RCRSConnectorTrait"/>
+  <traces source="ProtectionTeam.membership(all)" target="formula elig_ProtectionTeam" rule="R7 Ensemble2Coordination"/>
+  <traces source="ProtectionTeam.utility(proximityToFire)" target="formula prio_ProtectionTeam" rule="R7 Ensemble2Coordination"/>
+  <traces source="FireStation.actuation(ProtectionTeam)" target="command join_ProtectionTeam in FireBrigade" rule="R7 Ensemble2Coordination + TR-RCRSConnectorTrait"/>
+  <traces source="label fire_out" target="label &quot;fire_out&quot;" rule="R9 Label"/>
+  <traces source="label burned_down" target="label &quot;burned_down&quot;" rule="R9 Label"/>
+  <traces source="label done" target="label &quot;done&quot;" rule="R9 Label"/>
+  <traces source="label team_formed" target="label &quot;team_formed&quot;" rule="R9 Label"/>
+  <traces source="label overstaffed" target="label &quot;overstaffed&quot;" rule="R9 Label"/>
+  <traces source="reward time" target="rewards &quot;time&quot;" rule="R9 Reward"/>
+  <traces source="terminal fire == 0 || fire == L" target="guard conjunct on all commands" rule="R10 Terminal"/>
+  <traces source="FireBrigade configuration {brigadeState=2, loc=0, water=16, prog=0}" target="var n_FireBrigade_0" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=0, water=16, prog=0}" target="var n_FireBrigade_1" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=0, water=16, prog=1}" target="var n_FireBrigade_2" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=0, water=16, prog=2}" target="var n_FireBrigade_3" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=0, water=16, prog=3}" target="var n_FireBrigade_4" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=0, water=16, prog=4}" target="var n_FireBrigade_5" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=0, water=16, prog=5}" target="var n_FireBrigade_6" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=0, water=16, prog=6}" target="var n_FireBrigade_7" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=0, water=16, prog=7}" target="var n_FireBrigade_8" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=16, prog=0}" target="var n_FireBrigade_9" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=15, prog=0}" target="var n_FireBrigade_10" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=14, prog=0}" target="var n_FireBrigade_11" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=13, prog=0}" target="var n_FireBrigade_12" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=12, prog=0}" target="var n_FireBrigade_13" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=11, prog=0}" target="var n_FireBrigade_14" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=10, prog=0}" target="var n_FireBrigade_15" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=9, prog=0}" target="var n_FireBrigade_16" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=8, prog=0}" target="var n_FireBrigade_17" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=7, prog=0}" target="var n_FireBrigade_18" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=6, prog=0}" target="var n_FireBrigade_19" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=5, prog=0}" target="var n_FireBrigade_20" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=4, prog=0}" target="var n_FireBrigade_21" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=3, prog=0}" target="var n_FireBrigade_22" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=2, prog=0}" target="var n_FireBrigade_23" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=1, prog=0}" target="var n_FireBrigade_24" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=1, water=0, prog=0}" target="var n_FireBrigade_25" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=1, water=0, prog=0}" target="var n_FireBrigade_26" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=1, water=0, prog=1}" target="var n_FireBrigade_27" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=1, water=0, prog=2}" target="var n_FireBrigade_28" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=1, water=0, prog=3}" target="var n_FireBrigade_29" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=1, water=0, prog=4}" target="var n_FireBrigade_30" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=1, water=0, prog=5}" target="var n_FireBrigade_31" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=1, water=0, prog=6}" target="var n_FireBrigade_32" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=1, water=0, prog=7}" target="var n_FireBrigade_33" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=0, prog=0}" target="var n_FireBrigade_34" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=1, prog=0}" target="var n_FireBrigade_35" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=2, prog=0}" target="var n_FireBrigade_36" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=3, prog=0}" target="var n_FireBrigade_37" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=4, prog=0}" target="var n_FireBrigade_38" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=5, prog=0}" target="var n_FireBrigade_39" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=6, prog=0}" target="var n_FireBrigade_40" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=7, prog=0}" target="var n_FireBrigade_41" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=8, prog=0}" target="var n_FireBrigade_42" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=9, prog=0}" target="var n_FireBrigade_43" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=10, prog=0}" target="var n_FireBrigade_44" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=11, prog=0}" target="var n_FireBrigade_45" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=12, prog=0}" target="var n_FireBrigade_46" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=13, prog=0}" target="var n_FireBrigade_47" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=14, prog=0}" target="var n_FireBrigade_48" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=15, prog=0}" target="var n_FireBrigade_49" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=1, loc=2, water=16, prog=0}" target="var n_FireBrigade_50" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=2, loc=2, water=16, prog=0}" target="var n_FireBrigade_51" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=2, water=16, prog=0}" target="var n_FireBrigade_52" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=2, water=16, prog=1}" target="var n_FireBrigade_53" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=2, water=16, prog=2}" target="var n_FireBrigade_54" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=2, water=16, prog=3}" target="var n_FireBrigade_55" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=2, water=16, prog=4}" target="var n_FireBrigade_56" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=2, water=16, prog=5}" target="var n_FireBrigade_57" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=2, water=16, prog=6}" target="var n_FireBrigade_58" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="FireBrigade configuration {brigadeState=0, loc=2, water=16, prog=7}" target="var n_FireBrigade_59" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="requirement FB1" target="property P=? [ F&lt;=30 &quot;fire_out&quot; ]" rule="R9 Requirement2Property"/>
+  <traces source="requirement FB2" target="property P=? [ F &quot;burned_down&quot; ]" rule="R9 Requirement2Property"/>
+  <traces source="requirement FB3" target="property R{&quot;time&quot;}=? [ F &quot;done&quot; ]" rule="R9 Requirement2Property"/>
+  <traces source="requirement FB4" target="property P=? [ F&lt;=2 &quot;team_formed&quot; ]" rule="R9 Requirement2Property"/>
+  <traces source="requirement FB5" target="property P=? [ F &quot;overstaffed&quot; ]" rule="R9 Requirement2Property"/>
+</prismctmc:PrismModel>

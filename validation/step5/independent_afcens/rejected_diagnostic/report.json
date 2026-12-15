@@ -1,0 +1,72 @@
+{
+  "spec": "step5_repo/validation/step5/independent_afcens/diagnostic_spec.json",
+  "mode": "aware",
+  "encoding": "product",
+  "target": "dtmc",
+  "overrides": {},
+  "coverage": [{
+      "status": "initiator",
+      "name": "DroneComponent",
+      "note": "no states: acts only as ensemble initiator; no CTMC module",
+      "construct": "Component"
+    }, {
+      "status": "initiator",
+      "name": "FieldComponent",
+      "note": "no states: acts only as ensemble initiator; no CTMC module",
+      "construct": "Component"
+    }, {
+      "status": "initiator",
+      "name": "ChargerComponent",
+      "note": "no states: acts only as ensemble initiator; no CTMC module",
+      "construct": "Component"
+    }, {
+      "status": "initiator",
+      "name": "FlockComponent",
+      "note": "no states: acts only as ensemble initiator; no CTMC module",
+      "construct": "Component"
+    }, {
+      "status": "no-behaviour",
+      "name": "ApproachFieldUnderThreat",
+      "note": "no membership condition: never formed in this scenario",
+      "construct": "Ensemble"
+    }, {
+      "status": "no-behaviour",
+      "name": "ScareFormation",
+      "note": "no membership condition: never formed in this scenario",
+      "construct": "Ensemble"
+    }, {
+      "status": "no-behaviour",
+      "name": "SegmentAssignment",
+      "note": "no membership condition: never formed in this scenario",
+      "construct": "Ensemble"
+    }, {
+      "status": "no-behaviour",
+      "name": "PatrolUnknown",
+      "note": "no membership condition: never formed in this scenario",
+      "construct": "Ensemble"
+    }, {
+      "status": "no-behaviour",
+      "name": "ChargerAssignment",
+      "note": "no membership condition: never formed in this scenario",
+      "construct": "Ensemble"
+    }],
+  "resolution": {},
+  "traitFacts": {},
+  "targetSize": {
+    "modules": 1,
+    "variables": 1,
+    "commands": 1,
+    "formulas": 0,
+    "traceLinks": 0
+  },
+  "countingConfigurations": {},
+  "timing": {
+    "extract_ms": 43.573335,
+    "rules_ms": 9.113215,
+    "encode_ms": 11.120568,
+    "write_ms": 15.197984,
+    "transformation_total_ms": 79.005102
+  },
+  "warnings": [],
+  "errors": ["no `extends Model` class found"]
+}

@@ -1,0 +1,262 @@
+[
+  {
+    "case": "boundary79",
+    "period": 1,
+    "actual": [
+      0,
+      3
+    ],
+    "canonical": [
+      1,
+      3
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "boundary195",
+    "period": 1,
+    "actual": [
+      0,
+      2
+    ],
+    "canonical": [
+      0,
+      3
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "boundary323",
+    "period": 1,
+    "actual": [
+      0,
+      3
+    ],
+    "canonical": [
+      2,
+      3
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run6",
+    "period": 15,
+    "actual": [
+      0,
+      2
+    ],
+    "canonical": [
+      1,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run20",
+    "period": 6,
+    "actual": [
+      0,
+      1
+    ],
+    "canonical": [
+      0,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run34",
+    "period": 6,
+    "actual": [
+      0,
+      1
+    ],
+    "canonical": [
+      0,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run37",
+    "period": 20,
+    "actual": [
+      0,
+      1
+    ],
+    "canonical": [
+      0,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run69",
+    "period": 17,
+    "actual": [
+      0,
+      1
+    ],
+    "canonical": [
+      1,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run75",
+    "period": 9,
+    "actual": [
+      0,
+      2
+    ],
+    "canonical": [
+      1,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run100",
+    "period": 6,
+    "actual": [
+      0,
+      1
+    ],
+    "canonical": [
+      0,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run107",
+    "period": 11,
+    "actual": [
+      0,
+      2
+    ],
+    "canonical": [
+      1,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run110",
+    "period": 6,
+    "actual": [
+      0,
+      1
+    ],
+    "canonical": [
+      1,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run123",
+    "period": 6,
+    "actual": [
+      0,
+      1
+    ],
+    "canonical": [
+      1,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run151",
+    "period": 17,
+    "actual": [
+      0,
+      1
+    ],
+    "canonical": [
+      0,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run153",
+    "period": 17,
+    "actual": [
+      0,
+      2
+    ],
+    "canonical": [
+      1,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run159",
+    "period": 15,
+    "actual": [
+      0,
+      1
+    ],
+    "canonical": [
+      0,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run170",
+    "period": 8,
+    "actual": [
+      0,
+      1
+    ],
+    "canonical": [
+      1,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run170",
+    "period": 18,
+    "actual": [
+      0,
+      1
+    ],
+    "canonical": [
+      0,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run174",
+    "period": 19,
+    "actual": [
+      0,
+      2
+    ],
+    "canonical": [
+      1,
+      2
+    ],
+    "optimum_nonunique": true
+  },
+  {
+    "case": "run195",
+    "period": 12,
+    "actual": [
+      0,
+      1
+    ],
+    "canonical": [
+      1,
+      2
+    ],
+    "optimum_nonunique": true
+  }
+]

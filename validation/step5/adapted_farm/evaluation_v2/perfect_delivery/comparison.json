@@ -1,0 +1,26 @@
+{
+  "reachable_states_compared": 1985,
+  "rows_above_tolerance": 0,
+  "maximum_transition_probability_error": 1.1102230246251565e-16,
+  "maximum_row_total_variation": 9.8879238130678e-17,
+  "tolerance": 1e-12,
+  "probability_errors": [
+    1.1102230246251565e-16,
+    3.3306690738754696e-16,
+    1.1102230246251565e-16,
+    1.1102230246251565e-16
+  ],
+  "target_probabilities": [
+    0.19134089462948745,
+    0.8039356032305861,
+    0.9914735296165177,
+    0.9914735296165177
+  ],
+  "reference_probabilities": [
+    0.19134089462948756,
+    0.8039356032305864,
+    0.9914735296165176,
+    0.9914735296165176
+  ],
+  "pass": true
+}

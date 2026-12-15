@@ -1,0 +1,59 @@
+{
+  "configuration": {
+    "N": 3,
+    "h": 1,
+    "sigma": 0,
+    "horizon": 8,
+    "max_layer_states": 250000,
+    "max_total_states": 600000,
+    "scope": "all optimal subsets, stochastic occupancy, deterministic quantized thermal model"
+  },
+  "layer_states": [
+    1,
+    24,
+    48,
+    96,
+    120,
+    144,
+    752,
+    1984,
+    3808
+  ],
+  "total_states": 6977,
+  "state_actions": 3364,
+  "nonunique_state_occurrences": 174,
+  "property_order": [
+    "comfort_min",
+    "comfort_max",
+    "budget_min",
+    "budget_max",
+    "energy_min",
+    "energy_max",
+    "discomfort_min",
+    "discomfort_max"
+  ],
+  "backward_induction": [
+    0.006820598342961321,
+    0.03738859124544201,
+    0.9573104653911415,
+    0.9671457524203712,
+    16.01295670204526,
+    16.04683851840751,
+    4.94678046875,
+    4.94678046875
+  ],
+  "build_s": 1.6728981279993604,
+  "scope": "independently implemented bounded semantic MDP, not ExGenT-generated; sigma=0 only",
+  "prism_status": "ok",
+  "prism_values": [
+    0.006820598342961321,
+    0.03738859124544201,
+    0.9573104653911415,
+    0.9671457524203712,
+    16.01295670204526,
+    16.04683851840751,
+    4.946780468749999,
+    4.946780468749999
+  ],
+  "max_prism_difference": 8.881784197001252e-16
+}

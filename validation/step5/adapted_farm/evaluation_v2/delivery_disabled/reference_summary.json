@@ -1,0 +1,12 @@
+{
+  "states": 12,
+  "transitions": 15,
+  "maximum_row_sum_error": 0.0,
+  "probabilities": [
+    0.9087395675351218,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "elapsed_seconds": 0.00451999600045383
+}

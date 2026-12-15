@@ -1,0 +1,18 @@
+{
+  "status": "fixed before reference sampling",
+  "replicates_per_variant": 262144,
+  "horizon_periods": 30,
+  "seed_rule": "2026110400 + binary variant index",
+  "primary_and_secondary_outcomes": [
+    "fire_out_30",
+    "burned_down_30",
+    "team_formed_2"
+  ],
+  "simultaneous_error_bound": "Hoeffding, union bound over 24 probabilities, family error 0.01",
+  "half_width": 0.0040208699324413375,
+  "declared_absolute_tolerance": 0.01,
+  "tolerance_interpretation": "engineering validation threshold of one percentage point for this bounded reference; not a deployment accuracy requirement",
+  "acceptance": "absolute estimate-target discrepancy + simultaneous half-width <= tolerance for each outcome",
+  "reference": "actual TCOF selection and component-state truth tables, separately coded finite environment",
+  "limitation": "validates the declared controlled abstraction; does not validate full RCRS physical behaviour or independent application transfer"
+}

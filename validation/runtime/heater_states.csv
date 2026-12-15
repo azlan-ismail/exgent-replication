@@ -1,0 +1,17 @@
+occupied,cold,comfortable,mirror,states,writeback
+false,false,false,false,Standby,Standby
+false,false,false,true,Heating,Heating
+false,false,true,false,Standby,Standby
+false,false,true,true,Standby,Standby
+false,true,false,false,Eco,Eco
+false,true,false,true,Eco,Eco
+false,true,true,false,Eco,Eco
+false,true,true,true,Eco,Eco
+true,false,false,false,Standby,Standby
+true,false,false,true,Heating,Heating
+true,false,true,false,Standby,Standby
+true,false,true,true,Standby,Standby
+true,true,false,false,Standby,Standby
+true,true,false,true,Heating,Heating
+true,true,true,false,Standby,Standby
+true,true,true,true,Standby,Standby

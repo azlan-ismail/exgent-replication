@@ -1,0 +1,108 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Tue Nov 03 17:14:55 CST 2026
+Hostname: 538d1989241a
+Memory limits: cudd=1g, java(heap)=1g
+Command line: prism /workspace/scratch/45c683760697/step5_repo/validation/step5/factorial/010/evaluation.sm /workspace/scratch/45c683760697/step5_repo/validation/step5/factorial/010/evaluation.props -mtbdd -epsilon 1e-10 -javamaxmem 1g -cuddmaxmem 1g
+
+Parsing PRISM model file "/workspace/scratch/45c683760697/step5_repo/validation/step5/factorial/010/evaluation.sm"...
+
+Type:        DTMC
+Modules:     Period FireBrigade_1_brigadeState FireBrigade_1_loc FireBrigade_1_water FireBrigade_2_brigadeState FireBrigade_2_loc FireBrigade_2_water FireBrigade_3_brigadeState FireBrigade_3_loc FireBrigade_3_water FireBrigade_4_brigadeState FireBrigade_4_loc FireBrigade_4_water Environment_fire
+Variables:   ph brigadeState_1 loc_1 prog_1 water_1 brigadeState_2 loc_2 prog_2 water_2 brigadeState_3 loc_3 prog_3 water_3 brigadeState_4 loc_4 prog_4 water_4 fire
+Labels:      "fire_out" "burned_down" "done" "team_formed" "overstaffed"
+Rewards:     "time"
+
+Parsing properties file "/workspace/scratch/45c683760697/step5_repo/validation/step5/factorial/010/evaluation.props"...
+
+3 properties:
+(1) P=? [ F<=90 "fire_out" ]
+(2) P=? [ F<=90 "burned_down" ]
+(3) P=? [ F<=6 "team_formed" ]
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=90 "fire_out" ]
+
+Building model (engine:symbolic)...
+
+Computing reachable states...
+
+Reachability (BFS): 51 iterations in 0.06 seconds (average 0.001176, setup 0.00)
+
+Time for model construction: 0.138 seconds.
+
+Type:        DTMC
+States:      229856 (1 initial)
+Transitions: 880974
+
+Transition matrix: 14938 nodes (325 terminal), 880974 minterms, vars: 32r/32c
+
+Prob0: 31 iterations in 0.05 seconds (average 0.001613, setup 0.00)
+
+yes = 8112, no = 81516, maybe = 140228
+
+Computing probabilities...
+Engine: MTBDD
+
+Building iteration matrix MTBDD... [nodes=12031] [235.0 Kb]
+
+Starting iterations...
+
+Iterative method: 90 iterations in 4.64 seconds (average 0.051556, setup 0.00)
+
+Value in the initial state: 0.7792004953939473
+
+Time for model checking: 4.705 seconds.
+
+Result: 0.7792004953939473 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=90 "burned_down" ]
+
+Prob0: 10 iterations in 0.01 seconds (average 0.001000, setup 0.00)
+
+yes = 81516, no = 8112, maybe = 140228
+
+Computing probabilities...
+Engine: MTBDD
+
+Building iteration matrix MTBDD... [nodes=12031] [235.0 Kb]
+
+Starting iterations...
+Iteration 78 (of 90): 5.13 sec so far
+
+Iterative method: 90 iterations in 5.75 seconds (average 0.063889, setup 0.00)
+
+Value in the initial state: 0.05155527311828946
+
+Time for model checking: 5.88 seconds.
+
+Result: 0.05155527311828946 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=6 "team_formed" ]
+
+Prob0: 17 iterations in 0.04 seconds (average 0.002353, setup 0.00)
+
+yes = 149859, no = 29841, maybe = 50156
+
+Computing probabilities...
+Engine: MTBDD
+
+Building iteration matrix MTBDD... [nodes=8460] [165.2 Kb]
+
+Starting iterations...
+
+Iterative method: 6 iterations in 0.03 seconds (average 0.005000, setup 0.00)
+
+Value in the initial state: 0.84375
+
+Time for model checking: 0.044 seconds.
+
+Result: 0.84375 (exact floating point)
+

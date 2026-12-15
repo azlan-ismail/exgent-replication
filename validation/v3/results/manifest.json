@@ -1,0 +1,47 @@
+{
+  "purpose": "Consolidated rerun with corrected generator and simulators",
+  "seed": 20261112,
+  "runs": 3000,
+  "sources": {
+    "validation/corrected/exgent-v2/src/exgent2/Expr.java": "ef3e0b64fb0d9b4455d1455b6a4d40c5c93495c52f89d4d85accc9605bad15ea",
+    "validation/corrected/exgent-v2/src/exgent2/Extract.java": "f3d162a6f5b964e6113d2c4ea497842f7f3309c3cfe1d9ada140fe23c1401431",
+    "validation/corrected/exgent-v2/src/exgent2/Json.java": "94885043526a2a4653448f237b728c9abd5e9c32910d8b583a881615fcc543d1",
+    "validation/corrected/exgent-v2/src/exgent2/Main.java": "9f17a5760c4e36db13abbed8ef091c4c038f18f220e7f719b27765d7897747ed",
+    "validation/corrected/exgent-v2/src/exgent2/Model.java": "e09f6e5d5a4ab42b2a197ba202195c062706c7c74cb57709c5a16be234c1b268",
+    "validation/corrected/exgent-v2/src/exgent2/Transform.java": "82e6602328ab6179a11e2d8705b61bcff22358d1d8112408fc45da2a37a3a3a1",
+    "validation/corrected/exgent-v2/src/exgent2/Xmi.java": "08de5d1b3ae4a450e1acfc4b8676bb42319a0c2569f783ce282d244928efef4a",
+    "validation/corrected/exgent-v2/sim/firebrigade_sim.py": "6ee20f11f02f504fcc3deace496dbd48c9957853f205341b92a6967e761344cb",
+    "validation/corrected/exgent-v2/sim/simcommon.py": "0ee9b4ce1043bed6bd93bc51cf972314d7795bd5863ee4b6d4ca8fdb9a5213dc",
+    "validation/corrected/exgent-v2/sim/smarthome_sim.py": "a4ea26c49e7bad2d8aa545f6ecd43b58986a582fd67a3731f092b68226fea809",
+    "validation/corrected/exgent-v2/specs/firebrigade.json": "19af2f17f2e22fb1de6fd0cd85369fef90219574507d7298a4acf81661bcdcff",
+    "validation/corrected/exgent-v2/specs/smarthome.json": "cb947e1d81a020bc3434365fd91577bbce6f4262b47b0b5f0d8674c2e873408a"
+  },
+  "dtmc_observation": {
+    "\"team_formed\"": "(ph=2 & \"team_formed\")",
+    "\"overstaffed\"": "(ph=2 & \"overstaffed\")",
+    "\"over_budget\"": "(ph=2 & \"over_budget\")",
+    "\"all_comfortable\"": "(ph=0 & \"all_comfortable\")"
+  },
+  "parts": {
+    "encodings": {
+      "finished": "2026-11-12 22:15:51",
+      "seconds": 31.2
+    },
+    "conformance": {
+      "finished": "2026-11-12 22:59:07",
+      "seconds": 2596.6
+    },
+    "tiebreak": {
+      "finished": "2026-11-12 22:59:59",
+      "seconds": 51.3
+    },
+    "dtmc": {
+      "finished": "2026-11-12 23:12:29",
+      "seconds": 741.3
+    },
+    "scalability": {
+      "finished": "2026-11-13 00:23:32",
+      "seconds": 4263.0
+    }
+  }
+}

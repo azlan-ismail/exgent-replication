@@ -1,0 +1,52 @@
+{
+ "scenario": "SmartHome",
+ "N": 4,
+ "runs": 3000,
+ "seed": 20261112,
+ "params": {
+  "N": 3,
+  "TOUT": 5.0,
+  "A": 0.08,
+  "B": 2.5,
+  "TINIT": 16.0,
+  "SIGMA": 0.4,
+  "PARRIVE": 0.25,
+  "PLEAVE": 0.08,
+  "TMIN": 12.0,
+  "DT": 1.5,
+  "TCOLD": 18.0,
+  "TCOMF": 21.0,
+  "TIES": 1.0
+ },
+ "results": {
+  "SH1": {
+   "estimate": 1.0,
+   "ci_low": 0.9987211043351955,
+   "ci_high": 1.0,
+   "kind": "probability",
+   "runs": 3000
+  },
+  "SH2": {
+   "estimate": 51.98733333333333,
+   "ci_low": 51.916412964839374,
+   "ci_high": 52.05825370182729,
+   "kind": "expectation",
+   "runs": 3000
+  },
+  "SH3": {
+   "estimate": 11.857,
+   "ci_low": 11.800509726680172,
+   "ci_high": 11.913490273319827,
+   "kind": "expectation",
+   "runs": 3000
+  },
+  "SH4": {
+   "estimate": 0.05566666666666667,
+   "ci_low": 0.0480159348645424,
+   "ci_high": 0.06445391041624739,
+   "kind": "probability",
+   "runs": 3000
+  }
+ },
+ "wall_s": 2.7799577713012695
+}

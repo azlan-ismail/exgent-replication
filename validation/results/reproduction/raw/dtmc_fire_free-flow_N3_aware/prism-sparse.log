@@ -1,0 +1,183 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 18:20:15 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=5g
+Command line: prism -javamaxmem 5g -sparse /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_fire_free-flow_N3_aware/model.sm /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_fire_free-flow_N3_aware/model.props
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_fire_free-flow_N3_aware/model.sm"...
+
+Type:        DTMC
+Modules:     Period FireBrigade_1_brigadeState FireBrigade_1_loc FireBrigade_1_water FireBrigade_2_brigadeState FireBrigade_2_loc FireBrigade_2_water FireBrigade_3_brigadeState FireBrigade_3_loc FireBrigade_3_water Environment_fire
+Variables:   ph brigadeState_1 loc_1 prog_1 water_1 brigadeState_2 loc_2 prog_2 water_2 brigadeState_3 loc_3 prog_3 water_3 fire
+Labels:      "fire_out" "burned_down" "done" "team_formed" "overstaffed"
+Rewards:     "time"
+
+Parsing properties file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_fire_free-flow_N3_aware/model.props"...
+
+5 properties:
+(1) P=? [ F<=90 "fire_out" ]
+(2) P=? [ F "burned_down" ]
+(3) R{"time"}=? [ F "done" ]
+(4) P=? [ F<=6 "team_formed" ]
+(5) P=? [ F "overstaffed" ]
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=90 "fire_out" ]
+
+Building model (engine:symbolic)...
+
+Warning: Update 2 of command 1 of module "FireBrigade_1_water" doesn't do anything (line 102, column 1513)
+
+Warning: Update 2 of command 1 of module "FireBrigade_2_water" doesn't do anything (line 126, column 1513)
+
+Warning: Update 2 of command 1 of module "FireBrigade_3_water" doesn't do anything (line 150, column 1513)
+
+Computing reachable states...
+
+Reachability (BFS): 318 iterations in 84.99 seconds (average 0.267264, setup 0.00)
+
+Time for model construction: 81.064 seconds.
+
+Type:        DTMC
+States:      6150558 (1 initial)
+Transitions: 16273622
+
+Transition matrix: 177272 nodes (33 terminal), 16273622 minterms, vars: 46r/46c
+
+Prob0: 346 iterations in 92.97 seconds (average 0.268699, setup 0.00)
+
+yes = 40665, no = 1574318, maybe = 4535575
+
+Computing probabilities...
+Engine: Sparse
+
+Building sparse matrix... [n=6150558, nnz=12084005, compact] [52.0 MB]
+Creating vector for yes... [dist=2, compact] [11.7 MB]
+Allocating iteration vectors... [2 x 46.9 MB]
+TOTAL: [157.5 MB]
+
+Starting iterations...
+
+Iterative method: 90 iterations in 7.02 seconds (average 0.045333, setup 2.94)
+
+Value in the initial state: 0.7805257326714903
+
+Time for model checking: 94.772 seconds.
+
+Result: 0.7805257326714903 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F "burned_down" ]
+
+Prob0: 85 iterations in 14.66 seconds (average 0.172471, setup 0.00)
+
+Prob1: 346 iterations in 66.88 seconds (average 0.193295, setup 0.00)
+
+yes = 1574318, no = 54132, maybe = 4522108
+
+Computing remaining probabilities...
+Engine: Sparse
+
+Building sparse matrix... [n=6150558, nnz=12067382, compact] [51.9 MB]
+Creating vector for diagonals... [dist=1, compact] [11.7 MB]
+Creating vector for RHS... [dist=2, compact] [11.7 MB]
+Allocating iteration vectors... [2 x 46.9 MB]
+TOTAL: [169.2 MB]
+
+Starting iterations...
+Iteration 76: max relative diff=246.966102, 5.01 sec so far
+Iteration 152: max relative diff=0.338039, 10.05 sec so far
+Iteration 227: max relative diff=0.159730, 15.08 sec so far
+Iteration 304: max relative diff=0.095250, 20.13 sec so far
+Iteration 379: max relative diff=0.061775, 25.18 sec so far
+Iteration 454: max relative diff=0.042035, 30.23 sec so far
+Iteration 534: max relative diff=0.029637, 35.29 sec so far
+Iteration 610: max relative diff=0.020074, 40.32 sec so far
+Iteration 685: max relative diff=0.015211, 45.37 sec so far
+Iteration 740: max relative diff=0.011951, 50.39 sec so far
+Iteration 757: max relative diff=0.011071, 55.44 sec so far
+Iteration 825: max relative diff=0.008909, 60.48 sec so far
+Iteration 907: max relative diff=0.006510, 65.53 sec so far
+Iteration 982: max relative diff=0.005012, 70.56 sec so far
+Iteration 1062: max relative diff=0.003906, 75.57 sec so far
+Iteration 1149: max relative diff=0.002802, 80.62 sec so far
+Iteration 1234: max relative diff=0.002143, 85.69 sec so far
+Iteration 1274: max relative diff=0.001834, 91.11 sec so far
+Iteration 1301: max relative diff=0.001697, 96.51 sec so far
+Iteration 1329: max relative diff=0.001579, 101.57 sec so far
+Iteration 1404: max relative diff=0.001191, 106.58 sec so far
+Iteration 1485: max relative diff=0.000923, 111.62 sec so far
+Iteration 1570: max relative diff=0.000690, 116.65 sec so far
+Iteration 1643: max relative diff=0.000531, 121.67 sec so far
+Iteration 1721: max relative diff=0.000418, 126.69 sec so far
+Iteration 1802: max relative diff=0.000311, 131.71 sec so far
+Iteration 1885: max relative diff=0.000235, 136.76 sec so far
+Iteration 1972: max relative diff=0.000175, 141.81 sec so far
+Iteration 2051: max relative diff=0.000131, 146.86 sec so far
+Iteration 2127: max relative diff=0.000101, 151.92 sec so far
+Iteration 2209: max relative diff=0.000076, 156.93 sec so far
+Iteration 2289: max relative diff=0.000058, 161.94 sec so far
+Iteration 2365: max relative diff=0.000044, 166.98 sec so far
+Iteration 2439: max relative diff=0.000034, 172.47 sec so far
+Iteration 2509: max relative diff=0.000027, 177.49 sec so far
+Iteration 2586: max relative diff=0.000020, 182.56 sec so far
+Iteration 2652: max relative diff=0.000016, 187.58 sec so far
+Iteration 2738: max relative diff=0.000012, 192.62 sec so far
+Iteration 2822: max relative diff=0.000009, 197.65 sec so far
+Iteration 2909: max relative diff=0.000007, 202.71 sec so far
+Iteration 2992: max relative diff=0.000005, 207.76 sec so far
+Iteration 3075: max relative diff=0.000004, 212.80 sec so far
+Iteration 3161: max relative diff=0.000003, 217.84 sec so far
+Iteration 3246: max relative diff=0.000002, 222.85 sec so far
+Iteration 3332: max relative diff=0.000001, 227.91 sec so far
+Iteration 3416: max relative diff=0.000001, 232.92 sec so far
+
+Jacobi: 3436 iterations in 237.13 seconds (average 0.068129, setup 3.04)
+
+Value in the initial state: 0.14507121353115726
+
+Time for model checking: 313.536 seconds.
+
+Result: 0.14507121353115726 (+/- 1.444708610503604E-6 estimated; rel err 9.958616705121315E-6)
+
+---------------------------------------------------------------------
+
+Model checking: R{"time"}=? [ F "done" ]
+
+Prob0: 64 iterations in 8.04 seconds (average 0.125625, setup 0.00)
+
+Prob1: 1 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+goal = 341376, inf = 0, maybe = 5809182
+
+Computing remaining rewards...
+Engine: Sparse
+
+Building sparse matrix... [n=6150558, nnz=15932246, compact] [66.6 MB]
+Creating vector for diagonals... [dist=1, compact] [11.7 MB]
+Creating vector for RHS... [dist=2, compact] [11.7 MB]
+Allocating iteration vectors... [2 x 46.9 MB]
+TOTAL: [184.0 MB]
+
+Starting iterations...
+Iteration 86: max relative diff=0.035714, 5.06 sec so far
+Iteration 171: max relative diff=0.017522, 10.08 sec so far
+Iteration 253: max relative diff=0.011732, 15.09 sec so far
+Iteration 305: max relative diff=0.009575, 20.12 sec so far
+Iteration 373: max relative diff=0.007482, 25.17 sec so far
+Iteration 454: max relative diff=0.005751, 30.21 sec so far
+Iteration 521: max relative diff=0.004704, 35.22 sec so far
+Iteration 604: max relative diff=0.003671, 40.23 sec so far
+Iteration 686: max relative diff=0.002898, 45.24 sec so far
+Iteration 765: max relative diff=0.002283, 50.30 sec so far
+Iteration 842: max relative diff=0.001839, 55.35 sec so far
+Iteration 913: max relative diff=0.001483, 60.37 sec so far
+Iteration 990: max relative diff=0.001170, 65.40 sec so far
+Iteration 1067: max relative diff=0.000930, 70.44 sec so far
+Iteration 1139: max relative diff=0.000743, 75.49 sec so far
+Iteration 1221: max relative diff=0.000568, 80.67 sec so far

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="ASCII"?>
+<tcoel2:TcoelModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:tcoel2="http://exgent/tcoel2" name="SmartHome" sourceFile="../../scenarios/SmartHomeScenario.scala" terminal="false" period="1.0">
+  <traits>StateSpaceTrait</traits>
+  <traits>StatisticsTrait</traits>
+  <enums name="HeaterMirror">
+    <literals>HeatingMirror</literals>
+    <literals>EcoMirror</literals>
+    <literals>StandbyMirror</literals>
+  </enums>
+  <componentTypes name="Heater" count="N" constraint="Operational &amp;&amp; (Heating -> (heaterState == HeatingMirror &amp;&amp; !comfortable)) &amp;&amp; (Eco &lt;-> (!occupied &amp;&amp; tooCold))" syncVar="heaterState" syncDefault="StandbyMirror">
+    <states name="Heating" kind="atomic"/>
+    <states name="Eco" kind="atomic"/>
+    <states name="Standby" kind="atomic"/>
+    <states name="Operational" kind="or">
+      <children>Heating</children>
+      <children>Eco</children>
+      <children>Standby</children>
+    </states>
+    <knowledge name="heaterState" type="enum" enumType="HeaterMirror" init="StandbyMirror" origin="scala"/>
+    <knowledge name="roomTemperature" type="opaque" enumType="Double" origin="scala"/>
+    <knowledge name="roomId" type="opaque" enumType="Int" origin="scala"/>
+    <knowledge name="temp" type="int" min="0" max="LT" init="floor((TINIT - TMIN) / DT)" origin="abstraction"/>
+    <knowledge name="occ" type="bool" init="true" origin="abstraction"/>
+    <predicates name="occupied" expr="occ" origin="scala"/>
+    <predicates name="tooCold" expr="TMIN + DT * (temp + 1) &lt;= TCOLD" origin="scala"/>
+    <predicates name="comfortable" expr="TMIN + DT * temp >= TCOMF" origin="scala"/>
+    <utility state="Heating" weight="2.0"/>
+    <utility state="Eco" weight="1.0"/>
+    <syncRules state="Heating" value="HeatingMirror"/>
+    <syncRules state="Eco" value="EcoMirror"/>
+    <actions name="warm" guard="temp &lt; LT" trait="StateSpaceTrait" rate="max(0, B * (heaterState == HeatingMirror ? 1 : (heaterState == EcoMirror ? 0.5 : 0)) - A * (TMIN + DT * (temp + 0.5) - TOUT)) / DT" origin="abstraction">
+      <updates var="temp" expr="temp + 1"/>
+    </actions>
+    <actions name="cool" guard="temp > 0" trait="StateSpaceTrait" rate="max(0, A * (TMIN + DT * (temp + 0.5) - TOUT) - B * (heaterState == HeatingMirror ? 1 : (heaterState == EcoMirror ? 0.5 : 0))) / DT" origin="abstraction">
+      <updates var="temp" expr="temp - 1"/>
+    </actions>
+    <actions name="arrive" guard="!occ" trait="StatisticsTrait" rate="PARRIVE" origin="abstraction">
+      <updates var="occ" expr="true"/>
+    </actions>
+    <actions name="leave" guard="occ" trait="StatisticsTrait" rate="PLEAVE" origin="abstraction">
+      <updates var="occ" expr="false"/>
+    </actions>
+  </componentTypes>
+  <componentTypes name="Controller" count="1" initiatorOnly="true" constraint="true"/>
+  <ensembles name="HeatingBudget" initiator="Controller" roleName="heaters" memberType="Heater" eligibility="occupied &amp;&amp; !comfortable" minCard="1" maxCard="2" utilityFn="coldness" effectVar="heaterState" effectValue="HeatingMirror" deliveryTrait="" deliveryProb="1" priorityTrait="StateSpaceTrait" priority="LT - temp" status="modelled"/>
+  <environment name="Environment" count="1" constraint="true"/>
+  <params name="N" value="2.0" origin="environment"/>
+  <params name="TOUT" value="5.0" origin="environment"/>
+  <params name="A" value="0.08" origin="environment"/>
+  <params name="B" value="2.5" origin="environment"/>
+  <params name="TINIT" value="16.0" origin="environment"/>
+  <params name="SIGMA" value="0.4" origin="environment"/>
+  <params name="PARRIVE" value="0.25" origin="environment"/>
+  <params name="PLEAVE" value="0.08" origin="environment"/>
+  <params name="TMIN" value="15.0" origin="environment"/>
+  <params name="DT" value="3.0" origin="environment"/>
+  <params name="TCOLD" value="18.0" origin="environment"/>
+  <params name="TCOMF" value="21.0" origin="environment"/>
+  <params name="TIES" value="1.0" origin="environment"/>
+  <params name="LT" value="3.0" origin="abstraction"/>
+  <labels name="over_budget" expr="count(Heater, heaterState == HeatingMirror) > 2"/>
+  <labels name="all_comfortable" expr="count(Heater, comfortable) == N"/>
+  <rewards name="energy" expr="count(Heater, heaterState == HeatingMirror) + 0.5 * count(Heater, heaterState == EcoMirror)"/>
+  <rewards name="discomfort" expr="count(Heater, occ &amp;&amp; tooCold)"/>
+  <requirements id="SH1" text="More than two heaters run at once within 24 periods (budget violation)." csl="P=? [ F&lt;=24 &quot;over_budget&quot; ]"/>
+  <requirements id="SH2" text="Expected heating energy over 24 periods (heater-periods)." csl="R{&quot;energy&quot;}=? [ C&lt;=24 ]"/>
+  <requirements id="SH3" text="Expected occupied-and-cold room-periods over 24 periods." csl="R{&quot;discomfort&quot;}=? [ C&lt;=24 ]"/>
+  <requirements id="SH4" text="All rooms reach comfort within 8 periods." csl="P=? [ F&lt;=8 &quot;all_comfortable&quot; ]"/>
+</tcoel2:TcoelModel>

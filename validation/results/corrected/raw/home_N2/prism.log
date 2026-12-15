@@ -1,0 +1,92 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 18:13:23 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=5g
+Command line: prism -javamaxmem 5g -explicit /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/home_N2/model.sm /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/home_N2/model.props
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/home_N2/model.sm"...
+
+Type:        DTMC
+Modules:     Period Heater_1_heaterState Heater_1_temp Heater_1_occ Heater_2_heaterState Heater_2_temp Heater_2_occ
+Variables:   ph heaterState_1 temp_1 occ_1 heaterState_2 temp_2 occ_2
+Labels:      "over_budget" "all_comfortable"
+Rewards:     "energy" "discomfort"
+
+Parsing properties file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/home_N2/model.props"...
+
+4 properties:
+(1) P=? [ F<=72 "over_budget" ]
+(2) R{"energy"}=? [ C<=72 ]
+(3) R{"discomfort"}=? [ C<=72 ]
+(4) P=? [ F<=24 "all_comfortable" ]
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=72 "over_budget" ]
+
+Building model (engine:explicit)...
+
+Computing reachable states... 642 states
+Reachable states exploration and model construction done in 0.091 secs.
+Sorting reachable states list...
+
+Time for model construction: 0.153 seconds.
+
+Type:        DTMC
+States:      642 (1 initial)
+Transitions: 2157
+
+Starting bounded probabilistic reachability...
+Bounded probabilistic reachability took 72 iterations and 0.006 seconds.
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.013 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"energy"}=? [ C<=72 ]
+Building reward structure...
+
+Starting backwards cumulative rewards computation...
+Backwards cumulative rewards computation took 72 iters and 0.005 seconds.
+
+Value in the initial state: 26.694358645567227
+
+Time for model checking: 0.01 seconds.
+
+Result: 26.694358645567227 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"discomfort"}=? [ C<=72 ]
+Building reward structure...
+
+Starting backwards cumulative rewards computation...
+Backwards cumulative rewards computation took 72 iters and 0.004 seconds.
+
+Value in the initial state: 4.632282947755644
+
+Time for model checking: 0.006 seconds.
+
+Result: 4.632282947755644 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=24 "all_comfortable" ]
+
+Starting bounded probabilistic reachability...
+Bounded probabilistic reachability took 24 iterations and 0.005 seconds.
+
+Value in the initial state: 0.686253763459996
+
+Time for model checking: 0.005 seconds.
+
+Result: 0.686253763459996 (exact floating point)
+
+Picked up JAVA_TOOL_OPTIONS: 

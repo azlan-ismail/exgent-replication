@@ -1,0 +1,3 @@
+P=? [ F<=90 "fire_out" ]
+P=? [ F<=90 "burned_down" ]
+P=? [ F<=6 "team_formed" ]

@@ -1,0 +1,16 @@
+--- stage3/runtime/SmartHomeScenario.scala
++++ stage4/runtime/SmartHomeScenario.scala
+@@ -126,7 +126,12 @@
+     val heaters = role("heaters", components.select[Heater])
+ 
+     membership {
+-      heaters.all(heater => heater.occupied && !heater.comfortable) &&
++      heaters.all(heater => heater.occupied && !heater.comfortable &&
++        SmartHomeScenario.this.components.collect { case h: Heater => h }.count(other => other.occupied && !other.comfortable &&
++          (coldness(other) > coldness(heater) ||
++            (coldness(other) == coldness(heater) &&
++              ((other.heaterState == HeatingMirror && heater.heaterState != HeatingMirror) ||
++                ((other.heaterState == HeatingMirror) == (heater.heaterState == HeatingMirror) && other.roomId < heater.roomId))))) < 2) &&
+         heaters.cardinality >= 1 && heaters.cardinality <= 2
+     }
+ 

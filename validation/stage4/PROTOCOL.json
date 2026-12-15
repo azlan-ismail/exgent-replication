@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-03",
+  "base_commit": "71cc64fda85c9ee4cfd97dce6f9a04ff2eedaa56",
+  "runtime": "explicit stable policy refinement, same Stage3 inputs, all membership identities must agree",
+  "sensitivity": {
+    "runs": 20000,
+    "seed": 20261108,
+    "N": [
+      2,
+      3,
+      4
+    ],
+    "sigma": [
+      0,
+      0.4,
+      0.8
+    ],
+    "h": [
+      1,
+      0.5,
+      0.25
+    ],
+    "threshold_pairs": [
+      [
+        17.5,
+        20.5
+      ],
+      [
+        18,
+        21
+      ],
+      [
+        18.5,
+        21.5
+      ]
+    ],
+    "horizon": 24,
+    "comfort_horizon": 8,
+    "policies": [
+      "stable",
+      "reverse_id",
+      "switch_first"
+    ],
+    "intervals": "paired normal nominal95; Bonferroni simultaneous family for SH4 only; all configurations retained"
+  },
+  "MDP": {
+    "N": 3,
+    "h": 1,
+    "sigma": 0,
+    "horizon": 8,
+    "max_layer_states": 250000,
+    "max_total_states": 600000,
+    "scope": "all optimal subsets, stochastic occupancy, deterministic quantized thermal model"
+  },
+  "external": "upstream example.TestScenario; preserve unsupported multi-role/multi-team behavior; assess admission and executable runtime without claiming automatic translation"
+}

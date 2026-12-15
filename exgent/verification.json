@@ -1,0 +1,457 @@
+{
+  "identical": 88,
+  "different_or_failed": 0,
+  "skipped": 2,
+  "rows": [
+    {
+      "folder": "validation/step5/adapted_farm/evaluation/nominal",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/adapted_farm/evaluation_v2/delivery_disabled",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/adapted_farm/evaluation_v2/nominal",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/adapted_farm/evaluation_v2/perfect_delivery",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/adapted_farm/evaluation_v2/slow_charging",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/adapted_farm/pilot",
+      "status": "skipped",
+      "note": "pilot run; its specification was revised afterwards, and the generator copy used at the time differs from it in the same way"
+    },
+    {
+      "folder": "validation/step5/factorial/000",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/factorial/001",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/factorial/010",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/factorial/011",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/factorial/100",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/factorial/101",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/factorial/110",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/factorial/111",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/generated/000",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/generated/001",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/generated/010",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/generated/011",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/generated/100",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/generated/101",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/generated/110",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/generated/111",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/generated/control_D_0",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/generated/control_D_1",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/generated/control_P_0",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/generated/control_P_1",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/generated/control_T_0",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/generated/control_T_1",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/independent_afcens/rejected_diagnostic",
+      "status": "skipped",
+      "note": "recorded generation reported errors"
+    },
+    {
+      "folder": "validation/step5/regression/development",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/step5/regression/original",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_fire_congested_N2_agnostic",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_fire_congested_N2_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_fire_congested_N3_agnostic",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_fire_congested_N3_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_fire_congested_N4_agnostic",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_fire_congested_N4_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_fire_congested_N5_agnostic",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_fire_congested_N5_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_fire_free-flow-R1_N3_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_fire_free-flow-R2_N3_agnostic",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_fire_free-flow-R2_N3_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_fire_free-flow-R3_N3_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_home_default_N2_agnostic",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_home_default_N2_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_home_default_N3_agnostic",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_home_default_N3_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_home_default_N4_agnostic",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/conf_home_default_N4_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/dtmc_fire_congested_N2_agnostic",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/dtmc_fire_congested_N2_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/dtmc_fire_congested_N3_agnostic",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/dtmc_fire_congested_N3_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/dtmc_fire_free-flow_N2_agnostic",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/dtmc_fire_free-flow_N2_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/dtmc_fire_free-flow_N3_agnostic",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/dtmc_fire_free-flow_N3_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/dtmc_home_default_N2_agnostic",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/dtmc_home_default_N2_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/dtmc_home_default_N3_agnostic",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/dtmc_home_default_N3_aware",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/enc_fire_agnostic_counting",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/enc_fire_agnostic_product",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/enc_fire_aware_counting",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/enc_fire_aware_product",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/enc_home_agnostic_counting",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/enc_home_agnostic_product",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/enc_home_aware_counting",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/enc_home_aware_product",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_fire_counting_N2",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_fire_counting_N3",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_fire_counting_N4",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_fire_counting_N5",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_fire_counting_N6",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_fire_product_N2",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_fire_product_N3",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_fire_product_N4",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_fire_product_N5",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_home_counting_N2",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_home_counting_N3",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_home_counting_N4",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_home_counting_N5",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_home_counting_N6",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_home_counting_N7",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_home_counting_N8",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_home_product_N2",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_home_product_N3",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_home_product_N4",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_home_product_N5",
+      "status": "identical",
+      "note": ""
+    },
+    {
+      "folder": "validation/v3/results/raw/scal_home_product_N6",
+      "status": "identical",
+      "note": ""
+    }
+  ]
+}

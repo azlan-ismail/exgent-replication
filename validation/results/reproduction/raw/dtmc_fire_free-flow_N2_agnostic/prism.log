@@ -1,0 +1,158 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 18:22:03 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=5g
+Command line: prism -javamaxmem 5g -sparse /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_fire_free-flow_N2_agnostic/model.sm /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_fire_free-flow_N2_agnostic/model.props
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_fire_free-flow_N2_agnostic/model.sm"...
+
+Type:        DTMC
+Modules:     Period FireBrigade_1_brigadeState FireBrigade_1_loc FireBrigade_1_water FireBrigade_2_brigadeState FireBrigade_2_loc FireBrigade_2_water Environment_fire
+Variables:   ph brigadeState_1 loc_1 prog_1 water_1 brigadeState_2 loc_2 prog_2 water_2 fire
+Labels:      "fire_out" "burned_down" "done" "team_formed" "overstaffed"
+Rewards:     "time"
+
+Parsing properties file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_fire_free-flow_N2_agnostic/model.props"...
+
+5 properties:
+(1) P=? [ F<=90 "fire_out" ]
+(2) P=? [ F "burned_down" ]
+(3) R{"time"}=? [ F "done" ]
+(4) P=? [ F<=6 "team_formed" ]
+(5) P=? [ F "overstaffed" ]
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=90 "fire_out" ]
+
+Building model (engine:symbolic)...
+
+Warning: Update 2 of command 1 of module "FireBrigade_1_brigadeState" doesn't do anything ("true", line 70, column 386)
+
+Warning: Update 2 of command 1 of module "FireBrigade_1_loc" doesn't do anything ("true", line 78, column 208)
+
+Warning: Update 2 of command 2 of module "FireBrigade_1_loc" doesn't do anything ("true", line 79, column 205)
+
+Warning: Update 2 of command 1 of module "FireBrigade_1_water" doesn't do anything (line 85, column 1413)
+
+Warning: Update 2 of command 1 of module "FireBrigade_2_brigadeState" doesn't do anything ("true", line 91, column 385)
+
+Warning: Update 2 of command 1 of module "FireBrigade_2_loc" doesn't do anything ("true", line 99, column 208)
+
+Warning: Update 2 of command 2 of module "FireBrigade_2_loc" doesn't do anything ("true", line 100, column 205)
+
+Warning: Update 2 of command 1 of module "FireBrigade_2_water" doesn't do anything (line 106, column 1413)
+
+Warning: Update 2 of command 1 of module "Environment_fire" doesn't do anything (line 112, column 1209)
+
+Computing reachable states...
+
+Reachability (BFS): 105 iterations in 0.03 seconds (average 0.000286, setup 0.00)
+
+Time for model construction: 0.098 seconds.
+
+Type:        DTMC
+States:      105 (1 initial)
+Transitions: 105
+
+Transition matrix: 2296 nodes (2 terminal), 105 minterms, vars: 33r/33c
+
+yes = 0, no = 105, maybe = 0
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.004 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F "burned_down" ]
+
+Prob0: 103 iterations in 0.02 seconds (average 0.000194, setup 0.00)
+
+Prob1: 1 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+yes = 105, no = 0, maybe = 0
+
+Value in the initial state: 1.0
+
+Time for model checking: 0.016 seconds.
+
+Result: 1.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"time"}=? [ F "done" ]
+
+Prob0: 103 iterations in 0.01 seconds (average 0.000097, setup 0.00)
+
+Prob1: 1 iterations in 0.01 seconds (average 0.010000, setup 0.00)
+
+goal = 3, inf = 0, maybe = 102
+
+Computing remaining rewards...
+Engine: Sparse
+
+Building sparse matrix... [n=105, nnz=102, compact] [0.5 KB]
+Creating vector for diagonals... [dist=1, compact] [0.2 KB]
+Creating vector for RHS... [dist=2, compact] [0.2 KB]
+Allocating iteration vectors... [2 x 0.8 KB]
+TOTAL: [2.6 KB]
+
+Starting iterations...
+
+Jacobi: 102 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+Value in the initial state: 34.0
+
+Time for model checking: 0.015 seconds.
+
+Result: 34.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=6 "team_formed" ]
+
+Prob0: 2 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+yes = 52, no = 52, maybe = 1
+
+Computing probabilities...
+Engine: Sparse
+
+Building sparse matrix... [n=105, nnz=1, compact] [0.1 KB]
+Creating vector for yes... [dist=2, compact] [0.2 KB]
+Allocating iteration vectors... [2 x 0.8 KB]
+TOTAL: [2.0 KB]
+
+Starting iterations...
+
+Iterative method: 6 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+Value in the initial state: 1.0
+
+Time for model checking: 0.004 seconds.
+
+Result: 1.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F "overstaffed" ]
+
+yes = 0, no = 105, maybe = 0
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.001 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Note: There were 9 warnings during computation.
+
+Picked up JAVA_TOOL_OPTIONS: 

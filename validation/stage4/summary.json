@@ -1,0 +1,128 @@
+{
+  "version": "4.0.0",
+  "base_commit": "71cc64fda85c9ee4cfd97dce6f9a04ff2eedaa56",
+  "runtime_checks": 49664,
+  "runtime_periods": 10016,
+  "policy_identical_paths": 200,
+  "nonunique_primary_optima_checked": 334,
+  "mdp": {
+    "configuration": {
+      "N": 3,
+      "h": 1,
+      "sigma": 0,
+      "horizon": 8,
+      "max_layer_states": 250000,
+      "max_total_states": 600000,
+      "scope": "all optimal subsets, stochastic occupancy, deterministic quantized thermal model"
+    },
+    "layer_states": [
+      1,
+      24,
+      48,
+      96,
+      120,
+      144,
+      752,
+      1984,
+      3808
+    ],
+    "total_states": 6977,
+    "state_actions": 3364,
+    "nonunique_state_occurrences": 174,
+    "property_order": [
+      "comfort_min",
+      "comfort_max",
+      "budget_min",
+      "budget_max",
+      "energy_min",
+      "energy_max",
+      "discomfort_min",
+      "discomfort_max"
+    ],
+    "backward_induction": [
+      0.006820598342961321,
+      0.03738859124544201,
+      0.9573104653911415,
+      0.9671457524203712,
+      16.01295670204526,
+      16.04683851840751,
+      4.94678046875,
+      4.94678046875
+    ],
+    "build_s": 1.6728981279993604,
+    "scope": "independently implemented bounded semantic MDP, not ExGenT-generated; sigma=0 only",
+    "prism_status": "ok",
+    "prism_values": [
+      0.006820598342961321,
+      0.03738859124544201,
+      0.9573104653911415,
+      0.9671457524203712,
+      16.01295670204526,
+      16.04683851840751,
+      4.946780468749999,
+      4.946780468749999
+    ],
+    "max_prism_difference": 8.881784197001252e-16
+  },
+  "target": {
+    "states": 14099,
+    "transitions": 35225,
+    "phase_counts": {
+      "0": 7201,
+      "1": 3880,
+      "2": 3018
+    },
+    "max_kernel_difference": 2.7755575615628914e-17,
+    "failures": [],
+    "prism_values_comfort_budget_energy_discomfort": [
+      0.006820598342961321,
+      0.9573104653911415,
+      16.01295670204526,
+      4.94678046875
+    ],
+    "inside_mdp_bounds": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "scope": "ExGenT control, modified thermal backend; N3 h1 sigma0 full reachable kernel; XMI describes pre-backend control"
+  },
+  "external_cases": 36,
+  "external_translation_admitted": false,
+  "sensitivity": {
+    "grid_configurations": 243,
+    "continuous_configurations": 81,
+    "simulated_paths": 6480000,
+    "paired_property_comparisons": 972,
+    "nonmonotone_SH4_groups": 42,
+    "SH4_groups": 81,
+    "simultaneous_SH4_intervals_excluding_zero": 153,
+    "grid_clips": 0,
+    "continuous_clips_unique": 0
+  },
+  "independent_simulation_checks": {
+    "configurations": 324,
+    "runs_per_configuration": 40,
+    "outcome_checks": 51840,
+    "max_difference": 0,
+    "oracle": "scalar exhaustive feasible-subset optimisation with independent state updates"
+  },
+  "prior_integrity": {
+    "stage2": 93,
+    "stage3": 56,
+    "original_source_files": 38
+  },
+  "closed_gates": [
+    "explicit policy refinement in tested runtime",
+    "bounded optimal-tie reference and target inclusion",
+    "frozen approximation sensitivity with independent implementation check",
+    "external controlled runtime and documented scope boundary"
+  ],
+  "open_gates": [
+    "third independently developed successfully translated application",
+    "sound static source admission and verified extractor",
+    "general ExGenT MDP backend",
+    "continuous feedback threshold-property error guarantee"
+  ]
+}

@@ -1,0 +1,51 @@
+--- a/exgent-v2/src/exgent2/Transform.java
++++ b/exgent-v2/src/exgent2/Transform.java
+@@ -229,6 +229,26 @@
+             List<Integer> best = new ArrayList<>();
+             for (int sub = 0; sub < (1 << s); sub++) {
+                 final int fs = sub;
++                // TCOF StateSetOr is exclusive; StateSetAnd selects all children.
++                // Child membership also implies membership in its parent group.
++                boolean validGroups = true;
++                for (StateDecl group : composite.values()) {
++                    if (!Set.of("or", "and").contains(group.kind) || group.children.isEmpty())
++                        throw new IllegalArgumentException("unsupported composite state: " + group.name);
++                    int selectedChildren = 0;
++                    for (String child : group.children) {
++                        int childIndex = atomic.indexOf(child);
++                        if (childIndex < 0)
++                            throw new IllegalArgumentException("nested or unknown state child requires explicit semantics: " + child);
++                        if (((fs >> childIndex) & 1) == 1) selectedChildren++;
++                    }
++                    if ((group.kind.equals("or") && selectedChildren > 1)
++                            || (group.kind.equals("and") && selectedChildren > 0 && selectedChildren < group.children.size())) {
++                        validGroups = false;
++                        break;
++                    }
++                }
++                if (!validGroups) continue;
+                 Expr r = cv.pe(name -> {
+                     int ix = atomic.indexOf(name);
+                     if (ix >= 0) return new Bool(((fs >> ix) & 1) == 1);
+--- a/exgent-v2/sim/firebrigade_sim.py
++++ b/exgent-v2/sim/firebrigade_sim.py
+@@ -79,7 +79,7 @@
+             mirror_prot = mirror[i] == PROT
+ 
+             def constraint(sel):
+-                operational = len(sel) > 0
++                operational = len(sel) == 1  # TCOF StateOr selects exactly one child
+                 imp = ("Protecting" not in sel) or mirror_prot
+                 equiv = ("Refilling" in sel) == (refilling_at_refuge or tank_empty)
+                 return operational and imp and equiv
+--- a/exgent-v2/sim/smarthome_sim.py
++++ b/exgent-v2/sim/smarthome_sim.py
+@@ -47,7 +47,7 @@
+             mirror_heat = mirror[i] == HEAT
+ 
+             def constraint(sel):
+-                return (len(sel) > 0
++                return (len(sel) == 1  # TCOF StateOr is exclusive
+                         and (("Heating" not in sel) or (mirror_heat and not comfortable))
+                         and (("Eco" in sel) == ((not occ[i]) and too_cold)))
+ 

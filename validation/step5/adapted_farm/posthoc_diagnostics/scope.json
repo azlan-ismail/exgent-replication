@@ -1,0 +1,7 @@
+{
+  "classification": "post-hoc exploratory clarification of F4, not predeclared confirmatory outcomes",
+  "nominal_reference_diagnostic_already_observed": true,
+  "model_sha256": "36a7fd30b757e50479442b3e53d751944d0119932302b8bea85b7acee847716a",
+  "model_modified": false,
+  "horizon_steps": 60
+}

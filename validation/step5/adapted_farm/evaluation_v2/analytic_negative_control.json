@@ -1,0 +1,7 @@
+{
+  "formula": "1 - sum(k=0..2, choose(20,k)*0.25^k*0.75^(20-k))",
+  "analytic_probability": 0.9087395675351218,
+  "target_probability": 0.9087395675351218,
+  "absolute_error": 0.0,
+  "other_three_properties_zero": true
+}

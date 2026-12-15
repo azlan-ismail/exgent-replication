@@ -1,0 +1,257 @@
+{
+  "scenario": "FireBrigade",
+  "source": "../../../../scenarios/ProtectScenario.scala",
+  "period": 1.0,
+  "params": {
+    "N": 4,
+    "XMAX": 100.0,
+    "X0": 30.0,
+    "G": 4.5,
+    "SIGMA": 1.5,
+    "E": 4.0,
+    "WCAP": 16.0,
+    "WUSE": 1.0,
+    "REFILL": 4.0,
+    "SPEED": 16,
+    "TRAFFIC": 0.8,
+    "PMSG": 0.5,
+    "TIES": 1.0
+  },
+  "abstraction": {
+    "L": 3,
+    "W": 1,
+    "KT": 1
+  },
+  "map": {
+    "width": 20,
+    "height": 20,
+    "blocked": [
+      [
+        5,
+        0,
+        6,
+        11
+      ],
+      [
+        9,
+        7,
+        10,
+        19
+      ],
+      [
+        13,
+        3,
+        14,
+        12
+      ]
+    ],
+    "places": {
+      "Station": [
+        1,
+        1
+      ],
+      "Fire": [
+        16,
+        15
+      ],
+      "Refuge": [
+        3,
+        17
+      ],
+      "Outpost": [
+        15,
+        14
+      ]
+    }
+  },
+  "components": {
+    "FireBrigade": {
+      "count": "N",
+      "knowledge": {
+        "brigadeState": {
+          "enum": "MirrorState",
+          "init": "IdleMirror"
+        },
+        "loc": {
+          "values": [
+            "Station",
+            "Fire",
+            "Refuge",
+            "Outpost"
+          ],
+          "init": "Station"
+        },
+        "water": {
+          "min": 0,
+          "max": "W",
+          "init": "W"
+        }
+      },
+      "predicates": {
+        "tankEmpty": "water == 0",
+        "refillingAtRefuge": "loc == Refuge && water < W",
+        "sameLocations": "true",
+        "extinguishing": "brigadeState == ProtectingMirror && loc == Fire && water > 0"
+      },
+      "actions": [
+        {
+          "name": "moveToRefuge",
+          "guard": "brigadeState == RefillingMirror && loc != Refuge",
+          "update": {
+            "loc": "Refuge"
+          },
+          "trait": "Map2DTrait",
+          "rate": "travel(loc, Refuge)",
+          "phases": {
+            "var": "prog",
+            "k": "KT"
+          }
+        },
+        {
+          "name": "moveToFire",
+          "guard": "brigadeState == ProtectingMirror && loc != Fire",
+          "update": {
+            "loc": "Fire"
+          },
+          "trait": "Map2DTrait",
+          "rate": "travel(loc, Fire)",
+          "phases": {
+            "var": "prog",
+            "k": "KT"
+          }
+        },
+        {
+          "name": "useWater",
+          "guard": "extinguishing && burning",
+          "update": {
+            "water": "water - 1"
+          },
+          "trait": "RCRSConnectorTrait",
+          "rate": "WUSE * W / WCAP"
+        },
+        {
+          "name": "refill",
+          "guard": "loc == Refuge && water < W",
+          "update": {
+            "water": "water + 1"
+          },
+          "trait": "RCRSConnectorTrait",
+          "rate": "REFILL * W / WCAP"
+        }
+      ]
+    }
+  },
+  "environment": {
+    "vars": {
+      "fire": {
+        "min": 0,
+        "max": "L",
+        "init": "ceil(X0 * (L - 1) / XMAX)"
+      }
+    },
+    "predicates": {
+      "burning": "fire > 0 && fire < L"
+    },
+    "actions": [
+      {
+        "name": "fireGrow",
+        "guard": "burning",
+        "update": {
+          "fire": "fire + 1"
+        },
+        "trait": "RCRSConnectorTrait",
+        "rate": "max(0, G - E * count(FireBrigade, extinguishing)) * (L - 1) / XMAX"
+      },
+      {
+        "name": "fireShrink",
+        "guard": "burning && count(FireBrigade, extinguishing) > 0",
+        "update": {
+          "fire": "fire - 1"
+        },
+        "trait": "RCRSConnectorTrait",
+        "rate": "max(0, E * count(FireBrigade, extinguishing) - G) * (L - 1) / XMAX"
+      }
+    ]
+  },
+  "ensembles": {
+    "ProtectionTeam": {
+      "deliveryProb": {
+        "trait": "RCRSConnectorTrait",
+        "expr": "PMSG"
+      },
+      "priority": {
+        "trait": "Map2DTrait",
+        "expr": "geometricPriority(loc, Fire)"
+      }
+    }
+  },
+  "terminal": "fire == 0 || fire == L",
+  "labels": {
+    "fire_out": "fire == 0",
+    "burned_down": "fire == L",
+    "done": "fire == 0 || fire == L",
+    "team_formed": "count(FireBrigade, brigadeState == ProtectingMirror) >= 2",
+    "overstaffed": "count(FireBrigade, brigadeState == ProtectingMirror) > 3"
+  },
+  "rewards": {
+    "time": "1"
+  },
+  "properties": [
+    {
+      "id": "FB1",
+      "csl": "P=? [ F<=30 \"fire_out\" ]",
+      "sim": "fire_out_by:30",
+      "req": "The fire is extinguished within 30 periods."
+    },
+    {
+      "id": "FB2",
+      "csl": "P=? [ F \"burned_down\" ]",
+      "sim": "burned_down",
+      "req": "Probability that the building burns down (mission failure)."
+    },
+    {
+      "id": "FB3",
+      "csl": "R{\"time\"}=? [ F \"done\" ]",
+      "sim": "time_to_done",
+      "req": "Expected mission duration until the fire is out or the building is lost."
+    },
+    {
+      "id": "FB4",
+      "csl": "P=? [ F<=2 \"team_formed\" ]",
+      "sim": "team_formed_by:2",
+      "req": "A protection team of at least two brigades forms within 2 periods."
+    },
+    {
+      "id": "FB5",
+      "csl": "P=? [ F \"overstaffed\" ]",
+      "sim": "overstaffed",
+      "req": "More than three brigades protect the fire (ensemble cardinality bound exceeded)."
+    }
+  ],
+  "sourceGeometry": {
+    "status": "author-defined controlled fixture; not recovered RCRS coordinates",
+    "positions": {
+      "Station": [
+        10000,
+        10000
+      ],
+      "Fire": [
+        160000,
+        150000
+      ],
+      "Refuge": [
+        30000,
+        170000
+      ],
+      "Outpost": [
+        150000,
+        140000
+      ]
+    }
+  },
+  "step5Factors": {
+    "T": true,
+    "D": true,
+    "P": false
+  }
+}

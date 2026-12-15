@@ -1,0 +1,41 @@
+case,encoding,N,status,states,transitions,build_s,check_s,prism_wall_s,transform_ms_mean,transform_ms_min,transform_ms_max,sm_bytes
+fire,product,2,ok,8114,22378,0.047,0.10300000000000001,1.01,205.7,170.7,229.9,9731
+fire,product,3,ok,237772,877972,0.154,6.9830000000000005,8.01,202.3,169.7,224.5,14428
+fire,product,4,ok,6731846,30884214,0.581,334.671,336.2,217.8,207.1,224.4,19485
+fire,product,5,timeout,188529168,1025734738,3.965,,600.23,303.1,288.9,329.4,24902
+fire,product,6,skipped (previous timeout),,,,,,,,,
+fire,product,7,skipped (previous timeout),,,,,,,,,
+fire,product,8,skipped (previous timeout),,,,,,,,,
+fire,product,9,skipped (previous timeout),,,,,,,,,
+fire,product,10,skipped (previous timeout),,,,,,,,,
+fire,counting,2,ok,4206,11338,0.215,0.17,1.62,315.9,284.1,376.2,11132
+fire,counting,3,ok,43900,154270,0.16,1.654,2.86,282.1,250.6,331.8,11132
+fire,counting,4,ok,343665,1457155,0.594,23.217,25.22,270.8,246.4,289.3,11132
+fire,counting,5,ok,2193744,10726694,1.1,249.261,251.41,333.5,296.2,406.3,11132
+fire,counting,6,timeout,11919152,65390102,2.218,360.898,600.11,297.6,280.7,310.2,11132
+fire,counting,7,skipped (previous timeout),,,,,,,,,
+fire,counting,8,skipped (previous timeout),,,,,,,,,
+fire,counting,9,skipped (previous timeout),,,,,,,,,
+fire,counting,10,skipped (previous timeout),,,,,,,,,
+home,product,2,ok,484,2420,0.036,0.017,1.28,292.7,254.7,351.2,7014
+home,product,3,ok,10648,79758,0.06,0.367,1.5,262.4,232.6,313.3,10634
+home,product,4,ok,234256,2334624,0.041,19.896,21.14,228.8,216.6,239.1,14596
+home,product,5,ok,5153632,64033410,0.077,592.0360000000001,593.4,255.3,200.9,340.9,18902
+home,product,6,timeout,113379904,1685558520,0.104,,600.1,285.2,224.1,361.5,23550
+home,product,7,skipped (previous timeout),,,,,,,,,
+home,product,8,skipped (previous timeout),,,,,,,,,
+home,product,9,skipped (previous timeout),,,,,,,,,
+home,product,10,skipped (previous timeout),,,,,,,,,
+home,product,11,skipped (previous timeout),,,,,,,,,
+home,product,12,skipped (previous timeout),,,,,,,,,
+home,counting,2,ok,253,1210,0.097,0.020999999999999998,1.26,281.6,234.7,333.9,11642
+home,counting,3,ok,2024,13893,0.083,0.098,1.1,298.5,250.7,341.8,11642
+home,counting,4,ok,12650,110876,0.196,0.915,2.06,253.2,223.2,276.2,11642
+home,counting,5,ok,65780,691034,0.257,6.466,7.59,223.5,210.9,244.1,11642
+home,counting,6,ok,296010,3582840,0.349,76.08200000000001,77.54,230.5,224.0,240.7,11642
+home,counting,7,ok,1184040,16075796,0.59,502.833,504.45,320.6,286.2,365.4,11642
+home,counting,8,timeout,4292145,64122344,1.184,466.064,600.02,242.0,223.4,257.9,11642
+home,counting,9,skipped (previous timeout),,,,,,,,,
+home,counting,10,skipped (previous timeout),,,,,,,,,
+home,counting,11,skipped (previous timeout),,,,,,,,,
+home,counting,12,skipped (previous timeout),,,,,,,,,

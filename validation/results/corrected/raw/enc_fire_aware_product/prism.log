@@ -1,0 +1,184 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 18:26:46 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=5g
+Command line: prism -javamaxmem 5g /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/enc_fire_aware_product/model.sm /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/enc_fire_aware_product/model.props
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/enc_fire_aware_product/model.sm"...
+
+Type:        CTMC
+Modules:     Environment FireBrigade_1 FireBrigade_2 FireBrigade_3
+Variables:   fire brigadeState_1 loc_1 water_1 prog_1 brigadeState_2 loc_2 water_2 prog_2 brigadeState_3 loc_3 water_3 prog_3
+Labels:      "fire_out" "burned_down" "done" "team_formed" "overstaffed"
+Rewards:     "time"
+
+Parsing properties file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/enc_fire_aware_product/model.props"...
+
+5 properties:
+(1) P=? [ F<=30 "fire_out" ]
+(2) P=? [ F "burned_down" ]
+(3) R{"time"}=? [ F "done" ]
+(4) P=? [ F<=2 "team_formed" ]
+(5) P=? [ F "overstaffed" ]
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=30 "fire_out" ]
+
+Building model (engine:symbolic)...
+
+Computing reachable states...
+
+Reachability (BFS): 90 iterations in 0.15 seconds (average 0.001667, setup 0.00)
+
+Time for model construction: 0.181 seconds.
+
+Warning: Deadlocks detected and fixed in 21952 states
+
+Type:        CTMC
+States:      237772 (1 initial)
+Transitions: 877972
+
+Rate matrix: 3320 nodes (12 terminal), 877972 minterms, vars: 31r/31c
+
+Computing probabilities...
+Engine: Hybrid
+
+Number of non-absorbing states: 235180 of 237772 (98.9%)
+
+Building hybrid MTBDD matrix... [levels=31, nodes=4766] [223.4 KB]
+Adding explicit sparse matrices... [levels=21, num=100, compact] [674.1 KB]
+Creating vector for diagonals... [dist=72, compact] [465.0 KB]
+Allocating iteration vectors... [3 x 1.8 MB]
+TOTAL: [6.8 MB]
+
+Uniformisation: q.t = 6.579000 x 30.000000 = 197.370000
+Fox-Glynn: left = 0, right = 276
+
+Starting iterations...
+
+Iterative method: 276 iterations in 1.14 seconds (average 0.004022, setup 0.03)
+
+Value in the initial state: 0.3579734027885477
+
+Time for model checking: 1.151 seconds.
+
+Result: 0.3579734027885477
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F "burned_down" ]
+
+Diagonals vector: 1534 nodes (63 terminal), 237772 minterms
+Embedded Markov chain: 14583 nodes (196 terminal), 877972 minterms
+
+Prob0: 23 iterations in 0.01 seconds (average 0.000435, setup 0.00)
+
+Prob1: 45 iterations in 0.07 seconds (average 0.001556, setup 0.00)
+
+yes = 19360, no = 2592, maybe = 215820
+
+Computing remaining probabilities...
+Engine: Hybrid
+
+Building hybrid MTBDD matrix... [levels=31, nodes=18054] [846.3 KB]
+Adding explicit sparse matrices... [levels=21, num=113, compact] [806.1 KB]
+Creating vector for diagonals... [dist=1, compact] [464.4 KB]
+Creating vector for RHS... [dist=2, compact] [464.4 KB]
+Allocating iteration vectors... [2 x 1.8 MB]
+TOTAL: [6.1 MB]
+
+Starting iterations...
+
+Jacobi: 736 iterations in 2.67 seconds (average 0.003505, setup 0.09)
+
+Value in the initial state: 0.4616359453946994
+
+Time for model checking: 2.78 seconds.
+
+Result: 0.4616359453946994 (+/- 4.610700488848817E-6 estimated; rel err 9.98774149813369E-6)
+
+---------------------------------------------------------------------
+
+Model checking: R{"time"}=? [ F "done" ]
+
+Diagonals vector: 1534 nodes (63 terminal), 237772 minterms
+Embedded Markov chain: 14583 nodes (196 terminal), 877972 minterms
+
+Prob0: 11 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+Prob1: 1 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+goal = 21952, inf = 0, maybe = 215820
+
+Computing remaining rewards...
+Engine: Hybrid
+
+Building hybrid MTBDD matrix... [levels=31, nodes=18054] [846.3 KB]
+Adding explicit sparse matrices... [levels=21, num=113, compact] [806.1 KB]
+Creating vector for diagonals... [dist=1, compact] [464.4 KB]
+Creating vector for RHS... [dist=62, compact] [464.9 KB]
+Allocating iteration vectors... [2 x 1.8 MB]
+TOTAL: [6.1 MB]
+
+Starting iterations...
+
+Jacobi: 663 iterations in 2.44 seconds (average 0.003514, setup 0.11)
+
+Value in the initial state: 43.00269354323052
+
+Time for model checking: 2.458 seconds.
+
+Result: 43.00269354323052 (+/- 4.2891260861113544E-4 estimated; rel err 9.974087045964933E-6)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=2 "team_formed" ]
+
+Computing probabilities...
+Engine: Hybrid
+
+Number of non-absorbing states: 107082 of 237772 (45.0%)
+
+Building hybrid MTBDD matrix... [levels=31, nodes=4348] [203.8 KB]
+Adding explicit sparse matrices... [levels=27, num=7, compact] [549.7 KB]
+Creating vector for diagonals... [dist=52, compact] [464.8 KB]
+Allocating iteration vectors... [3 x 1.8 MB]
+TOTAL: [6.6 MB]
+
+Uniformisation: q.t = 6.579000 x 2.000000 = 13.158000
+Fox-Glynn: left = 0, right = 36
+
+Starting iterations...
+
+Iterative method: 36 iterations in 0.12 seconds (average 0.002500, setup 0.03)
+
+Value in the initial state: 0.8281805666043487
+
+Time for model checking: 0.14 seconds.
+
+Result: 0.8281805666043487
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F "overstaffed" ]
+
+Diagonals vector: 1534 nodes (63 terminal), 237772 minterms
+Embedded Markov chain: 14583 nodes (196 terminal), 877972 minterms
+
+yes = 0, no = 237772, maybe = 0
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.009 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Note: There was 1 warning during computation.
+
+Picked up JAVA_TOOL_OPTIONS: 

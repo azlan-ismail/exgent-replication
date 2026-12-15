@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="ASCII"?>
+<tcoel2:TcoelModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:tcoel2="http://exgent/tcoel2" name="FireBrigade" sourceFile="../../scenarios/ProtectScenario.scala" terminal="fire == 0 || fire == L" period="1.0">
+  <traits>RCRSConnectorTrait</traits>
+  <traits>Map2DTrait</traits>
+  <enums name="MirrorState">
+    <literals>ProtectingMirror</literals>
+    <literals>RefillingMirror</literals>
+    <literals>IdleMirror</literals>
+  </enums>
+  <enums name="FireBrigade_loc">
+    <literals>Station</literals>
+    <literals>Fire</literals>
+    <literals>Refuge</literals>
+  </enums>
+  <componentTypes name="FireBrigade" count="N" constraint="Operational &amp;&amp; (Protecting -> (brigadeState == ProtectingMirror)) &amp;&amp; (Refilling &lt;-> (refillingAtRefuge || tankEmpty))" syncVar="brigadeState" syncDefault="IdleMirror">
+    <states name="Protecting" kind="atomic"/>
+    <states name="Refilling" kind="atomic"/>
+    <states name="Idle" kind="atomic"/>
+    <states name="Operational" kind="or">
+      <children>Protecting</children>
+      <children>Refilling</children>
+      <children>Idle</children>
+    </states>
+    <knowledge name="brigadeState" type="enum" enumType="MirrorState" init="IdleMirror" origin="scala"/>
+    <knowledge name="assignedFireLocation" type="opaque" enumType="Option[EntityID]" origin="scala"/>
+    <knowledge name="entityID" type="opaque" enumType="EntityID" origin="scala"/>
+    <knowledge name="brigadePosition" type="opaque" enumType="Position" origin="scala"/>
+    <knowledge name="loc" type="enum" enumType="FireBrigade_loc" init="Station" origin="abstraction"/>
+    <knowledge name="water" type="int" min="0" max="W" init="W" origin="abstraction"/>
+    <predicates name="refillingAtRefuge" expr="loc == Refuge &amp;&amp; water &lt; W" origin="scala"/>
+    <predicates name="tankEmpty" expr="water == 0" origin="scala"/>
+    <predicates name="sameLocations" expr="true" origin="abstraction"/>
+    <predicates name="extinguishing" expr="brigadeState == ProtectingMirror &amp;&amp; loc == Fire &amp;&amp; water > 0" origin="abstraction"/>
+    <utility state="Protecting" weight="1.0"/>
+    <syncRules state="Refilling" value="RefillingMirror"/>
+    <syncRules state="Protecting" value="ProtectingMirror"/>
+    <actions name="moveToRefuge" guard="brigadeState == RefillingMirror &amp;&amp; loc != Refuge" trait="Map2DTrait" rate="travel(loc, Refuge)" origin="abstraction" phaseVar="prog" phases="11">
+      <updates var="loc" expr="Refuge"/>
+    </actions>
+    <actions name="moveToFire" guard="brigadeState == ProtectingMirror &amp;&amp; loc != Fire" trait="Map2DTrait" rate="travel(loc, Fire)" origin="abstraction" phaseVar="prog" phases="11">
+      <updates var="loc" expr="Fire"/>
+    </actions>
+    <actions name="useWater" guard="extinguishing &amp;&amp; burning" trait="RCRSConnectorTrait" rate="WUSE * W / WCAP" origin="abstraction">
+      <updates var="water" expr="water - 1"/>
+    </actions>
+    <actions name="refill" guard="loc == Refuge &amp;&amp; water &lt; W" trait="RCRSConnectorTrait" rate="REFILL * W / WCAP" origin="abstraction">
+      <updates var="water" expr="water + 1"/>
+    </actions>
+  </componentTypes>
+  <componentTypes name="FireStation" count="1" initiatorOnly="true" constraint="true"/>
+  <ensembles name="ProtectionTeam" initiator="FireStation" roleName="brigades" memberType="FireBrigade" eligibility="(brigadeState == IdleMirror) || (brigadeState == ProtectingMirror) &amp;&amp; sameLocations(assignedFireLocation)" minCard="2" maxCard="3" utilityFn="proximityToFire" effectVar="brigadeState" effectValue="ProtectingMirror" deliveryTrait="RCRSConnectorTrait" deliveryProb="PMSG" priorityTrait="Map2DTrait" priority="proximity(loc, Fire)" status="modelled"/>
+  <ensembles name="ExtinguishTeam" roleName="brigades" memberType="FireBrigade" deliveryTrait="" deliveryProb="1" priorityTrait="" priority="0" status="no-behaviour"/>
+  <ensembles name="FireCoordination" root="true" deliveryTrait="" deliveryProb="1" priorityTrait="" priority="0" status="discharged"/>
+  <environment name="Environment" count="1" constraint="true">
+    <knowledge name="fire" type="int" min="0" max="L" init="ceil(X0 * (L - 1) / XMAX)" origin="abstraction"/>
+    <predicates name="burning" expr="fire > 0 &amp;&amp; fire &lt; L" origin="abstraction"/>
+    <actions name="fireGrow" guard="burning" trait="RCRSConnectorTrait" rate="max(0, G - E * count(FireBrigade, extinguishing)) * (L - 1) / XMAX" origin="abstraction">
+      <updates var="fire" expr="fire + 1"/>
+    </actions>
+    <actions name="fireShrink" guard="burning &amp;&amp; count(FireBrigade, extinguishing) > 0" trait="RCRSConnectorTrait" rate="max(0, E * count(FireBrigade, extinguishing) - G) * (L - 1) / XMAX" origin="abstraction">
+      <updates var="fire" expr="fire - 1"/>
+    </actions>
+  </environment>
+  <params name="N" value="6.0" origin="environment"/>
+  <params name="XMAX" value="100.0" origin="environment"/>
+  <params name="X0" value="30.0" origin="environment"/>
+  <params name="G" origin="environment"/>
+  <params name="SIGMA" value="1.5" origin="environment"/>
+  <params name="E" origin="environment"/>
+  <params name="WCAP" value="16.0" origin="environment"/>
+  <params name="WUSE" value="1.0" origin="environment"/>
+  <params name="REFILL" value="4.0" origin="environment"/>
+  <params name="SPEED" value="4.0" origin="environment"/>
+  <params name="TRAFFIC" origin="environment"/>
+  <params name="PMSG" value="1.0" origin="environment"/>
+  <params name="TIES" value="1.0" origin="environment"/>
+  <params name="L" value="5.0" origin="abstraction"/>
+  <params name="W" value="3.0" origin="abstraction"/>
+  <params name="KT" value="1.0" origin="abstraction"/>
+  <labels name="fire_out" expr="fire == 0"/>
+  <labels name="burned_down" expr="fire == L"/>
+  <labels name="done" expr="fire == 0 || fire == L"/>
+  <labels name="team_formed" expr="count(FireBrigade, brigadeState == ProtectingMirror) >= 2"/>
+  <labels name="overstaffed" expr="count(FireBrigade, brigadeState == ProtectingMirror) > 3"/>
+  <rewards name="time" expr="1"/>
+  <requirements id="FB1" text="The fire is extinguished within 30 periods." csl="P=? [ F&lt;=30 &quot;fire_out&quot; ]"/>
+  <requirements id="FB2" text="Probability that the building burns down (mission failure)." csl="P=? [ F &quot;burned_down&quot; ]"/>
+  <requirements id="FB3" text="Expected mission duration until the fire is out or the building is lost." csl="R{&quot;time&quot;}=? [ F &quot;done&quot; ]"/>
+  <requirements id="FB4" text="A protection team of at least two brigades forms within 2 periods." csl="P=? [ F&lt;=2 &quot;team_formed&quot; ]"/>
+  <requirements id="FB5" text="More than three brigades protect the fire (ensemble cardinality bound exceeded)." csl="P=? [ F &quot;overstaffed&quot; ]"/>
+</tcoel2:TcoelModel>

@@ -1,0 +1,8 @@
+Pmin=? [ F<=8 "comfort" ]
+Pmax=? [ F<=8 "comfort" ]
+Pmin=? [ F<=8 "budget" ]
+Pmax=? [ F<=8 "budget" ]
+R{"energy"}min=? [ C<=8 ]
+R{"energy"}max=? [ C<=8 ]
+R{"discomfort"}min=? [ C<=8 ]
+R{"discomfort"}max=? [ C<=8 ]

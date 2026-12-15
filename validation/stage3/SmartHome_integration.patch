@@ -1,0 +1,55 @@
+--- scenarios/SmartHomeScenario.scala
++++ validation/stage3/runtime/SmartHomeScenario.scala
+@@ -22,7 +22,18 @@
+ 
+ import smarthome.scenario.SmartHomeScenario.HeaterStatic.HeaterMirror._
+ 
+-class SmartHomeScenario extends Model with StateSpaceTrait with StatisticsTrait {
++class SmartHomeScenario(val ports: SmartHomePorts) extends Model with StateSpaceTrait with StatisticsTrait {
++
++  val thermometer = ports
++  val motionSensor = new { def read(id: Int): Boolean = ports.occupied(id) }
++  val occupancyLog = new {
++    def record(id: Int, value: Boolean): Unit = ports.record(id, value)
++    def probabilityOfTrue(id: Int): Double = ports.probabilityOfTrue(id)
++  }
++  val valve = new {
++    def open(id: Int, power: Double): Unit = ports.setPower(id, power)
++    def close(id: Int): Unit = ports.setPower(id, 0.0)
++  }
+ 
+   class Heater(val roomId: Int) extends Component {
+ 
+@@ -87,24 +98,28 @@
+ 
+     var roomTemperature: Double = 19.0
+     // StatisticsTrait: occupancy estimated from the motion-sensor time series
+-    private def occupied: Boolean = occupancyLog.probabilityOfTrue(roomId) > 0.5
++    private[SmartHomeScenario] def occupied: Boolean = occupancyLog.probabilityOfTrue(roomId) > 0.5
+     // StateSpaceTrait: thermal model of the room (Newton cooling + heater input)
+     private def tooCold: Boolean = roomTemperature < 18.0
+-    private def comfortable: Boolean = roomTemperature >= 21.0
++    private[SmartHomeScenario] def comfortable: Boolean = roomTemperature >= 21.0
+   }
+ 
+   class Controller extends Component {
+-    val heatingBudget = root(new HeatingBudget(this))
++    val heatingBudget = root(new HeatingRoot(this))
+ 
+     ensembleResolution {
+       heatingBudget.initiate()
+     }
+ 
+     actuation {
+-      for (heater <- heatingBudget.instance.heaters.selectedMembers) {
++      for (team <- heatingBudget.instance.teams.selectedMembers; heater <- team.heaters.selectedMembers) {
+         heater.heaterState = HeatingMirror
+       }
+     }
++  }
++
++  class HeatingRoot(controller: Controller) extends RootEnsemble {
++    val teams = ensembles("teams", List(new HeatingBudget(controller)))
+   }
+ 
+   class HeatingBudget(controller: Controller) extends Ensemble {

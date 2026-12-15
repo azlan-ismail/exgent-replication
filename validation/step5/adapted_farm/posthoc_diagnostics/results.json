@@ -1,0 +1,18 @@
+{
+  "observations": [
+    "two Patrol modes at a period boundary",
+    "two physically guarding drones"
+  ],
+  "reference": [
+    0.021152395066551016,
+    0.02055313711269528
+  ],
+  "target": [
+    0.02115239506655102,
+    0.02055313711269529
+  ],
+  "absolute_errors": [
+    3.469446951953614e-18,
+    1.0408340855860843e-17
+  ]
+}

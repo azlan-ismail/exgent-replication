@@ -1,0 +1,39 @@
+{
+  "runs": 200,
+  "identical_full_paths": 200,
+  "first_divergences": [],
+  "paired_outcome_differences": {
+    "SH1": {
+      "runtime_minus_canonical": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "canonical_estimate": 0.965
+    },
+    "SH2": {
+      "runtime_minus_canonical": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "canonical_estimate": 39.3075
+    },
+    "SH3": {
+      "runtime_minus_canonical": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "canonical_estimate": 8.275
+    },
+    "SH4": {
+      "runtime_minus_canonical": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "canonical_estimate": 0.21
+    }
+  }
+}

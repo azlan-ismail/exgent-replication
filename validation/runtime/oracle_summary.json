@@ -1,0 +1,135 @@
+{
+  "runtime_cases": 190,
+  "runtime_oracle_pass": 190,
+  "top_M_nonoptimal_cases": 33,
+  "failures": [],
+  "top_M_counterexamples": [
+    {
+      "id": "case024",
+      "runtime_optimal": true,
+      "top_M_optimal": false,
+      "runtime_selected": [],
+      "top_M_selected": [
+        0,
+        1
+      ],
+      "optimum": 0
+    },
+    {
+      "id": "case039",
+      "runtime_optimal": true,
+      "top_M_optimal": false,
+      "runtime_selected": [],
+      "top_M_selected": [
+        0,
+        1,
+        2
+      ],
+      "optimum": 0
+    },
+    {
+      "id": "case042",
+      "runtime_optimal": true,
+      "top_M_optimal": false,
+      "runtime_selected": [
+        0,
+        1
+      ],
+      "top_M_selected": [
+        0,
+        1,
+        2
+      ],
+      "optimum": 1
+    },
+    {
+      "id": "case054",
+      "runtime_optimal": true,
+      "top_M_optimal": false,
+      "runtime_selected": [],
+      "top_M_selected": [
+        0,
+        1,
+        2
+      ],
+      "optimum": 0
+    },
+    {
+      "id": "case055",
+      "runtime_optimal": true,
+      "top_M_optimal": false,
+      "runtime_selected": [],
+      "top_M_selected": [
+        1,
+        3
+      ],
+      "optimum": 0
+    },
+    {
+      "id": "case057",
+      "runtime_optimal": true,
+      "top_M_optimal": false,
+      "runtime_selected": [
+        1,
+        3
+      ],
+      "top_M_selected": [
+        0,
+        1,
+        3
+      ],
+      "optimum": 4
+    },
+    {
+      "id": "case069",
+      "runtime_optimal": true,
+      "top_M_optimal": false,
+      "runtime_selected": [],
+      "top_M_selected": [
+        0,
+        1,
+        2
+      ],
+      "optimum": 0
+    },
+    {
+      "id": "case070",
+      "runtime_optimal": true,
+      "top_M_optimal": false,
+      "runtime_selected": [],
+      "top_M_selected": [
+        1,
+        3
+      ],
+      "optimum": 0
+    },
+    {
+      "id": "case072",
+      "runtime_optimal": true,
+      "top_M_optimal": false,
+      "runtime_selected": [
+        1,
+        3
+      ],
+      "top_M_selected": [
+        0,
+        1,
+        3
+      ],
+      "optimum": 4
+    },
+    {
+      "id": "case084",
+      "runtime_optimal": true,
+      "top_M_optimal": false,
+      "runtime_selected": [],
+      "top_M_selected": [
+        0,
+        1,
+        2
+      ],
+      "optimum": 0
+    }
+  ],
+  "scope": "TCOF core, optional single ensemble, additive utility; not full ProtectScenario execution"
+}

@@ -1,0 +1,1196 @@
+{
+  "application_cases": 47,
+  "periods": 141,
+  "assertions": 201,
+  "failures": [],
+  "wire_roundtrips": 758,
+  "checks": [
+    {
+      "check": "n1_delay0_dropfalse_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_dropfalse_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_dropfalse_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_dropfalse_emptyfalse:immediate_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_droptrue_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_droptrue_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_droptrue_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_droptrue_emptyfalse:no_early_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay1_dropfalse_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay1_dropfalse_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay1_dropfalse_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay1_dropfalse_emptyfalse:no_early_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay1_droptrue_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay1_droptrue_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay1_droptrue_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay1_droptrue_emptyfalse:no_early_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse:immediate_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_droptrue_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_droptrue_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_droptrue_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_droptrue_emptyfalse:no_early_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay1_dropfalse_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay1_dropfalse_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay1_dropfalse_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay1_dropfalse_emptyfalse:no_early_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay1_droptrue_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay1_droptrue_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay1_droptrue_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay1_droptrue_emptyfalse:no_early_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse:immediate_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_droptrue_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_droptrue_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_droptrue_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_droptrue_emptyfalse:no_early_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay1_dropfalse_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay1_dropfalse_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay1_dropfalse_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay1_dropfalse_emptyfalse:no_early_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay1_droptrue_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay1_droptrue_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay1_droptrue_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay1_droptrue_emptyfalse:no_early_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse:immediate_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_droptrue_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_droptrue_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_droptrue_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_droptrue_emptyfalse:no_early_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay1_dropfalse_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay1_dropfalse_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay1_dropfalse_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay1_dropfalse_emptyfalse:no_early_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay1_droptrue_emptyfalse:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay1_droptrue_emptyfalse:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay1_droptrue_emptyfalse:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay1_droptrue_emptyfalse:no_early_activity",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptytrue:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptytrue:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptytrue:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptytrue:empty_tank",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_dropfalse_emptyfalse_mask0:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_dropfalse_emptyfalse_mask0:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_dropfalse_emptyfalse_mask0:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_dropfalse_emptyfalse_mask0:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_dropfalse_emptyfalse_mask1:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_dropfalse_emptyfalse_mask1:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_dropfalse_emptyfalse_mask1:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n1_delay0_dropfalse_emptyfalse_mask1:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask0:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask0:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask0:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask0:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask1:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask1:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask1:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask1:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask2:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask2:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask2:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask2:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask3:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask3:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask3:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n2_delay0_dropfalse_emptyfalse_mask3:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask0:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask0:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask0:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask0:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask1:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask1:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask1:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask1:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask2:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask2:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask2:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask2:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask3:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask3:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask3:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask3:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask4:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask4:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask4:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask4:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask5:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask5:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask5:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask5:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask6:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask6:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask6:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask6:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask7:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask7:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask7:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n3_delay0_dropfalse_emptyfalse_mask7:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask0:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask0:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask0:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask0:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask1:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask1:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask1:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask1:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask2:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask2:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask2:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask2:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask3:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask3:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask3:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask3:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask4:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask4:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask4:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask4:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask5:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask5:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask5:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask5:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask6:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask6:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask6:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask6:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask7:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask7:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask7:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask7:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask8:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask8:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask8:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask8:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask9:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask9:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask9:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask9:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask10:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask10:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask10:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask10:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask11:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask11:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask11:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask11:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask12:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask12:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask12:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask12:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask13:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask13:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask13:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask13:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask14:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask14:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask14:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask14:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask15:selection:1",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask15:selection:2",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask15:selection:3",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "n4_delay0_dropfalse_emptyfalse_mask15:delivery",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "persistent_activity_distinct_from_selected",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "binomial_n1_p0.25",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "binomial_n1_p0.5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "binomial_n1_p1.0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "binomial_n2_p0.25",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "binomial_n2_p0.5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "binomial_n2_p1.0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "binomial_n3_p0.25",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "binomial_n3_p0.5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "binomial_n3_p1.0",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "binomial_n4_p0.25",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "binomial_n4_p0.5",
+      "passed": true,
+      "details": null
+    },
+    {
+      "check": "binomial_n4_p1.0",
+      "passed": true,
+      "details": null
+    }
+  ],
+  "delivery_distributions": [
+    {
+      "N": 1,
+      "p": 0.25,
+      "actual_callback_pmf": {
+        "0": 1.0
+      },
+      "oracle": {
+        "0": 1.0
+      },
+      "max_difference": 0.0
+    },
+    {
+      "N": 1,
+      "p": 0.5,
+      "actual_callback_pmf": {
+        "0": 1.0
+      },
+      "oracle": {
+        "0": 1.0
+      },
+      "max_difference": 0.0
+    },
+    {
+      "N": 1,
+      "p": 1.0,
+      "actual_callback_pmf": {
+        "0": 1.0
+      },
+      "oracle": {
+        "0": 1.0
+      },
+      "max_difference": 0.0
+    },
+    {
+      "N": 2,
+      "p": 0.25,
+      "actual_callback_pmf": {
+        "0": 0.5625,
+        "1": 0.375,
+        "2": 0.0625
+      },
+      "oracle": {
+        "0": 0.5625,
+        "1": 0.375,
+        "2": 0.0625
+      },
+      "max_difference": 0.0
+    },
+    {
+      "N": 2,
+      "p": 0.5,
+      "actual_callback_pmf": {
+        "0": 0.25,
+        "1": 0.5,
+        "2": 0.25
+      },
+      "oracle": {
+        "0": 0.25,
+        "1": 0.5,
+        "2": 0.25
+      },
+      "max_difference": 0.0
+    },
+    {
+      "N": 2,
+      "p": 1.0,
+      "actual_callback_pmf": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 1.0
+      },
+      "oracle": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 1.0
+      },
+      "max_difference": 0.0
+    },
+    {
+      "N": 3,
+      "p": 0.25,
+      "actual_callback_pmf": {
+        "0": 0.421875,
+        "1": 0.421875,
+        "2": 0.140625,
+        "3": 0.015625
+      },
+      "oracle": {
+        "0": 0.421875,
+        "1": 0.421875,
+        "2": 0.140625,
+        "3": 0.015625
+      },
+      "max_difference": 0.0
+    },
+    {
+      "N": 3,
+      "p": 0.5,
+      "actual_callback_pmf": {
+        "0": 0.125,
+        "1": 0.375,
+        "2": 0.375,
+        "3": 0.125
+      },
+      "oracle": {
+        "0": 0.125,
+        "1": 0.375,
+        "2": 0.375,
+        "3": 0.125
+      },
+      "max_difference": 0.0
+    },
+    {
+      "N": 3,
+      "p": 1.0,
+      "actual_callback_pmf": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 1.0
+      },
+      "oracle": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 1.0
+      },
+      "max_difference": 0.0
+    },
+    {
+      "N": 4,
+      "p": 0.25,
+      "actual_callback_pmf": {
+        "0": 0.421875,
+        "1": 0.421875,
+        "2": 0.140625,
+        "3": 0.015625
+      },
+      "oracle": {
+        "0": 0.421875,
+        "1": 0.421875,
+        "2": 0.140625,
+        "3": 0.015625
+      },
+      "max_difference": 0.0
+    },
+    {
+      "N": 4,
+      "p": 0.5,
+      "actual_callback_pmf": {
+        "0": 0.125,
+        "1": 0.375,
+        "2": 0.375,
+        "3": 0.125
+      },
+      "oracle": {
+        "0": 0.125,
+        "1": 0.375,
+        "2": 0.375,
+        "3": 0.125
+      },
+      "max_difference": 0.0
+    },
+    {
+      "N": 4,
+      "p": 1.0,
+      "actual_callback_pmf": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 1.0
+      },
+      "oracle": {
+        "0": 0.0,
+        "1": 0.0,
+        "2": 0.0,
+        "3": 1.0
+      },
+      "max_difference": 0.0
+    }
+  ]
+}

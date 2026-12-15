@@ -1,0 +1,3 @@
+R{"time"}=? [ F "done" ]
+P=? [ F<=6 "team_formed" ]
+P=? [ F "overstaffed" ]

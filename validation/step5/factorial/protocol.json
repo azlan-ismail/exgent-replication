@@ -1,0 +1,37 @@
+{
+  "status": "frozen before target measurement",
+  "configuration": "N4_L3_W1_SPEED16",
+  "origin": "author-defined development case; finite target evaluation",
+  "changes_from_development": "L=3,W=1,SPEED=16; all eight variants share these values and initial locations",
+  "initial_locations": [
+    "Station",
+    "Refuge",
+    "Outpost",
+    "Fire"
+  ],
+  "initial_states": "all idle; water full; fire=1; phase=0",
+  "primary_property": "P=? [ F<=90 \"fire_out\" ] (30 periods)",
+  "secondary_properties": [
+    "P=? [ F<=90 \"burned_down\" ]",
+    "P=? [ F<=6 \"team_formed\" ]"
+  ],
+  "interpretation": "target-model sensitivity under specified abstractions; no empirical accuracy/superiority inference",
+  "limits": {
+    "wall_seconds_per_variant": 90,
+    "java_heap": "1g",
+    "CUDD": "1g",
+    "process_address_space_GiB": 5
+  },
+  "numeric_epsilon": 1e-10,
+  "failure_policy": "record timeouts/nonzero exits; no replacement by reduced successful case",
+  "input_sha256": {
+    "000": "8818bc5e3845dff4b25378d396517d3a76540db48fb5a4cb1ef177571e96bd30",
+    "001": "4eea98a52687ad7f4c0dfade025eae403b25e5ce204dc3ff563f4d3ae82920c8",
+    "010": "5f2251fb88f15c2f21cd93add29ec6722e7f8398d35322792c395f68ff707f6f",
+    "011": "d27f67c60c7f3e2a896c56dccefbec3a6f8de84e77324dfc69e8bc8a0c397335",
+    "100": "249886932acc72d120698ac21b8f2f8fde3b3a82b2f791ba93d5e2a33fc4dc80",
+    "101": "967490abe0d0d27ba515121447f0aa9c36fd5f35834f6ca9e2d56709acab704c",
+    "110": "dfdab57d36f33a75020dfdacb4509f6c807a85c6f73e8e42ab52ba5f83c55b5d",
+    "111": "28efae800eec6d0cad9710baf9632ec27584ba1b6152e5b215595729a63411a2"
+  }
+}

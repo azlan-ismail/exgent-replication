@@ -1,0 +1,105 @@
+Step 5 execution update — 4 November 2026
+
+Completed: bounded eight-variant target ablation and a controlled TCOF
+selection-reference comparison. Step 5 as a whole is NOT complete.
+
+BOUNDARY AND SOURCE CHECKS
+The actual upstream TCOF core at a1ac8c824545768c5f4d87919659b91625b152f1
+was compiled with Scala 2.12.20 and the previously recorded Java17 pretty-print
+replacement. Its solver was run on a controlled single-team projection of the
+fire membership/utility problem. This is not execution of the whole RCRS source.
+
+648 cases cover 2 priority modes x 4 location patterns x all 81 four-agent
+status vectors. Comparing source-selected non-protecting agents with generated
+join guards gave zero mismatches. This checks assignment effects under the
+specified single-fire eligibility and tie policy. It does not verify source
+movement, water/fire dynamics, communication or whole-horizon correspondence.
+
+The reference explicitly refines ties by maximum feasible cardinality,
+existing protecting membership and increasing agent identifier. For the tested
+positive source scores, maximum feasible cardinality preserves the original
+objective optimum. Equal-zero-priority counterfactuals explicitly retain the
+same cardinality convention. The first weighted encoding exceeded TCOF's
+fixed +/-10000 integer range and was rejected (237 apparent mismatches).
+Those files are preserved in runtime/rejected_large_weight_probe. The revised
+reference normalizes scores at fixed cardinality and uses weights that stay
+within the bound. The source core was not changed to raise that bound.
+This repair happened during development; the cases are not held-out evidence.
+
+BOUNDED FACTORIAL CONFIGURATION
+Four brigades; fire grid L=3; water grid W=1; SPEED=16. The source geometry
+remains the explicitly authored grid-coordinate-times-10000 mapping. Initial
+locations: Station, Refuge, Outpost, Fire. All brigades initially idle and full
+of water. Initial fire level 1; phase 0. Compared with the preceding development
+checks, L/W/SPEED are changed in all variants together. This is a newly named
+bounded configuration, not a claimed run of the earlier L5/W3/SPEED4 model.
+
+T: route-specific successful-move counts versus their common median control.
+D: per-period delivery 0.5 versus perfect delivery 1.
+P: rounded geometric priority versus equal priority under the declared tie rule.
+Bit order TDP; 1 enables the declared binding; 0 applies its counterfactual.
+
+TDP   P(fire out by 30)   P(burned by 30)   P(team formed by 2)   States
+000   0.8283139171        0.0372237893      1.000000             176698
+001   0.8651140694        0.0089519614      1.000000             183817
+010   0.7792004954        0.0515552731      0.843750             229856
+011   0.8126324071        0.0212666943      0.843750             238608
+100   0.8676406449        0.0137675966      1.000000             152466
+101   0.8841678402        0.0063716835      1.000000             157849
+110   0.8169695738        0.0285026832      0.843750             200776
+111   0.8370436951        0.0149083358      0.843750             207162
+
+PRISM 4.9 symbolic finite-horizon model checking; numerical epsilon 1e-10.
+These are floating-point model probabilities, not empirical frequencies or
+simulation estimates. No sampling confidence intervals or significance tests
+apply. The declared numerical epsilon is not an application-accuracy bound.
+Team formed is the declared component-status observation, not an assertion
+that a selected team and all persistent statuses are identical.
+
+FULL-MODEL CONTRASTS FOR FIRE OUT BY 30 PERIODS
+111 minus 011 (travel enabled): +0.0244112880, or +2.4411 percentage points.
+111 minus 101 (delivery 0.5 versus 1): -0.0471241451, or -4.7124 points.
+111 minus 110 (priority enabled): +0.0200741213, or +2.0074 points.
+All twelve paired contrasts and the pair/triple inclusion-exclusion
+interactions about the all-off corner are in factorial/analysis.json.
+Effects depend on the other factors; do not add these three contrasts as if
+they were independent contributions. The all-on minus all-off difference is
+only +0.0087297780. Higher success probability is not evidence of higher model
+accuracy; the perfect-delivery counterfactual is deliberately optimistic.
+
+COSTS, FAILURES AND REPRODUCIBILITY
+Inputs, properties and resource limits were recorded before target measurement
+in factorial/protocol.json. The generator sources match the earlier saved
+implementation checkpoint; that continuity check was recorded after measurement
+and is explicitly labelled as such. Limits: 90 seconds per target attempt,
+1 GiB Java heap, 1 GiB CUDD allocation limit, 5 GiB address-space cap. These
+are limits, not measured peak-memory consumption. Successful attempts took
+8.28–38.21 seconds, including process startup; one run per variant is not a
+performance benchmark. State counts range from 152466 to 238608.
+
+The first 110 attempt exited with code zero without producing results. It
+remains in results.json and prism.log as failed_missing_results. A separate
+unchanged retry under the same limits completed; retry_1.json/log preserve it.
+No OOM event was recorded. The cause of the incomplete attempt is not known.
+PRISM warnings about no-op delivery branches are retained; these are explicit
+stutter branches, including zero-probability branches under perfect delivery.
+
+Reproduction:
+1. python3 validation/step5/bootstrap_development.py
+2. python3 validation/step5/verify_development.py
+3. python3 validation/step5/run_source_checks.py
+4. run_factorial.py refuses to overwrite an existing frozen run; use a fresh
+   copy without its factorial output directory to reproduce the target run.
+5. python3 validation/step5/analyse_factorial.py
+The first 110 failure/retry is retained as observed evidence, not automatically
+recreated by the run script. All models, properties, outputs and logs are saved.
+
+WHAT REMAINS
+S5-E1: no independent whole application has been admitted. The controlled
+fixture and source projection are development work, not independent transfer.
+S5-E2 validation: compare full stochastic source/reference behaviour over the
+evaluation horizon, including component resolution, assignment invariants and
+environment dynamics. Current source checks cover only selection effects.
+The bounded target matrix is complete; the complete Step 5 evidence programme
+is not. Do not claim whole-source translation, general soundness, independent
+application success, or superiority over calibrated/manual models.

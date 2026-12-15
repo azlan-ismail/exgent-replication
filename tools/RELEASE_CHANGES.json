@@ -1,0 +1,94 @@
+{
+ "note": "Changes made when preparing the public release. Removed files are third-party archives and libraries that are not redistributed; tools/fetch_third_party.py downloads the same sources, and validation/bootstrap.py downloads the EMF libraries from Maven Central (same class files). Restored files are recreated by that script with their recorded SHA-256. No recorded result, model or log was changed.",
+ "removed": [
+  "lib/org.eclipse.emf.common_2.10.0.v20140514-1158.jar",
+  "lib/org.eclipse.emf.ecore.xmi_2.10.0.v20140514-1158.jar",
+  "lib/org.eclipse.emf.ecore_2.10.0.v20140514-1158.jar",
+  "validation/step5/independent_afcens/upstream.tar.gz",
+  "validation/step5/runtime/tcof-source.tar.gz"
+ ],
+ "removed_original_sha256": {
+  "lib/org.eclipse.emf.common_2.10.0.v20140514-1158.jar": "4a7340ea3a188eaab3c1e889f3df94d26193f63ed7418b1815b97ddcee461676",
+  "lib/org.eclipse.emf.ecore.xmi_2.10.0.v20140514-1158.jar": "9d4627c9fdf7419447ca1ad38c2b67b91c131ee113328e13532c57b7d7ff9aff",
+  "lib/org.eclipse.emf.ecore_2.10.0.v20140514-1158.jar": "dbe04a40dbae2635b96ffdb2ec60a37622f00d1271969411f8974af1141076c3",
+  "validation/step5/independent_afcens/upstream.tar.gz": "2ec39df01ae8e2a84b7ab8da98f31d8636fb3e9b0c1993538fa0f9a8efa23fda",
+  "validation/step5/runtime/tcof-source.tar.gz": "09f6efadc48a5eba27d1f91a8613c1ae902744bb1c63ee8dff2d01d16037cd03"
+ },
+ "restored_by_fetch": [
+  "scenarios/ProtectScenario.scala",
+  "scenarios/Test.scala",
+  "scenarios/TestScenario.scala",
+  "validation/corrected/scenarios/ProtectScenario.scala",
+  "validation/corrected/scenarios/Test.scala",
+  "validation/corrected/scenarios/TestScenario.scala",
+  "validation/runtime/Utils_Java17.scala",
+  "validation/step5/runtime/Utils_Java17.scala"
+ ],
+ "edited": {
+  ".gitignore": {
+   "original_sha256": "fc74ba40aad2085641d3ed09f52f1e5a56a0db86a4318239d4b0429957ff0a70",
+   "release_sha256": "5434a17a1654959e74e48dbde0d5a0274e3c922e31356fff58309ec56fb08589",
+   "reason": "ignores downloaded third-party files and check outputs"
+  },
+  "README.md": {
+   "original_sha256": "8322ae3d9145d00302317bfdf71fb9ab7bbf989eb313be28dda13207d276680a",
+   "release_sha256": "1fa675a491139b7717133a8606b86d19acd7185a7246f5d16aaa385c2789912f",
+   "reason": "rewritten for the public release"
+  },
+  "THIRD_PARTY.md": {
+   "original_sha256": "7c29de342a623d0d57b11272fa77756176fd32014bf4bdc189b855ef1902027e",
+   "release_sha256": "aadf48b80091e95db725d7d7164f9315a0a0b6147a555c9eac4db5a8f2f69ffe",
+   "reason": "rewritten: third-party sources are downloaded, not included"
+  },
+  "validation/bootstrap.py": {
+   "original_sha256": "52d52e6165d61419010c3fd63ec49cfaaee9e25727f057b8aeda812495a61947",
+   "release_sha256": "3e1c9300be79223661b052957049fd92501c74ef4bb945c373d53570f1327e99",
+   "reason": "calls tools/fetch_third_party.py after cloning TCOF"
+  },
+  "validation/run_validation.py": {
+   "original_sha256": "84b5657dc7456c0a7e7576fe6f2f5863a2e327a7167945fe6fa42ad9320cfeec",
+   "release_sha256": "8d1fa6b3a0d38b4f0cde036c0c37c0d04df52b70d9024ade943138fb58a0b8e3",
+   "reason": "reports TCOF-derived files that are not yet downloaded instead of failing"
+  },
+  "validation/step5/README.md": {
+   "original_sha256": "8dcfda4805aa98511e2218b1709fe565bd9a5b5a1d2d2d183ad9ff2a454729cd",
+   "release_sha256": "d3f278c3abdc1bb686ce14c31df57d729dcfcd205ab9cd937c7268d32fc6cebd",
+   "reason": "last paragraph: sources are downloaded, not included"
+  },
+  "validation/step5/adapted_farm/build_runtime.py": {
+   "original_sha256": "91a5c6ba96f30b4950ff1b6fe9286052af174fb45b3b4fdcd5a83af2379c7ad1",
+   "release_sha256": "0e279ef66960cd1e7a41b4c93630786d039709329350ff0a24f5ac0afd3d026c",
+   "reason": "reads TCOF from the download instead of the removed archive"
+  },
+  "validation/step5/independent_afcens/reproduce_admission.py": {
+   "original_sha256": "615361d2fbc4deb4b9a1e6b6b5294de693af1b3bc9dd86ccd104e56199e9d1a9",
+   "release_sha256": "5143dc108169d92bdfa46b83f922bc27045595602314d3aa4ca732883ab01518",
+   "reason": "reads AFCEns from the download instead of the removed archive"
+  },
+  "validation/step5/run_source_checks.py": {
+   "original_sha256": "187ec776251a33796efba57a688c74ad85f8c2ead7c93609d446d128fb4898b5",
+   "release_sha256": "ca12d83a401bc3de03809005890c6148e97540af0168138982637f523aa4339e",
+   "reason": "reads TCOF from the download instead of the removed archive"
+  },
+  "validation/step5/verify_upload.py": {
+   "original_sha256": "735cf02551ebf25da36c095efa761aff5058cb127fccd8bf06819dec84b3c773",
+   "release_sha256": "44a8fcc8a9ec1e9077a7487f4289a175c64b86a09c7e1297e02ec8b8a64ecc7d",
+   "reason": "skips the removed archives and accepts the release edits listed here"
+  }
+ },
+ "added": [
+  ".dockerignore",
+  "CITATION.cff",
+  "Dockerfile",
+  "LICENSE",
+  "LICENSES/Apache-2.0.txt",
+  "LICENSES/CC-BY-4.0.txt",
+  "NOTICE",
+  "tools/RELEASE_CHANGES.json",
+  "tools/check.py",
+  "tools/expected/rq5_manuscript_values.json",
+  "tools/fetch_third_party.py",
+  "tools/rerun_prism.py",
+  "tools/third_party_restore.json"
+ ]
+}

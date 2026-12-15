@@ -1,0 +1,7 @@
+{
+  "matches_preexisting_checkpoint_manifest": {
+    "validation/step5/compiler/src/exgent2/Main.java": true,
+    "validation/step5/compiler/src/exgent2/Transform.java": true
+  },
+  "note": "Recorded after measurement; compiler unchanged from saved implementation checkpoint. This is not a newly claimed premeasurement hash record."
+}

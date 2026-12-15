@@ -1,0 +1,4 @@
+tools/
+toolchain.json
+**/build/
+**/__pycache__/

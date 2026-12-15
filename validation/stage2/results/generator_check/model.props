@@ -1,0 +1,7 @@
+// Stage 2 observation contract: one source period = three target steps.
+// SH1: activity AFTER component resolution, before environmental actuation.
+P=? [ F<=72 (ph=2 & "over_budget") ]
+R{"energy"}=? [ C<=72 ]
+R{"discomfort"}=? [ C<=72 ]
+// SH4: comfort at completed environmental updates.
+P=? [ F<=24 (ph=0 & "all_comfortable") ]

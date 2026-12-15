@@ -1,0 +1,78 @@
+Step 5 full-horizon reference validation — 4 November 2026
+
+All 24 probability comparisons passed the predeclared engineering tolerance
+of one percentage point for the bounded controlled case.
+
+Reference controller:
+- Actual pinned TCOF core, revision a1ac8c824545768c5f4d87919659b91625b152f1.
+- 41472 solver-produced team-selection configurations: 256 location vectors
+  x 81 status vectors x 2 priority modes. Each table contains all 20736
+  ordered input identifiers exactly once.
+- Eight actual TCOF component-state truth cases supply exclusive resolution.
+- The same explicitly declared single-team and tie refinement as the preceding
+  controlled-selection study. This is not execution of all ProtectScenario
+  communication, nested ensembles, or RCRS physics.
+
+Independent environment implementation:
+reference_validate.py does not parse generated PRISM commands. It implements
+the finite environment from the declared specification: shortest-path move
+counts with Bernoulli traffic; independent delivery to selected candidates;
+mean-preserving water use/refill and fire drift; synchronous pre-phase reads;
+source-style state writeback; and boundary observations.
+It uses the actual TCOF lookup tables for controller decisions each period.
+This validates the declared abstraction, not its empirical physical fidelity.
+
+Sampling design, fixed before reference sampling:
+- 262144 independent trajectories per variant, 30 periods, eight variants.
+- Total 2097152 trajectories. NumPy default_rng with recorded per-variant seeds.
+- Outcomes: fire out by 30 periods; burned down by 30; team formed by 2.
+- Hoeffding bound plus union bound over all 24 probabilities, family error 0.01.
+- Simultaneous half-width 0.0040208699 (0.402087 percentage points).
+- Accept only if absolute estimate/target difference plus this half-width
+  is at most 0.01 for every outcome.
+- The 0.01 threshold is an engineering validation choice for this experiment,
+  not an application safety requirement or universal accuracy guarantee.
+  Target values were already available; this was not a blinded study.
+
+Results:
+All 24 comparisons pass. Largest observed absolute discrepancy: 0.0011833602
+(0.118336 percentage points). Largest simultaneous upper discrepancy bound:
+0.0052042301 (0.520423 percentage points), below the declared 1-point tolerance.
+No assignment-invariant violations were observed in the sampled trajectories:
+every protecting component retained the single declared fire assignment.
+This sampled invariant check is not an exhaustive proof of reachability.
+
+The statistical statement assumes the standard independent-replicate model
+for the pseudorandom simulations. It does not account for a shared specification
+error, errors in the controlled projection, or unmodelled physical effects.
+PRISM computations use floating-point arithmetic; its numerical tolerance is
+separate from the Monte Carlo bound. Agreement is limited to the three reported
+outcomes, configuration and horizon; it is not uniform transition-kernel equality.
+
+Evidence:
+reference/summary.json, comparison.csv, full_horizon_results.json,
+sampling_protocol.json, table_manifest.json, source lookup CSVs, state truth
+table, sampling log and reference_validate.py. The bounded target matrix and
+the previously retained failed attempts remain in factorial/ and runtime/.
+
+Reproduce after the prior development/bootstrap steps:
+python3 validation/step5/run_source_checks.py
+python3 validation/step5/build_reference_tables.py
+python3 validation/step5/reference_validate.py
+The sampling script refuses to overwrite a prior sampling protocol. Reproduce
+sampling in a fresh copy without sampling_protocol.json and its result files.
+The table builder verifies/reuses complete tables; it rejects incomplete ones.
+
+INDEPENDENT CASE AND OVERALL STATUS
+The current d3scomp/tcoef master is the same pinned revision. Its application
+inventory still consists of the development ProtectScenario and the unsupported
+TestScenario. The previously inspected plasil fork supplies no admitted whole
+application. The additional repository searches did not identify an eligible
+candidate. This search is bounded; it does not prove none exists.
+
+The bounded ablation and full-horizon controlled-reference comparison are now
+executed. The independent-application requirement remains blocked, not running
+in the background. Do not report Step 5 as wholly complete or claim independent
+transfer. A supported independently authored application would close the intended
+study; a separately disclosed externally sourced port would require revised,
+narrower independence claims. More runs of the present fixture cannot close it.

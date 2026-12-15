@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/smartarch/afcens",
+  "revision": "44ec32c8b30bb7144edad1f1e90cc01b194459af",
+  "commit_author": "Tomas Bures",
+  "commit_date": "2021-03-05T07:10:08Z",
+  "paper_doi": "10.1145/3387939.3391599",
+  "source_origin": "external published application; not authored in this evaluation",
+  "author_independence": "overlap with framework authors; relationship to all manuscript authors unverified",
+  "license": "no license file located; GitHub metadata license null; no public redistribution clearance asserted",
+  "adaptations": [],
+  "archive_sha256": "2ec39df01ae8e2a84b7ab8da98f31d8636fb3e9b0c1993538fa0f9a8efa23fda"
+}

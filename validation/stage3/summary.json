@@ -1,0 +1,66 @@
+{
+  "date": "2026-11-03",
+  "stage": 3,
+  "runtime_periods": 10016,
+  "runtime_oracle_checks": 49664,
+  "runtime_failures": 0,
+  "continuous_runs_with_identical_canonical_paths": 184,
+  "continuous_runs_total": 200,
+  "gaussian_kernel": {
+    "rows_checked": 1917,
+    "max_mass_error": 2.220446049250313e-16,
+    "negative_probabilities": 0
+  },
+  "generated_target": {
+    "generated_rows": 186,
+    "max_cdf_difference": 1.1102230246251565e-16,
+    "max_mass_error": 1.1102230246251565e-16,
+    "scope": "Every Gaussian thermal command; not exhaustive global reachability checking"
+  },
+  "prism": {
+    "status": "ok",
+    "wall_s": 12.836747248999018,
+    "values": [
+      0.0,
+      25.584170694363497,
+      3.6409616279608907,
+      0.7271599759317803
+    ],
+    "states": [
+      "32997"
+    ],
+    "transitions": [
+      "4133997"
+    ]
+  },
+  "prism_simulation_comparison": [
+    {
+      "property": "SH1",
+      "prism": 0.0,
+      "simulation": 0.0,
+      "inside_nominal95_interval": true
+    },
+    {
+      "property": "SH2",
+      "prism": 25.584170694363497,
+      "simulation": 25.581025,
+      "inside_nominal95_interval": true
+    },
+    {
+      "property": "SH3",
+      "prism": 3.6409616279608907,
+      "simulation": 3.63995,
+      "inside_nominal95_interval": true
+    },
+    {
+      "property": "SH4",
+      "prism": 0.7271599759317803,
+      "simulation": 0.72775,
+      "inside_nominal95_interval": true
+    }
+  ],
+  "thermal_configurations": 18,
+  "baseline_files_unchanged": 38,
+  "stage2_files_unchanged": 93,
+  "gate_status": "Executable integration and restricted discrete checks pass; general policy preservation and continuous threshold-property error bounds remain open"
+}

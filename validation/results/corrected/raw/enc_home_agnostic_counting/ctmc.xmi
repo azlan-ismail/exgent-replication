@@ -1,0 +1,420 @@
+<?xml version="1.0" encoding="ASCII"?>
+<prismctmc:PrismModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:prismctmc="http://exgent/prismctmc" name="SmartHome" encoding="counting" mode="trait-agnostic">
+  <constants name="N" type="int" value="3"/>
+  <constants name="TOUT" type="int" value="5"/>
+  <constants name="A_c" type="double" value="0.08"/>
+  <constants name="B" type="double" value="2.5"/>
+  <constants name="TINIT" type="int" value="16"/>
+  <constants name="SIGMA" type="double" value="0.4"/>
+  <constants name="PARRIVE" type="double" value="0.25"/>
+  <constants name="PLEAVE" type="double" value="0.08"/>
+  <constants name="TMIN" type="int" value="15"/>
+  <constants name="DT" type="int" value="3"/>
+  <constants name="TCOLD" type="int" value="18"/>
+  <constants name="TCOMF" type="int" value="21"/>
+  <constants name="TIES" type="int" value="1"/>
+  <constants name="LT" type="int" value="3"/>
+  <constants name="PERIOD" type="int" value="1"/>
+  <constants name="SYNC_RATE" type="int" value="2"/>
+  <constants name="DEFAULT_RATE" type="int" value="1"/>
+  <constants name="HeatingMirror" type="int" value="0"/>
+  <constants name="EcoMirror" type="int" value="1"/>
+  <constants name="StandbyMirror" type="int" value="2"/>
+  <modules name="Heater_counts">
+    <variables name="n_Heater_0" type="int" high="3" init="3"/>
+    <variables name="n_Heater_1" type="int" high="3" init="0"/>
+    <variables name="n_Heater_2" type="int" high="3" init="0"/>
+    <variables name="n_Heater_3" type="int" high="3" init="0"/>
+    <variables name="n_Heater_4" type="int" high="3" init="0"/>
+    <variables name="n_Heater_5" type="int" high="3" init="0"/>
+    <variables name="n_Heater_6" type="int" high="3" init="0"/>
+    <variables name="n_Heater_7" type="int" high="3" init="0"/>
+    <variables name="n_Heater_8" type="int" high="3" init="0"/>
+    <variables name="n_Heater_9" type="int" high="3" init="0"/>
+    <variables name="n_Heater_10" type="int" high="3" init="0"/>
+    <variables name="n_Heater_11" type="int" high="3" init="0"/>
+    <variables name="n_Heater_12" type="int" high="3" init="0"/>
+    <variables name="n_Heater_13" type="int" high="3" init="0"/>
+    <variables name="n_Heater_14" type="int" high="3" init="0"/>
+    <variables name="n_Heater_15" type="int" high="3" init="0"/>
+    <variables name="n_Heater_16" type="int" high="3" init="0"/>
+    <variables name="n_Heater_17" type="int" high="3" init="0"/>
+    <variables name="n_Heater_18" type="int" high="3" init="0"/>
+    <variables name="n_Heater_19" type="int" high="3" init="0"/>
+    <variables name="n_Heater_20" type="int" high="3" init="0"/>
+    <variables name="n_Heater_21" type="int" high="3" init="0"/>
+    <variables name="n_Heater_22" type="int" high="3" init="0"/>
+    <variables name="n_Heater_23" type="int" high="3" init="0"/>
+    <commands action="sync_StandbyMirror" guard="((n_Heater_11 > 0) &amp; (n_Heater_4 &lt; 3))" rate="(n_Heater_11 * 2)">
+      <assignments var="n_Heater_11" expr="n_Heater_11 - 1"/>
+      <assignments var="n_Heater_4" expr="n_Heater_4 + 1"/>
+    </commands>
+    <commands action="sync_StandbyMirror" guard="((n_Heater_13 > 0) &amp; (n_Heater_5 &lt; 3))" rate="(n_Heater_13 * 2)">
+      <assignments var="n_Heater_13" expr="n_Heater_13 - 1"/>
+      <assignments var="n_Heater_5" expr="n_Heater_5 + 1"/>
+    </commands>
+    <commands action="sync_StandbyMirror" guard="((n_Heater_14 > 0) &amp; (n_Heater_0 &lt; 3))" rate="(n_Heater_14 * 2)">
+      <assignments var="n_Heater_14" expr="n_Heater_14 - 1"/>
+      <assignments var="n_Heater_0" expr="n_Heater_0 + 1"/>
+    </commands>
+    <commands action="sync_StandbyMirror" guard="((n_Heater_16 > 0) &amp; (n_Heater_9 &lt; 3))" rate="(n_Heater_16 * 2)">
+      <assignments var="n_Heater_16" expr="n_Heater_16 - 1"/>
+      <assignments var="n_Heater_9" expr="n_Heater_9 + 1"/>
+    </commands>
+    <commands action="sync_StandbyMirror" guard="((n_Heater_17 > 0) &amp; (n_Heater_10 &lt; 3))" rate="(n_Heater_17 * 2)">
+      <assignments var="n_Heater_17" expr="n_Heater_17 - 1"/>
+      <assignments var="n_Heater_10" expr="n_Heater_10 + 1"/>
+    </commands>
+    <commands action="sync_StandbyMirror" guard="((n_Heater_18 > 0) &amp; (n_Heater_10 &lt; 3))" rate="(n_Heater_18 * 2)">
+      <assignments var="n_Heater_18" expr="n_Heater_18 - 1"/>
+      <assignments var="n_Heater_10" expr="n_Heater_10 + 1"/>
+    </commands>
+    <commands action="sync_StandbyMirror" guard="((n_Heater_19 > 0) &amp; (n_Heater_1 &lt; 3))" rate="(n_Heater_19 * 2)">
+      <assignments var="n_Heater_19" expr="n_Heater_19 - 1"/>
+      <assignments var="n_Heater_1" expr="n_Heater_1 + 1"/>
+    </commands>
+    <commands action="sync_StandbyMirror" guard="((n_Heater_20 > 0) &amp; (n_Heater_15 &lt; 3))" rate="(n_Heater_20 * 2)">
+      <assignments var="n_Heater_20" expr="n_Heater_20 - 1"/>
+      <assignments var="n_Heater_15" expr="n_Heater_15 + 1"/>
+    </commands>
+    <commands action="sync_StandbyMirror" guard="((n_Heater_21 > 0) &amp; (n_Heater_15 &lt; 3))" rate="(n_Heater_21 * 2)">
+      <assignments var="n_Heater_21" expr="n_Heater_21 - 1"/>
+      <assignments var="n_Heater_15" expr="n_Heater_15 + 1"/>
+    </commands>
+    <commands action="sync_StandbyMirror" guard="((n_Heater_22 > 0) &amp; (n_Heater_4 &lt; 3))" rate="(n_Heater_22 * 2)">
+      <assignments var="n_Heater_22" expr="n_Heater_22 - 1"/>
+      <assignments var="n_Heater_4" expr="n_Heater_4 + 1"/>
+    </commands>
+    <commands action="sync_StandbyMirror" guard="((n_Heater_23 > 0) &amp; (n_Heater_9 &lt; 3))" rate="(n_Heater_23 * 2)">
+      <assignments var="n_Heater_23" expr="n_Heater_23 - 1"/>
+      <assignments var="n_Heater_9" expr="n_Heater_9 + 1"/>
+    </commands>
+    <commands action="sync_EcoMirror" guard="((n_Heater_2 > 0) &amp; (n_Heater_7 &lt; 3))" rate="(n_Heater_2 * 2)">
+      <assignments var="n_Heater_2" expr="n_Heater_2 - 1"/>
+      <assignments var="n_Heater_7" expr="n_Heater_7 + 1"/>
+    </commands>
+    <commands action="sync_EcoMirror" guard="((n_Heater_8 > 0) &amp; (n_Heater_7 &lt; 3))" rate="(n_Heater_8 * 2)">
+      <assignments var="n_Heater_8" expr="n_Heater_8 - 1"/>
+      <assignments var="n_Heater_7" expr="n_Heater_7 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_0 > 0) &amp; (n_Heater_1 &lt; 3))" rate="(n_Heater_0 * 1)">
+      <assignments var="n_Heater_0" expr="n_Heater_0 - 1"/>
+      <assignments var="n_Heater_1" expr="n_Heater_1 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_1 > 0) &amp; (n_Heater_4 &lt; 3))" rate="(n_Heater_1 * 1)">
+      <assignments var="n_Heater_1" expr="n_Heater_1 - 1"/>
+      <assignments var="n_Heater_4" expr="n_Heater_4 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_2 > 0) &amp; (n_Heater_5 &lt; 3))" rate="(n_Heater_2 * 1)">
+      <assignments var="n_Heater_2" expr="n_Heater_2 - 1"/>
+      <assignments var="n_Heater_5" expr="n_Heater_5 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_3 > 0) &amp; (n_Heater_6 &lt; 3))" rate="(n_Heater_3 * 1)">
+      <assignments var="n_Heater_3" expr="n_Heater_3 - 1"/>
+      <assignments var="n_Heater_6" expr="n_Heater_6 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_4 > 0) &amp; (n_Heater_9 &lt; 3))" rate="(n_Heater_4 * 1)">
+      <assignments var="n_Heater_4" expr="n_Heater_4 - 1"/>
+      <assignments var="n_Heater_9" expr="n_Heater_9 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_5 > 0) &amp; (n_Heater_10 &lt; 3))" rate="(n_Heater_5 * 1)">
+      <assignments var="n_Heater_5" expr="n_Heater_5 - 1"/>
+      <assignments var="n_Heater_10" expr="n_Heater_10 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_6 > 0) &amp; (n_Heater_11 &lt; 3))" rate="(n_Heater_6 * 1)">
+      <assignments var="n_Heater_6" expr="n_Heater_6 - 1"/>
+      <assignments var="n_Heater_11" expr="n_Heater_11 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_7 > 0) &amp; (n_Heater_13 &lt; 3))" rate="(n_Heater_7 * 1)">
+      <assignments var="n_Heater_7" expr="n_Heater_7 - 1"/>
+      <assignments var="n_Heater_13" expr="n_Heater_13 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_8 > 0) &amp; (n_Heater_12 &lt; 3))" rate="(n_Heater_8 * 1)">
+      <assignments var="n_Heater_8" expr="n_Heater_8 - 1"/>
+      <assignments var="n_Heater_12" expr="n_Heater_12 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_10 > 0) &amp; (n_Heater_15 &lt; 3))" rate="(n_Heater_10 * 1)">
+      <assignments var="n_Heater_10" expr="n_Heater_10 - 1"/>
+      <assignments var="n_Heater_15" expr="n_Heater_15 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_11 > 0) &amp; (n_Heater_16 &lt; 3))" rate="(n_Heater_11 * 1)">
+      <assignments var="n_Heater_11" expr="n_Heater_11 - 1"/>
+      <assignments var="n_Heater_16" expr="n_Heater_16 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_12 > 0) &amp; (n_Heater_17 &lt; 3))" rate="(n_Heater_12 * 1)">
+      <assignments var="n_Heater_12" expr="n_Heater_12 - 1"/>
+      <assignments var="n_Heater_17" expr="n_Heater_17 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_13 > 0) &amp; (n_Heater_18 &lt; 3))" rate="(n_Heater_13 * 1)">
+      <assignments var="n_Heater_13" expr="n_Heater_13 - 1"/>
+      <assignments var="n_Heater_18" expr="n_Heater_18 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_14 > 0) &amp; (n_Heater_19 &lt; 3))" rate="(n_Heater_14 * 1)">
+      <assignments var="n_Heater_14" expr="n_Heater_14 - 1"/>
+      <assignments var="n_Heater_19" expr="n_Heater_19 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_17 > 0) &amp; (n_Heater_20 &lt; 3))" rate="(n_Heater_17 * 1)">
+      <assignments var="n_Heater_17" expr="n_Heater_17 - 1"/>
+      <assignments var="n_Heater_20" expr="n_Heater_20 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_18 > 0) &amp; (n_Heater_21 &lt; 3))" rate="(n_Heater_18 * 1)">
+      <assignments var="n_Heater_18" expr="n_Heater_18 - 1"/>
+      <assignments var="n_Heater_21" expr="n_Heater_21 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_19 > 0) &amp; (n_Heater_22 &lt; 3))" rate="(n_Heater_19 * 1)">
+      <assignments var="n_Heater_19" expr="n_Heater_19 - 1"/>
+      <assignments var="n_Heater_22" expr="n_Heater_22 + 1"/>
+    </commands>
+    <commands action="warm" guard="((n_Heater_22 > 0) &amp; (n_Heater_23 &lt; 3))" rate="(n_Heater_22 * 1)">
+      <assignments var="n_Heater_22" expr="n_Heater_22 - 1"/>
+      <assignments var="n_Heater_23" expr="n_Heater_23 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_1 > 0) &amp; (n_Heater_0 &lt; 3))" rate="(n_Heater_1 * 1)">
+      <assignments var="n_Heater_1" expr="n_Heater_1 - 1"/>
+      <assignments var="n_Heater_0" expr="n_Heater_0 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_4 > 0) &amp; (n_Heater_1 &lt; 3))" rate="(n_Heater_4 * 1)">
+      <assignments var="n_Heater_4" expr="n_Heater_4 - 1"/>
+      <assignments var="n_Heater_1" expr="n_Heater_1 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_5 > 0) &amp; (n_Heater_2 &lt; 3))" rate="(n_Heater_5 * 1)">
+      <assignments var="n_Heater_5" expr="n_Heater_5 - 1"/>
+      <assignments var="n_Heater_2" expr="n_Heater_2 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_6 > 0) &amp; (n_Heater_3 &lt; 3))" rate="(n_Heater_6 * 1)">
+      <assignments var="n_Heater_6" expr="n_Heater_6 - 1"/>
+      <assignments var="n_Heater_3" expr="n_Heater_3 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_9 > 0) &amp; (n_Heater_4 &lt; 3))" rate="(n_Heater_9 * 1)">
+      <assignments var="n_Heater_9" expr="n_Heater_9 - 1"/>
+      <assignments var="n_Heater_4" expr="n_Heater_4 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_10 > 0) &amp; (n_Heater_5 &lt; 3))" rate="(n_Heater_10 * 1)">
+      <assignments var="n_Heater_10" expr="n_Heater_10 - 1"/>
+      <assignments var="n_Heater_5" expr="n_Heater_5 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_11 > 0) &amp; (n_Heater_6 &lt; 3))" rate="(n_Heater_11 * 1)">
+      <assignments var="n_Heater_11" expr="n_Heater_11 - 1"/>
+      <assignments var="n_Heater_6" expr="n_Heater_6 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_12 > 0) &amp; (n_Heater_8 &lt; 3))" rate="(n_Heater_12 * 1)">
+      <assignments var="n_Heater_12" expr="n_Heater_12 - 1"/>
+      <assignments var="n_Heater_8" expr="n_Heater_8 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_13 > 0) &amp; (n_Heater_7 &lt; 3))" rate="(n_Heater_13 * 1)">
+      <assignments var="n_Heater_13" expr="n_Heater_13 - 1"/>
+      <assignments var="n_Heater_7" expr="n_Heater_7 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_15 > 0) &amp; (n_Heater_10 &lt; 3))" rate="(n_Heater_15 * 1)">
+      <assignments var="n_Heater_15" expr="n_Heater_15 - 1"/>
+      <assignments var="n_Heater_10" expr="n_Heater_10 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_16 > 0) &amp; (n_Heater_11 &lt; 3))" rate="(n_Heater_16 * 1)">
+      <assignments var="n_Heater_16" expr="n_Heater_16 - 1"/>
+      <assignments var="n_Heater_11" expr="n_Heater_11 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_17 > 0) &amp; (n_Heater_12 &lt; 3))" rate="(n_Heater_17 * 1)">
+      <assignments var="n_Heater_17" expr="n_Heater_17 - 1"/>
+      <assignments var="n_Heater_12" expr="n_Heater_12 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_18 > 0) &amp; (n_Heater_13 &lt; 3))" rate="(n_Heater_18 * 1)">
+      <assignments var="n_Heater_18" expr="n_Heater_18 - 1"/>
+      <assignments var="n_Heater_13" expr="n_Heater_13 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_19 > 0) &amp; (n_Heater_14 &lt; 3))" rate="(n_Heater_19 * 1)">
+      <assignments var="n_Heater_19" expr="n_Heater_19 - 1"/>
+      <assignments var="n_Heater_14" expr="n_Heater_14 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_20 > 0) &amp; (n_Heater_17 &lt; 3))" rate="(n_Heater_20 * 1)">
+      <assignments var="n_Heater_20" expr="n_Heater_20 - 1"/>
+      <assignments var="n_Heater_17" expr="n_Heater_17 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_21 > 0) &amp; (n_Heater_18 &lt; 3))" rate="(n_Heater_21 * 1)">
+      <assignments var="n_Heater_21" expr="n_Heater_21 - 1"/>
+      <assignments var="n_Heater_18" expr="n_Heater_18 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_22 > 0) &amp; (n_Heater_19 &lt; 3))" rate="(n_Heater_22 * 1)">
+      <assignments var="n_Heater_22" expr="n_Heater_22 - 1"/>
+      <assignments var="n_Heater_19" expr="n_Heater_19 + 1"/>
+    </commands>
+    <commands action="cool" guard="((n_Heater_23 > 0) &amp; (n_Heater_22 &lt; 3))" rate="(n_Heater_23 * 1)">
+      <assignments var="n_Heater_23" expr="n_Heater_23 - 1"/>
+      <assignments var="n_Heater_22" expr="n_Heater_22 + 1"/>
+    </commands>
+    <commands action="arrive" guard="((n_Heater_2 > 0) &amp; (n_Heater_0 &lt; 3))" rate="(n_Heater_2 * 1)">
+      <assignments var="n_Heater_2" expr="n_Heater_2 - 1"/>
+      <assignments var="n_Heater_0" expr="n_Heater_0 + 1"/>
+    </commands>
+    <commands action="arrive" guard="((n_Heater_5 > 0) &amp; (n_Heater_1 &lt; 3))" rate="(n_Heater_5 * 1)">
+      <assignments var="n_Heater_5" expr="n_Heater_5 - 1"/>
+      <assignments var="n_Heater_1" expr="n_Heater_1 + 1"/>
+    </commands>
+    <commands action="arrive" guard="((n_Heater_7 > 0) &amp; (n_Heater_14 &lt; 3))" rate="(n_Heater_7 * 1)">
+      <assignments var="n_Heater_7" expr="n_Heater_7 - 1"/>
+      <assignments var="n_Heater_14" expr="n_Heater_14 + 1"/>
+    </commands>
+    <commands action="arrive" guard="((n_Heater_8 > 0) &amp; (n_Heater_3 &lt; 3))" rate="(n_Heater_8 * 1)">
+      <assignments var="n_Heater_8" expr="n_Heater_8 - 1"/>
+      <assignments var="n_Heater_3" expr="n_Heater_3 + 1"/>
+    </commands>
+    <commands action="arrive" guard="((n_Heater_10 > 0) &amp; (n_Heater_4 &lt; 3))" rate="(n_Heater_10 * 1)">
+      <assignments var="n_Heater_10" expr="n_Heater_10 - 1"/>
+      <assignments var="n_Heater_4" expr="n_Heater_4 + 1"/>
+    </commands>
+    <commands action="arrive" guard="((n_Heater_12 > 0) &amp; (n_Heater_6 &lt; 3))" rate="(n_Heater_12 * 1)">
+      <assignments var="n_Heater_12" expr="n_Heater_12 - 1"/>
+      <assignments var="n_Heater_6" expr="n_Heater_6 + 1"/>
+    </commands>
+    <commands action="arrive" guard="((n_Heater_13 > 0) &amp; (n_Heater_19 &lt; 3))" rate="(n_Heater_13 * 1)">
+      <assignments var="n_Heater_13" expr="n_Heater_13 - 1"/>
+      <assignments var="n_Heater_19" expr="n_Heater_19 + 1"/>
+    </commands>
+    <commands action="arrive" guard="((n_Heater_15 > 0) &amp; (n_Heater_9 &lt; 3))" rate="(n_Heater_15 * 1)">
+      <assignments var="n_Heater_15" expr="n_Heater_15 - 1"/>
+      <assignments var="n_Heater_9" expr="n_Heater_9 + 1"/>
+    </commands>
+    <commands action="arrive" guard="((n_Heater_17 > 0) &amp; (n_Heater_11 &lt; 3))" rate="(n_Heater_17 * 1)">
+      <assignments var="n_Heater_17" expr="n_Heater_17 - 1"/>
+      <assignments var="n_Heater_11" expr="n_Heater_11 + 1"/>
+    </commands>
+    <commands action="arrive" guard="((n_Heater_18 > 0) &amp; (n_Heater_22 &lt; 3))" rate="(n_Heater_18 * 1)">
+      <assignments var="n_Heater_18" expr="n_Heater_18 - 1"/>
+      <assignments var="n_Heater_22" expr="n_Heater_22 + 1"/>
+    </commands>
+    <commands action="arrive" guard="((n_Heater_20 > 0) &amp; (n_Heater_16 &lt; 3))" rate="(n_Heater_20 * 1)">
+      <assignments var="n_Heater_20" expr="n_Heater_20 - 1"/>
+      <assignments var="n_Heater_16" expr="n_Heater_16 + 1"/>
+    </commands>
+    <commands action="arrive" guard="((n_Heater_21 > 0) &amp; (n_Heater_23 &lt; 3))" rate="(n_Heater_21 * 1)">
+      <assignments var="n_Heater_21" expr="n_Heater_21 - 1"/>
+      <assignments var="n_Heater_23" expr="n_Heater_23 + 1"/>
+    </commands>
+    <commands action="leave" guard="((n_Heater_0 > 0) &amp; (n_Heater_2 &lt; 3))" rate="(n_Heater_0 * 1)">
+      <assignments var="n_Heater_0" expr="n_Heater_0 - 1"/>
+      <assignments var="n_Heater_2" expr="n_Heater_2 + 1"/>
+    </commands>
+    <commands action="leave" guard="((n_Heater_1 > 0) &amp; (n_Heater_5 &lt; 3))" rate="(n_Heater_1 * 1)">
+      <assignments var="n_Heater_1" expr="n_Heater_1 - 1"/>
+      <assignments var="n_Heater_5" expr="n_Heater_5 + 1"/>
+    </commands>
+    <commands action="leave" guard="((n_Heater_3 > 0) &amp; (n_Heater_8 &lt; 3))" rate="(n_Heater_3 * 1)">
+      <assignments var="n_Heater_3" expr="n_Heater_3 - 1"/>
+      <assignments var="n_Heater_8" expr="n_Heater_8 + 1"/>
+    </commands>
+    <commands action="leave" guard="((n_Heater_4 > 0) &amp; (n_Heater_10 &lt; 3))" rate="(n_Heater_4 * 1)">
+      <assignments var="n_Heater_4" expr="n_Heater_4 - 1"/>
+      <assignments var="n_Heater_10" expr="n_Heater_10 + 1"/>
+    </commands>
+    <commands action="leave" guard="((n_Heater_6 > 0) &amp; (n_Heater_12 &lt; 3))" rate="(n_Heater_6 * 1)">
+      <assignments var="n_Heater_6" expr="n_Heater_6 - 1"/>
+      <assignments var="n_Heater_12" expr="n_Heater_12 + 1"/>
+    </commands>
+    <commands action="leave" guard="((n_Heater_9 > 0) &amp; (n_Heater_15 &lt; 3))" rate="(n_Heater_9 * 1)">
+      <assignments var="n_Heater_9" expr="n_Heater_9 - 1"/>
+      <assignments var="n_Heater_15" expr="n_Heater_15 + 1"/>
+    </commands>
+    <commands action="leave" guard="((n_Heater_11 > 0) &amp; (n_Heater_17 &lt; 3))" rate="(n_Heater_11 * 1)">
+      <assignments var="n_Heater_11" expr="n_Heater_11 - 1"/>
+      <assignments var="n_Heater_17" expr="n_Heater_17 + 1"/>
+    </commands>
+    <commands action="leave" guard="((n_Heater_14 > 0) &amp; (n_Heater_7 &lt; 3))" rate="(n_Heater_14 * 1)">
+      <assignments var="n_Heater_14" expr="n_Heater_14 - 1"/>
+      <assignments var="n_Heater_7" expr="n_Heater_7 + 1"/>
+    </commands>
+    <commands action="leave" guard="((n_Heater_16 > 0) &amp; (n_Heater_20 &lt; 3))" rate="(n_Heater_16 * 1)">
+      <assignments var="n_Heater_16" expr="n_Heater_16 - 1"/>
+      <assignments var="n_Heater_20" expr="n_Heater_20 + 1"/>
+    </commands>
+    <commands action="leave" guard="((n_Heater_19 > 0) &amp; (n_Heater_13 &lt; 3))" rate="(n_Heater_19 * 1)">
+      <assignments var="n_Heater_19" expr="n_Heater_19 - 1"/>
+      <assignments var="n_Heater_13" expr="n_Heater_13 + 1"/>
+    </commands>
+    <commands action="leave" guard="((n_Heater_22 > 0) &amp; (n_Heater_18 &lt; 3))" rate="(n_Heater_22 * 1)">
+      <assignments var="n_Heater_22" expr="n_Heater_22 - 1"/>
+      <assignments var="n_Heater_18" expr="n_Heater_18 + 1"/>
+    </commands>
+    <commands action="leave" guard="((n_Heater_23 > 0) &amp; (n_Heater_21 &lt; 3))" rate="(n_Heater_23 * 1)">
+      <assignments var="n_Heater_23" expr="n_Heater_23 - 1"/>
+      <assignments var="n_Heater_21" expr="n_Heater_21 + 1"/>
+    </commands>
+    <commands action="join_HeatingBudget" guard="(((n_Heater_0 > 0) &amp; (n_Heater_3 &lt; 3)) &amp; (((((((n_Heater_0 + n_Heater_1) + n_Heater_3) + n_Heater_6) + n_Heater_14) + n_Heater_19) >= 1) &amp; ((n_Heater_3 + n_Heater_6) &lt; 2)))" rate="(n_Heater_0 * 2)">
+      <assignments var="n_Heater_0" expr="n_Heater_0 - 1"/>
+      <assignments var="n_Heater_3" expr="n_Heater_3 + 1"/>
+    </commands>
+    <commands action="join_HeatingBudget" guard="(((n_Heater_1 > 0) &amp; (n_Heater_6 &lt; 3)) &amp; (((((((n_Heater_0 + n_Heater_1) + n_Heater_3) + n_Heater_6) + n_Heater_14) + n_Heater_19) >= 1) &amp; ((n_Heater_3 + n_Heater_6) &lt; 2)))" rate="(n_Heater_1 * 2)">
+      <assignments var="n_Heater_1" expr="n_Heater_1 - 1"/>
+      <assignments var="n_Heater_6" expr="n_Heater_6 + 1"/>
+    </commands>
+    <commands action="join_HeatingBudget" guard="(((n_Heater_14 > 0) &amp; (n_Heater_3 &lt; 3)) &amp; (((((((n_Heater_0 + n_Heater_1) + n_Heater_3) + n_Heater_6) + n_Heater_14) + n_Heater_19) >= 1) &amp; ((n_Heater_3 + n_Heater_6) &lt; 2)))" rate="(n_Heater_14 * 2)">
+      <assignments var="n_Heater_14" expr="n_Heater_14 - 1"/>
+      <assignments var="n_Heater_3" expr="n_Heater_3 + 1"/>
+    </commands>
+    <commands action="join_HeatingBudget" guard="(((n_Heater_19 > 0) &amp; (n_Heater_6 &lt; 3)) &amp; (((((((n_Heater_0 + n_Heater_1) + n_Heater_3) + n_Heater_6) + n_Heater_14) + n_Heater_19) >= 1) &amp; ((n_Heater_3 + n_Heater_6) &lt; 2)))" rate="(n_Heater_19 * 2)">
+      <assignments var="n_Heater_19" expr="n_Heater_19 - 1"/>
+      <assignments var="n_Heater_6" expr="n_Heater_6 + 1"/>
+    </commands>
+  </modules>
+  <labels name="over_budget" expr="((((((((n_Heater_3 + n_Heater_6) + n_Heater_8) + n_Heater_11) + n_Heater_12) + n_Heater_16) + n_Heater_17) + n_Heater_20) > 2)"/>
+  <labels name="all_comfortable" expr="((((((((((((n_Heater_4 + n_Heater_9) + n_Heater_10) + n_Heater_11) + n_Heater_15) + n_Heater_16) + n_Heater_17) + n_Heater_18) + n_Heater_20) + n_Heater_21) + n_Heater_22) + n_Heater_23) = 3)"/>
+  <rewards name="energy" expr="((((((((n_Heater_3 + n_Heater_6) + n_Heater_8) + n_Heater_11) + n_Heater_12) + n_Heater_16) + n_Heater_17) + n_Heater_20) + (0.5 * (((((((n_Heater_7 + n_Heater_13) + n_Heater_14) + n_Heater_18) + n_Heater_19) + n_Heater_21) + n_Heater_22) + n_Heater_23)))"/>
+  <rewards name="discomfort" expr="((n_Heater_0 + n_Heater_3) + n_Heater_14)"/>
+  <properties id="SH1" formula="P=? [ F&lt;=24 &quot;over_budget&quot; ]" requirement="More than two heaters run at once within 24 periods (budget violation)."/>
+  <properties id="SH2" formula="R{&quot;energy&quot;}=? [ C&lt;=24 ]" requirement="Expected heating energy over 24 periods (heater-periods)."/>
+  <properties id="SH3" formula="R{&quot;discomfort&quot;}=? [ C&lt;=24 ]" requirement="Expected occupied-and-cold room-periods over 24 periods."/>
+  <properties id="SH4" formula="P=? [ F&lt;=8 &quot;all_comfortable&quot; ]" requirement="All rooms reach comfort within 8 periods."/>
+  <traces source="HeaterMirror.HeatingMirror" target="const HeatingMirror" rule="R1 Model2CTMC"/>
+  <traces source="HeaterMirror.EcoMirror" target="const EcoMirror" rule="R1 Model2CTMC"/>
+  <traces source="HeaterMirror.StandbyMirror" target="const StandbyMirror" rule="R1 Model2CTMC"/>
+  <traces source="Heater.heaterState" target="var heaterState_i / counters" rule="R2 Knowledge2Var"/>
+  <traces source="Heater.temp" target="var temp_i / counters" rule="R2 Knowledge2Var"/>
+  <traces source="Heater.occ" target="var occ_i / counters" rule="R2 Knowledge2Var"/>
+  <traces source="Heater.occupied" target="formula occupied" rule="R3 Predicate2Formula"/>
+  <traces source="Heater.tooCold" target="formula tooCold" rule="R3 Predicate2Formula"/>
+  <traces source="Heater.comfortable" target="formula comfortable" rule="R3 Predicate2Formula"/>
+  <traces source="Heater.Heating" target="formula in_Heating" rule="R4 Resolution2Formula"/>
+  <traces source="Heater.Eco" target="formula in_Eco" rule="R4 Resolution2Formula"/>
+  <traces source="Heater.Standby" target="formula in_Standby" rule="R4 Resolution2Formula"/>
+  <traces source="Heater.Operational" target="formula in_Operational" rule="R4 Resolution2Formula"/>
+  <traces source="Heater.syncFields -> StandbyMirror" target="formula want_StandbyMirror + sync command" rule="R5 Sync2Command"/>
+  <traces source="Heater.syncFields -> HeatingMirror" target="formula want_HeatingMirror (no command: value only retained, never raised)" rule="R5 Sync2Command"/>
+  <traces source="Heater.syncFields -> EcoMirror" target="formula want_EcoMirror + sync command" rule="R5 Sync2Command"/>
+  <traces source="Heater.warm" target="command warm" rule="R6 Action2Command + default-rate rule (trait StateSpaceTrait ignored)"/>
+  <traces source="Heater.cool" target="command cool" rule="R6 Action2Command + default-rate rule (trait StateSpaceTrait ignored)"/>
+  <traces source="Heater.arrive" target="command arrive" rule="R6 Action2Command + default-rate rule (trait StatisticsTrait ignored)"/>
+  <traces source="Heater.leave" target="command leave" rule="R6 Action2Command + default-rate rule (trait StatisticsTrait ignored)"/>
+  <traces source="HeatingBudget.membership(all)" target="formula elig_HeatingBudget" rule="R7 Ensemble2Coordination"/>
+  <traces source="HeatingBudget.utility(coldness)" target="formula prio_HeatingBudget = 0 (trait StateSpaceTrait ignored)" rule="R7 Ensemble2Coordination"/>
+  <traces source="Controller.actuation(HeatingBudget)" target="command join_HeatingBudget in Heater" rule="R7 Ensemble2Coordination"/>
+  <traces source="label over_budget" target="label &quot;over_budget&quot;" rule="R9 Label"/>
+  <traces source="label all_comfortable" target="label &quot;all_comfortable&quot;" rule="R9 Label"/>
+  <traces source="reward energy" target="rewards &quot;energy&quot;" rule="R9 Reward"/>
+  <traces source="reward discomfort" target="rewards &quot;discomfort&quot;" rule="R9 Reward"/>
+  <traces source="Heater configuration {heaterState=2, temp=0, occ=1}" target="var n_Heater_0" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=2, temp=1, occ=1}" target="var n_Heater_1" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=2, temp=0, occ=0}" target="var n_Heater_2" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=0, temp=0, occ=1}" target="var n_Heater_3" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=2, temp=2, occ=1}" target="var n_Heater_4" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=2, temp=1, occ=0}" target="var n_Heater_5" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=0, temp=1, occ=1}" target="var n_Heater_6" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=1, temp=0, occ=0}" target="var n_Heater_7" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=0, temp=0, occ=0}" target="var n_Heater_8" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=2, temp=3, occ=1}" target="var n_Heater_9" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=2, temp=2, occ=0}" target="var n_Heater_10" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=0, temp=2, occ=1}" target="var n_Heater_11" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=0, temp=1, occ=0}" target="var n_Heater_12" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=1, temp=1, occ=0}" target="var n_Heater_13" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=1, temp=0, occ=1}" target="var n_Heater_14" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=2, temp=3, occ=0}" target="var n_Heater_15" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=0, temp=3, occ=1}" target="var n_Heater_16" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=0, temp=2, occ=0}" target="var n_Heater_17" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=1, temp=2, occ=0}" target="var n_Heater_18" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=1, temp=1, occ=1}" target="var n_Heater_19" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=0, temp=3, occ=0}" target="var n_Heater_20" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=1, temp=3, occ=0}" target="var n_Heater_21" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=1, temp=2, occ=1}" target="var n_Heater_22" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="Heater configuration {heaterState=1, temp=3, occ=1}" target="var n_Heater_23" rule="R2 Knowledge2Var (counting)"/>
+  <traces source="requirement SH1" target="property P=? [ F&lt;=24 &quot;over_budget&quot; ]" rule="R9 Requirement2Property"/>
+  <traces source="requirement SH2" target="property R{&quot;energy&quot;}=? [ C&lt;=24 ]" rule="R9 Requirement2Property"/>
+  <traces source="requirement SH3" target="property R{&quot;discomfort&quot;}=? [ C&lt;=24 ]" rule="R9 Requirement2Property"/>
+  <traces source="requirement SH4" target="property P=? [ F&lt;=8 &quot;all_comfortable&quot; ]" rule="R9 Requirement2Property"/>
+</prismctmc:PrismModel>

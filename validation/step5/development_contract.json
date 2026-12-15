@@ -1,0 +1,50 @@
+{
+  "status": "DEVELOPMENT_CONTRACT_NOT_CONFIRMATORY_FREEZE",
+  "date": "2026-11-04",
+  "case_origin": "author-defined development fixture derived from ProtectScenario; not independent",
+  "priority": {
+    "expression": "100 - round(Euclidean(sourcePosition, firePosition)/10000)",
+    "positions": "explicit sourceGeometry.positions in each spec",
+    "grid_mapping": "controlled choice: one grid cell = 10000 source units; no claim of recovered original RCRS mapping"
+  },
+  "travel": {
+    "distance": "four-neighbour shortest path on declared blocked grid",
+    "on": "ceil(pathDistance/SPEED) successful moves",
+    "off": "ceil(median(positive route move counts across all ordered place pairs))",
+    "traffic": "0.8, unchanged across variants"
+  },
+  "delivery": {
+    "on": 0.5,
+    "off": 1,
+    "scope": "independent per-selected-component delivery in generated target"
+  },
+  "priority_off": "all priorities zero; retain deterministic index order for the all-idle probes",
+  "probe_initial_locations": [
+    "Station",
+    "Refuge",
+    "Outpost",
+    "Fire"
+  ],
+  "probe_initial_states": "all IdleMirror for assignment probes; all ProtectingMirror for travel probes",
+  "negative_controls": {
+    "T": "four equidistant grid places and no blocked cells",
+    "D": "PMSG=1",
+    "P": "identical declared source coordinates"
+  },
+  "assignment_restriction": {
+    "single_fire": "Fire",
+    "obligation": "ProtectingMirror implies assignedFireLocation=Some(Fire); controlled reference must maintain this. Runtime invariant is not yet verified."
+  },
+  "observation_contract": "Distinguish selected team, delivered assignments and persistent ProtectingMirror statuses. FB5 overstaffed observes statuses and cannot establish ensemble membership capacity.",
+  "full_source_admission": false,
+  "source_runtime_checked": false,
+  "independent_case_admitted": false,
+  "whole_horizon_evaluation_frozen": false,
+  "preserved": "original source/specification unchanged",
+  "selection_reference_checked": true,
+  "selection_reference_scope": "648 controlled single-team configurations, actual pinned TCOF core with explicit tie refinement",
+  "bounded_target_factorial_completed": true,
+  "whole_source_correspondence": false,
+  "controlled_reference_full_horizon_validated": true,
+  "controlled_reference_validation_scope": "Controlled finite single-fire abstraction with actual TCOF controller tables and independently coded stochastic environment; not the original full RCRS application"
+}

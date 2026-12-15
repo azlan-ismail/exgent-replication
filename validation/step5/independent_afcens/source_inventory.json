@@ -1,0 +1,407 @@
+[
+  {
+    "path": ".gitmodules",
+    "sha256": "77168f8590319848ec45cc3812c509dc5a85e259fb73dc89d74c0186ad982bcf",
+    "bytes": 110
+  },
+  {
+    "path": "afcens-simulator.service",
+    "sha256": "68e6347573f3abf86eeaf809c927c69a4aa0ae69142be9b268a009770bb000a0",
+    "bytes": 241
+  },
+  {
+    "path": "afcens-visualizer.service",
+    "sha256": "b0ccdb798db4e06eeed98350b3879410f3f078dab80302d1fb7a078ea434c4ec",
+    "bytes": 321
+  },
+  {
+    "path": "docker-compose.yml",
+    "sha256": "48b72876461e7811f246626a3c76deb425e717b925b1d8594d9d9fb15ff7b5cf",
+    "bytes": 712
+  },
+  {
+    "path": "simulator/.gitignore",
+    "sha256": "8647ae15b2b6e54edfdca69d221e028d7ac6acbe3022c5b6743a3526d2de0f71",
+    "bytes": 204
+  },
+  {
+    "path": "simulator/Dockerfile",
+    "sha256": "40c4bde86339e968278f548eab7ee67fb42e042600a31cb987640077c8ceba53",
+    "bytes": 505
+  },
+  {
+    "path": "simulator/build.sbt",
+    "sha256": "27270c1b699b6a53249f3549116532593f7dd59e300a40fdbf433bb4b87bee83",
+    "bytes": 736
+  },
+  {
+    "path": "simulator/fields-symbols.svg",
+    "sha256": "f118e739313df1b5d22a85097ffddc2ea694dcd4bb91a7116bb81caba1c2d3f0",
+    "bytes": 422843
+  },
+  {
+    "path": "simulator/project/build.properties",
+    "sha256": "d76b9f59d3123da758d3f28fdc974af211838633f5357edc5ab661366eb7545a",
+    "bytes": 18
+  },
+  {
+    "path": "simulator/run-predictor-test.sh",
+    "sha256": "fb35d0f99c346a0603743448b5cf749a8293b5da6c5cdfc8c79682a5f3343a26",
+    "bytes": 254
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/Main.scala",
+    "sha256": "b4028b1def86c2c5d62f5ff166cfc8f89ca74ead06a2c914f98da835b5d36d24",
+    "bytes": 1614
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/MarshallersSupport.scala",
+    "sha256": "79713cbccac2a691b4a3d830dad09c0abc0359c33e894640ea33c0def0cedf04",
+    "bytes": 3355
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/PredictorMain.scala",
+    "sha256": "277e028a58d0b92e6bd2850fe956d2dfb93a5027412eb6e9234c4ad4b6a6d7ef",
+    "bytes": 2930
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/TraceRecord.scala",
+    "sha256": "acea41b03307e9a756ddad6e272eef122bf55a98c969beace73eb94d3c8fa0c4",
+    "bytes": 2146
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/TraceRecordWithPredictor.scala",
+    "sha256": "99db9741bc281a903f853f2ccbc425cffc9ccb28481efdcd1c4e2b233c8ff152",
+    "bytes": 9025
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/afccase/Drone.scala",
+    "sha256": "bedeb8ec36d95291ce97bbaf79e7c56849c8f4937afa78c773f1fa738e852614",
+    "bytes": 9298
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/afccase/Flock.scala",
+    "sha256": "9bac68686a0b769d3eb6543ee851e301485397d2a8173eb1ea2946b5f0da25fc",
+    "bytes": 4928
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/afccase/PredictorResolver.scala",
+    "sha256": "43a1f3b03e6d148c31977be616a66b68b5315e28611873056d3b0e2e67ea1433",
+    "bytes": 9921
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/afccase/Resolver.scala",
+    "sha256": "cbf1e3badde0bfc340927790e4db87d5c03ec744e2e4a9c76423d5382ea50df3",
+    "bytes": 2456
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/afccase/Scenario.scala",
+    "sha256": "1a57b9c949012445a31758704f59b60d8cb097facca1978cd82db96a64978f38",
+    "bytes": 12581
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/afccase/ScenarioMap.scala",
+    "sha256": "ff4b47f73283eae98204e39e87317c2fd645a92f45892908cb64e9c192517931",
+    "bytes": 4763
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/afccase/Simulation.scala",
+    "sha256": "1984fe912bacdd9d95440140eb2d55b1ea28ea940b4a335f4abcec358f996962",
+    "bytes": 8428
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/CommonImplicits.scala",
+    "sha256": "3afe835446c2433e6072a2a2d02cd180f92c31a39bbc48446db73406b976ac58",
+    "bytes": 3602
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/Component.scala",
+    "sha256": "9697f4d96d30202a7560b0bb1b7e674cadc36999111463cff4932a4b1796825b",
+    "bytes": 208
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/Config.scala",
+    "sha256": "2bbd2fae3d18f7453e7fbc78dde3bf780db4b2452b3221b0efd98bf448bb2e18",
+    "bytes": 436
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/Ensemble.scala",
+    "sha256": "78ca1d249b69339e0b3173b640d1422c04be1811aac5022a2576622389b6ce0e",
+    "bytes": 2470
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/EnsembleGroup.scala",
+    "sha256": "b1629ccf1cd9bb2ab1ba9fc6b94e3c454571d9946b448bcf2eeea6011882859b",
+    "bytes": 2743
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/EnsembleSystem.scala",
+    "sha256": "84cfb3c2e7310671033576e2819dfdb0229c6fe88f5622fef90cb8cab6538a4b",
+    "bytes": 4600
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/InitStages.scala",
+    "sha256": "b3f0b03669b7fb78a40f3078b809ffb95fbcc897dcc17b05f90855da20bac52c",
+    "bytes": 343
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/Initializable.scala",
+    "sha256": "6eeff6cae8795e51faefeaecc1ff7c4bbb4ebe74c5b137a54bf13ceeeea79a1f",
+    "bytes": 1634
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/Integer.scala",
+    "sha256": "02514c7f99ffe7ff473754feec0cb6ae34284fedffafaea9e8bbaa95ac9fcff2",
+    "bytes": 1008
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/MemberGroup.scala",
+    "sha256": "49cf9993ee424ce73e2288f32a41953b349149c6db04317de0a3a0bc96f9f717",
+    "bytes": 8825
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/SolverModel.scala",
+    "sha256": "47dbc2aa3133409be8f47bbd79c2b0041b9014a03509f9ab9f5b94d937e1b1cf",
+    "bytes": 15369
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/UnionGroup.scala",
+    "sha256": "12f0f1447227a353719c984b2f7c7133296287a7a252c9837b21507f529181dd",
+    "bytes": 2525
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/Utils.scala",
+    "sha256": "712189757aa8a10f27ffdf12aecf140a6c63c7d7d6a016766497467bc565e95f",
+    "bytes": 925
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/WithActions.scala",
+    "sha256": "7683cdf24e3185086229ca668d9b50a852136e2aef58719d2658d221ead4c2f6",
+    "bytes": 977
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/WithConstraints.scala",
+    "sha256": "3b249bef0c0aa12d250b1a3ac6dcae9620ed5957bc375402489b6ef104470184",
+    "bytes": 1117
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/WithDescription.scala",
+    "sha256": "2347780d6e4cdaea1f7faaf8e71f711221c3116fb1ce7c7a2040267b5d36a267",
+    "bytes": 103
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/WithEnsembleGroups.scala",
+    "sha256": "1a381bf1c6147c96fa63ba5c8e05169ae8bcfbc5edcd54ff32ac7e697fa23f87",
+    "bytes": 3040
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/WithName.scala",
+    "sha256": "128571c236907731c5900dc5aae27f68e04be5a0a873fcec0143e5263d08ff86",
+    "bytes": 241
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/WithRoles.scala",
+    "sha256": "11552e47d77ba7520498ee1917fd754050c7a7d815d197ab78d768c93015b14f",
+    "bytes": 7591
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/WithSelectionStatus.scala",
+    "sha256": "8af30feaa74a3e742c439730f0f0266a91fd957b920f43c6cfc6f90e32022f92",
+    "bytes": 1023
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/WithUtility.scala",
+    "sha256": "3e4084c21183ed93242336f9f1c30274082854bd04857c7ecabeef074f827a1c",
+    "bytes": 2338
+  },
+  {
+    "path": "simulator/src/main/scala/afcens/resolver/logicals.scala",
+    "sha256": "eb00c773233444c49a051d014c4d4f8910b42a7289fd6cc4eed2ea85235c7d46",
+    "bytes": 3057
+  },
+  {
+    "path": "simulator/src/main/scala/application.conf",
+    "sha256": "582c52f13bb6705e31609eb0da882fc288cf7c27295cd2b7484aadff158ddb59",
+    "bytes": 28
+  },
+  {
+    "path": "visualizer/.gitignore",
+    "sha256": "58c59124b1ef1248ef8b887561e9bf5c4043bad7df8505c089a5b5be580596ff",
+    "bytes": 7
+  },
+  {
+    "path": "visualizer/Dockerfile",
+    "sha256": "fb52fc57181bcfc0ff2ed540ad8dc903fee60ddb5b5a60c097e64bfed255a014",
+    "bytes": 1715
+  },
+  {
+    "path": "visualizer/client/.gitignore",
+    "sha256": "790b98b56e7b85a8707b925660c982bc872a794b06a0ec8f629f81881b8b71d3",
+    "bytes": 19
+  },
+  {
+    "path": "visualizer/client/images/fields-symbols.svg",
+    "sha256": "106f956b0acf185c3212da45387fce74a0a8cca0e971e97e30210428b0600b24",
+    "bytes": 422729
+  },
+  {
+    "path": "visualizer/client/package-lock.json",
+    "sha256": "7c43427ac39ba3d3dfaa7849f2f108b5a09a4f9ae97d71011921f3cbf71f8d49",
+    "bytes": 346480
+  },
+  {
+    "path": "visualizer/client/package.json",
+    "sha256": "1eaec2039e78cc69bfec3267298387f837ebd43ca0e36b2159a6d9854047b73f",
+    "bytes": 1706
+  },
+  {
+    "path": "visualizer/client/src/ScenarioMap.js",
+    "sha256": "6b7f8acc56f93e442335eab2d12b7fc2b2da3b8fc8e0543294ddc8536926379d",
+    "bytes": 22548
+  },
+  {
+    "path": "visualizer/client/src/ScenarioMap.scss",
+    "sha256": "ee0396ef9e1b5ef88a40b85c6137524192864d531d1034e45b7eaf7bc8d77362",
+    "bytes": 586
+  },
+  {
+    "path": "visualizer/client/src/root-trusted.js",
+    "sha256": "5ebc9b5544cb880bfd0015261873a3db0c45bb49a04b221f385dbc5d5b73582f",
+    "bytes": 1293
+  },
+  {
+    "path": "visualizer/client/webpack.config.js",
+    "sha256": "bded06df62cd5fdbb6b5b67a0f9359bc34e681d6eba88baeb35e7f80386cd1b7",
+    "bytes": 563
+  },
+  {
+    "path": "visualizer/docker-entrypoint.sh",
+    "sha256": "d3210d841f553eb726df88e82c6a0fd9f73581ad47d4a92366a20a6f136c3129",
+    "bytes": 2593
+  },
+  {
+    "path": "visualizer/server/.gitignore",
+    "sha256": "9293225da99624503f94aa242c66a4bee3e99e8368f90e6d801cb8a7b2bf6159",
+    "bytes": 63
+  },
+  {
+    "path": "visualizer/server/builder.js",
+    "sha256": "6b5b3d5c744ece2d0b058712bfcd005950950c3a9e972b7b9201550473dc8261",
+    "bytes": 97
+  },
+  {
+    "path": "visualizer/server/config/default.yaml",
+    "sha256": "f8dfd2c665a541cacb69f01bff3b0f004b1fdca14f25e1c806837efe1606bda5",
+    "bytes": 119
+  },
+  {
+    "path": "visualizer/server/extensions-common.js",
+    "sha256": "7234f7309e3d91e9f35dcc0f7ac71b2f6f658b89fe952ec2b2e2cd182534d432",
+    "bytes": 429
+  },
+  {
+    "path": "visualizer/server/index.js",
+    "sha256": "b26871eaa95b401f8ca8097bdccb76ca4d176a0e798a65b070de477f4d453b5e",
+    "bytes": 725
+  },
+  {
+    "path": "visualizer/server/indexer-elasticsearch.js",
+    "sha256": "e3c44abe5e336b8a163dbd335e7027194b7cee941bb3a65aff4c01d3ed5c6582",
+    "bytes": 111
+  },
+  {
+    "path": "visualizer/server/knex/migrations/.keepme",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  {
+    "path": "visualizer/server/knexfile.js",
+    "sha256": "55629b9cac0f075b5d66659df29b1ba1adde09420a86c8817d00c5e93846664f",
+    "bytes": 333
+  },
+  {
+    "path": "visualizer/server/package-lock.json",
+    "sha256": "7f8cafaad9c9210218e6dd3cb53f9c704252c9356003c606cb27a892341959c9",
+    "bytes": 1936
+  },
+  {
+    "path": "visualizer/server/package.json",
+    "sha256": "ebbc507cbe626be59fdca71631980d2d1ee6295896f5ba3128d7ab80451a3f5e",
+    "bytes": 369
+  },
+  {
+    "path": "visualizer/server/routes/sim.js",
+    "sha256": "03f74670ee9bdc442a0ebeefcb45fe70b19824877a8423c3b8107033e0a7e978",
+    "bytes": 1280
+  },
+  {
+    "path": "visualizer/server/task-handler.js",
+    "sha256": "8784238d80ed83a71cbac4d141813d5da393655b4f705821ae64b27cb2d67667",
+    "bytes": 102
+  },
+  {
+    "path": "visualizer/setup/functions",
+    "sha256": "3e2eef8b258acc1cd830633f1d7a57a26485e48adfaf6c1d01f35f366039c195",
+    "bytes": 194
+  },
+  {
+    "path": "visualizer/setup/install-centos7-aws-https.sh",
+    "sha256": "1cfd2220704ebb42e05415c14c94dc72294b823e939327a80fa2fad434b6224f",
+    "bytes": 160
+  },
+  {
+    "path": "visualizer/setup/install-centos7-minimal-https.sh",
+    "sha256": "fee922056c29f4fecec09d021968d58bf53f757f7f07252040645bd171f4c8ed",
+    "bytes": 164
+  },
+  {
+    "path": "visualizer/setup/install-centos7-minimal-local.sh",
+    "sha256": "55ceabc8a163ce06d1cf9d4388d569126620bf374048cc7353848d16f4d1a0f1",
+    "bytes": 144
+  },
+  {
+    "path": "visualizer/setup/install-centos8-stream-minimal-local.sh",
+    "sha256": "184cf009f8b993cc46ef70256ce63ebadabdb2b20294aeadcb31ad8343b80556",
+    "bytes": 151
+  },
+  {
+    "path": "visualizer/setup/install-ubuntu1804-https.sh",
+    "sha256": "cdaeb0f61dc7414c41111f82da50989b972c8ec2984f735131e14f8553e1460b",
+    "bytes": 159
+  },
+  {
+    "path": "visualizer/setup/install-ubuntu1804-local.sh",
+    "sha256": "3b154fffacd8c32a8c07751f3ad5ade5ee056d71ee756b69f6d5a03cd97c8fe7",
+    "bytes": 140
+  },
+  {
+    "path": "visualizer/setup/reinstall-modules.sh",
+    "sha256": "6833a538c241fedad51571a6f1c30994071c037b6001121da984876d9415b135",
+    "bytes": 107
+  },
+  {
+    "path": "visualizer/tools/delete-els-indexes.sh",
+    "sha256": "b0f441b50d1e859357dd5809022f413ba0cffeaf2a0463400d719e1f330a3739",
+    "bytes": 207
+  },
+  {
+    "path": "visualizer/tools/list-els-indexes.sh",
+    "sha256": "3405d0070e42fc0921f1aa4b7ae967bff39eaf95fb5d39e934f1602f2bec2bbb",
+    "bytes": 55
+  },
+  {
+    "path": "visualizer/tools/new-db.sh",
+    "sha256": "ac915da3a1a471413c64e84677b0aba45497e2a9b8969ea624685a9e08bf841b",
+    "bytes": 72
+  },
+  {
+    "path": "visualizer/tools/reinstall-modules.sh",
+    "sha256": "ba19d716e5b5fbab7246fc5c5651033bc635a403be964a0a9398a3e855f55307",
+    "bytes": 199
+  },
+  {
+    "path": "visualizer/tools/reset-db.sh",
+    "sha256": "d0d8eb564da9b29e6fd7cdbc1105187c27b2c3fd7feac510b136214f544df95a",
+    "bytes": 125
+  }
+]

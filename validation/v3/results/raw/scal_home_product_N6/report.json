@@ -1,0 +1,317 @@
+{
+  "spec": "/home/claude/exgent-tcoel-ctmc/validation/corrected/exgent-v2/specs/smarthome.json",
+  "mode": "aware",
+  "encoding": "product",
+  "target": "ctmc",
+  "overrides": {
+    "TMIN": 15,
+    "DT": 3,
+    "LT": 3,
+    "N": 6
+  },
+  "coverage": [{
+      "note": "mixed into model SmartHomeScenario",
+      "construct": "Trait",
+      "status": "extracted",
+      "name": "StateSpaceTrait"
+    }, {
+      "note": "mixed into model SmartHomeScenario",
+      "construct": "Trait",
+      "status": "extracted",
+      "name": "StatisticsTrait"
+    }, {
+      "note": "[HeatingMirror, EcoMirror, StandbyMirror]",
+      "construct": "Enumeration",
+      "status": "extracted",
+      "name": "HeaterMirror"
+    }, {
+      "note": "atomic",
+      "construct": "State",
+      "status": "extracted",
+      "name": "Heater.Heating"
+    }, {
+      "note": "atomic",
+      "construct": "State",
+      "status": "extracted",
+      "name": "Heater.Eco"
+    }, {
+      "note": "atomic",
+      "construct": "State",
+      "status": "extracted",
+      "name": "Heater.Standby"
+    }, {
+      "note": "StateOr[Heating, Eco, Standby]",
+      "construct": "State",
+      "status": "extracted",
+      "name": "Heater.Operational"
+    }, {
+      "note": "enum HeaterMirror, init StandbyMirror",
+      "construct": "Knowledge",
+      "status": "extracted",
+      "name": "Heater.heaterState"
+    }, {
+      "note": "Operational && (Heating -> (heaterState == HeatingMirror && !comfortable)) && (Eco <-> (!occupied && tooCold))",
+      "construct": "Constraint",
+      "status": "extracted",
+      "name": "Heater"
+    }, {
+      "note": "states.sum(s => if (s == Heating) 2 else if (s == Eco) 1 else 0)",
+      "construct": "Utility",
+      "status": "extracted",
+      "name": "Heater"
+    }, {
+      "note": "2 rules, default StandbyMirror",
+      "construct": "SyncFields",
+      "status": "extracted",
+      "name": "Heater.heaterState"
+    }, {
+      "note": "imperative sensing code: effects supplied by the abstraction spec",
+      "construct": "Block",
+      "status": "abstracted",
+      "name": "Heater.sensing"
+    }, {
+      "note": "imperative actuation code: effects supplied by the abstraction spec",
+      "construct": "Block",
+      "status": "abstracted",
+      "name": "Heater.actuation"
+    }, {
+      "note": "no states: acts only as ensemble initiator; no CTMC module",
+      "construct": "Component",
+      "status": "initiator",
+      "name": "Controller"
+    }, {
+      "note": "role heaters:Heater [1..2], eligibility `occupied && !comfortable`, utility coldness, effect heaterState := HeatingMirror, initiator Controller",
+      "construct": "Ensemble",
+      "status": "modelled",
+      "name": "HeatingBudget"
+    }, {
+      "note": "finite abstraction (int)",
+      "construct": "Knowledge",
+      "status": "abstracted",
+      "name": "Heater.temp"
+    }, {
+      "note": "finite abstraction (bool)",
+      "construct": "Knowledge",
+      "status": "abstracted",
+      "name": "Heater.occ"
+    }, {
+      "note": "`occ`",
+      "construct": "Predicate",
+      "status": "abstracted",
+      "name": "Heater.occupied"
+    }, {
+      "note": "`TMIN + DT * (temp + 1) <= TCOLD`",
+      "construct": "Predicate",
+      "status": "abstracted",
+      "name": "Heater.tooCold"
+    }, {
+      "note": "`TMIN + DT * temp >= TCOMF`",
+      "construct": "Predicate",
+      "status": "abstracted",
+      "name": "Heater.comfortable"
+    }, {
+      "note": "timing via StateSpaceTrait",
+      "construct": "Action",
+      "status": "abstracted",
+      "name": "Heater.warm"
+    }, {
+      "note": "timing via StateSpaceTrait",
+      "construct": "Action",
+      "status": "abstracted",
+      "name": "Heater.cool"
+    }, {
+      "note": "timing via StatisticsTrait",
+      "construct": "Action",
+      "status": "abstracted",
+      "name": "Heater.arrive"
+    }, {
+      "note": "timing via StatisticsTrait",
+      "construct": "Action",
+      "status": "abstracted",
+      "name": "Heater.leave"
+    }, {
+      "note": "opaque Double; represented only through abstraction predicates/variables",
+      "construct": "Knowledge",
+      "status": "abstracted-away",
+      "name": "Heater.roomTemperature"
+    }, {
+      "note": "opaque Int; represented only through abstraction predicates/variables",
+      "construct": "Knowledge",
+      "status": "abstracted-away",
+      "name": "Heater.roomId"
+    }, {
+      "note": "priority `LT - temp` via StateSpaceTrait",
+      "construct": "EnsembleUtility",
+      "status": "abstracted",
+      "name": "HeatingBudget.coldness"
+    }],
+  "resolution": {
+    "Heater": {
+      "atoms": ["(heaterState == HeatingMirror)", "comfortable", "occupied", "tooCold"],
+      "tieBreak": "max utility, then fewest states, then smallest state bitmask (declaration order)",
+      "rows": [{
+          "atoms": {
+            "(heaterState == HeatingMirror)": false,
+            "comfortable": false,
+            "occupied": false,
+            "tooCold": false
+          },
+          "selected": ["Standby"],
+          "heaterState": "StandbyMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": true,
+            "comfortable": false,
+            "occupied": false,
+            "tooCold": false
+          },
+          "selected": ["Heating"],
+          "heaterState": "HeatingMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": false,
+            "comfortable": true,
+            "occupied": false,
+            "tooCold": false
+          },
+          "selected": ["Standby"],
+          "heaterState": "StandbyMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": true,
+            "comfortable": true,
+            "occupied": false,
+            "tooCold": false
+          },
+          "selected": ["Standby"],
+          "heaterState": "StandbyMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": false,
+            "comfortable": false,
+            "occupied": true,
+            "tooCold": false
+          },
+          "selected": ["Standby"],
+          "heaterState": "StandbyMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": true,
+            "comfortable": false,
+            "occupied": true,
+            "tooCold": false
+          },
+          "selected": ["Heating"],
+          "heaterState": "HeatingMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": false,
+            "comfortable": true,
+            "occupied": true,
+            "tooCold": false
+          },
+          "selected": ["Standby"],
+          "heaterState": "StandbyMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": true,
+            "comfortable": true,
+            "occupied": true,
+            "tooCold": false
+          },
+          "selected": ["Standby"],
+          "heaterState": "StandbyMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": false,
+            "comfortable": false,
+            "occupied": false,
+            "tooCold": true
+          },
+          "selected": ["Eco"],
+          "heaterState": "EcoMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": true,
+            "comfortable": false,
+            "occupied": false,
+            "tooCold": true
+          },
+          "selected": ["Eco"],
+          "heaterState": "EcoMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": false,
+            "comfortable": true,
+            "occupied": false,
+            "tooCold": true
+          },
+          "selected": ["Eco"],
+          "heaterState": "EcoMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": true,
+            "comfortable": true,
+            "occupied": false,
+            "tooCold": true
+          },
+          "selected": ["Eco"],
+          "heaterState": "EcoMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": false,
+            "comfortable": false,
+            "occupied": true,
+            "tooCold": true
+          },
+          "selected": ["Standby"],
+          "heaterState": "StandbyMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": true,
+            "comfortable": false,
+            "occupied": true,
+            "tooCold": true
+          },
+          "selected": ["Heating"],
+          "heaterState": "HeatingMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": false,
+            "comfortable": true,
+            "occupied": true,
+            "tooCold": true
+          },
+          "selected": ["Standby"],
+          "heaterState": "StandbyMirror"
+        }, {
+          "atoms": {
+            "(heaterState == HeatingMirror)": true,
+            "comfortable": true,
+            "occupied": true,
+            "tooCold": true
+          },
+          "selected": ["Standby"],
+          "heaterState": "StandbyMirror"
+        }]
+    }
+  },
+  "traitFacts": {},
+  "targetSize": {
+    "modules": 6,
+    "variables": 18,
+    "commands": 42,
+    "formulas": 83,
+    "traceLinks": 31
+  },
+  "countingConfigurations": {},
+  "timing": {
+    "extract_ms": 140.549199,
+    "rules_ms": 40.598854,
+    "encode_ms": 80.582112,
+    "write_ms": 8.187715,
+    "transformation_total_ms": 269.91788
+  },
+  "warnings": [],
+  "errors": []
+}

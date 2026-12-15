@@ -1,0 +1,14 @@
+{
+  "scope": "discrete_model",
+  "state_composition": "flat",
+  "ensemble_count": 1,
+  "utility": "strictly_positive_additive",
+  "selection": "stable_rank_then_id",
+  "message_delay_periods": 0,
+  "environment": "bounded_mean_preserving_integer_drift",
+  "noise": "rounding_only",
+  "budget_observation_phase": 2,
+  "comfort_observation_phase": 0,
+  "reward_observation_phase": 2,
+  "claims_source_equivalence": false
+}

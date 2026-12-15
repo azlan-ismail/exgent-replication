@@ -1,0 +1,105 @@
+--- original/Main.java
++++ development/Main.java
+@@ -44,6 +44,15 @@
+ 
+         long t0 = System.nanoTime();
+         Map<String, Object> sp = Json.obj(Json.parse(Files.readString(spec)));
++        if (sp.containsKey("step5Factors")) {
++            if (!target.equals("dtmc") || !mode.equals("aware") || !enc.equals("product"))
++                throw new IllegalArgumentException("Step 5 factors require aware/product/DTMC");
++            Map<String,Object> f=Json.obj(sp.get("step5Factors"));
++            if (!f.keySet().equals(Set.of("T","D","P")) || f.values().stream().anyMatch(v -> !(v instanceof Boolean)))
++                throw new IllegalArgumentException("Step 5 factors require exactly boolean T, D, P");
++            report.put("step5Factors", f);
++            report.put("sourceGeometry", sp.get("sourceGeometry"));
++        }
+         String scala = Files.readString(spec.getParent().resolve(Json.str(sp.get("source"))).normalize());
+         Extract ex = new Extract();
+         Model.TcoelModel tm = ex.run(scala, sp, sets);
+--- original/Transform.java
++++ development/Transform.java
+@@ -401,7 +401,7 @@
+         String elig = "elig_" + e.name, prio = "prio_" + e.name;
+         t.formulas.put(elig, Expr.parse(e.eligibility));
+         tr(e.name + ".membership(all)", "formula " + elig, "R7 Ensemble2Coordination");
+-        boolean usePrio = aware || e.priorityTrait.isEmpty();
++        boolean usePrio = (aware || e.priorityTrait.isEmpty()) && factor("P");
+         t.formulas.put(prio, usePrio ? Expr.parse(e.priority) : new Num(0));
+         tr(e.name + ".utility(" + e.utilityFn + ")", "formula " + prio + (usePrio ? "" : " = 0 (trait " + e.priorityTrait + " ignored)"), "R7 Ensemble2Coordination");
+         Expr cntElig = new Call("count", List.of(new Id(e.memberType), new Id(elig)));
+@@ -421,7 +421,7 @@
+         c.action = "join_" + e.name;
+         c.guard = Expr.andAll(g);
+         c.upd.put(e.effectVar, new Id(e.effectValue));
+-        boolean useDel = aware || e.deliveryTrait.isEmpty();
++        boolean useDel = (aware || e.deliveryTrait.isEmpty()) && factor("D");
+         // periodic decision with per-period success probability p: mean latency PERIOD * (1/p - 1/2)
+         Expr pr = useDel ? Expr.parse(e.deliveryProb) : new Num(1);
+         c.rate = Expr.bin("/", new Num(1), Expr.bin("*", new Id("PERIOD"), Expr.bin("-", Expr.bin("/", new Num(1), pr), new Num(0.5))));
+@@ -490,6 +490,14 @@
+                 if (dist <= 0) continue;
+                 // periodic movement: ceil(d / SPEED) successful periods, each succeeding with probability TRAFFIC
+                 val = P.get("TRAFFIC") / (P.get("PERIOD") * Math.ceil(dist / P.get("SPEED") - 1e-9));
++            } else if (c.fn.equals("geometricPriority")) {
++                Map<String,Object> binding = Json.obj(spec.get("sourceGeometry"));
++                Map<String,Object> coords = Json.obj(binding.get("positions"));
++                List<Object> xy = Json.arr(coords.get(p)), uv = Json.arr(coords.get(dest));
++                if (xy.size()!=2 || uv.size()!=2) throw new IllegalArgumentException("Missing source coordinates for " + p + " or " + dest);
++                double dx=((Number)xy.get(0)).doubleValue()-((Number)uv.get(0)).doubleValue();
++                double dy=((Number)xy.get(1)).doubleValue()-((Number)uv.get(1)).doubleValue();
++                val=100-Math.round(Math.hypot(dx,dy)/10000.0);
+             } else val = -dist;
+             acc = new Ite(Expr.bin("==", new Id(locVar), new Id(p)), new Num(val), acc);
+         }
+@@ -546,7 +554,7 @@
+                 }
+                 return new Id(name);
+             }
+-            if (c.fn.equals("travel") || c.fn.equals("proximity")) return renderP(map2d(c), t, i, selfI);
++            if (c.fn.equals("travel") || c.fn.equals("proximity") || c.fn.equals("geometricPriority")) return renderP(map2d(c), t, i, selfI);
+             if (t != null && t.formulas.containsKey(c.fn)) return renderP(new Id(c.fn), t, i, selfI);   // Scala predicate call with args
+             return c.mapChildren(x -> renderP(x, t, i, selfI));
+         }
+@@ -629,7 +637,7 @@
+                     }
+                     return sum == null ? new Num(0) : sum;
+                 }
+-                if (c.fn.equals("travel") || c.fn.equals("proximity")) return map2d(c);
++                if (c.fn.equals("travel") || c.fn.equals("proximity") || c.fn.equals("geometricPriority")) return map2d(c);
+                 if (t != null && t.formulas.containsKey(c.fn)) return new Id(c.fn);
+                 return null;
+             }
+@@ -978,6 +986,7 @@
+     }
+ 
+     private Expr travelSteps(Call c) {
++        if (!factor("T")) return new Num(commonTravelSteps());
+         String locVar = ((Id) c.args.get(0)).name, dest = ((Id) c.args.get(1)).name;
+         Map<String, Map<String, Integer>> d = distances();
+         Expr acc = new Num(1);
+@@ -987,6 +996,25 @@
+             acc = new Ite(Expr.bin("==", new Id(locVar), new Id(p)), new Num(Math.ceil(dist / P.get("SPEED") - 1e-9)), acc);
+         }
+         return acc;
++    }
++
++    // Explicit Step 5 switches; absent switches preserve the legacy behaviour.
++    private boolean factor(String key) {
++        Map<String,Object> f = Json.obj(spec.get("step5Factors"));
++        Object v = f.get(key);
++        if (v == null) return true;
++        if (!(v instanceof Boolean)) throw new IllegalArgumentException("Factor " + key + " must be boolean");
++        return (Boolean)v;
++    }
++
++    private int commonTravelSteps() {
++        List<Integer> counts = new ArrayList<>();
++        for (Map<String,Integer> row : distances().values()) for (int d : row.values())
++            if (d > 0) counts.add((int)Math.ceil(d/P.get("SPEED")-1e-9));
++        if (counts.isEmpty()) throw new IllegalArgumentException("No positive route lengths");
++        Collections.sort(counts);
++        int n=counts.size();
++        return (int)Math.ceil((counts.get((n-1)/2)+counts.get(n/2))/2.0);
+     }
+ 
+     /** Max number of travel steps (domain of the DTMC progress variable). */

@@ -1,0 +1,12 @@
+{
+  "states_checked": 48,
+  "transitions": 81,
+  "phase_counts": {
+    "0": 21,
+    "1": 16,
+    "2": 11
+  },
+  "max_absolute_difference": 5.551115123125783e-17,
+  "mismatches": [],
+  "mismatch_count": 0
+}

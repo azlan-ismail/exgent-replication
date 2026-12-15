@@ -1,0 +1,179 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 18:22:39 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=5g
+Command line: prism -javamaxmem 5g -sparse /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_fire_congested_N2_aware/model.sm /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_fire_congested_N2_aware/model.props
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_fire_congested_N2_aware/model.sm"...
+
+Type:        DTMC
+Modules:     Period FireBrigade_1_brigadeState FireBrigade_1_loc FireBrigade_1_water FireBrigade_2_brigadeState FireBrigade_2_loc FireBrigade_2_water Environment_fire
+Variables:   ph brigadeState_1 loc_1 prog_1 water_1 brigadeState_2 loc_2 prog_2 water_2 fire
+Labels:      "fire_out" "burned_down" "done" "team_formed" "overstaffed"
+Rewards:     "time"
+
+Parsing properties file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_fire_congested_N2_aware/model.props"...
+
+5 properties:
+(1) P=? [ F<=90 "fire_out" ]
+(2) P=? [ F "burned_down" ]
+(3) R{"time"}=? [ F "done" ]
+(4) P=? [ F<=6 "team_formed" ]
+(5) P=? [ F "overstaffed" ]
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=90 "fire_out" ]
+
+Building model (engine:symbolic)...
+
+Warning: Guard for command 1 of module "FireBrigade_1_loc" is never satisfied.
+
+Warning: Guard for command 3 of module "FireBrigade_1_loc" is never satisfied.
+
+Warning: Update 2 of command 1 of module "FireBrigade_1_water" doesn't do anything (line 88, column 1513)
+
+Warning: Guard for command 1 of module "FireBrigade_2_loc" is never satisfied.
+
+Warning: Guard for command 3 of module "FireBrigade_2_loc" is never satisfied.
+
+Warning: Update 2 of command 1 of module "FireBrigade_2_water" doesn't do anything (line 112, column 1513)
+
+Computing reachable states...
+
+Reachability (BFS): 120 iterations in 0.12 seconds (average 0.001000, setup 0.00)
+
+Time for model construction: 0.371 seconds.
+
+Type:        DTMC
+States:      50122 (1 initial)
+Transitions: 72705
+
+Transition matrix: 5886 nodes (21 terminal), 72705 minterms, vars: 27r/27c
+
+Prob0: 202 iterations in 0.76 seconds (average 0.003762, setup 0.00)
+
+yes = 621, no = 4129, maybe = 45372
+
+Computing probabilities...
+Engine: Sparse
+
+Building sparse matrix... [n=50122, nnz=66885, compact] [310.3 KB]
+Creating vector for yes... [dist=2, compact] [97.9 KB]
+Allocating iteration vectors... [2 x 391.6 KB]
+TOTAL: [1.2 MB]
+
+Starting iterations...
+
+Iterative method: 90 iterations in 0.05 seconds (average 0.000333, setup 0.02)
+
+Value in the initial state: 0.08814206685472067
+
+Time for model checking: 0.825 seconds.
+
+Result: 0.08814206685472067 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F "burned_down" ]
+
+Prob0: 76 iterations in 0.13 seconds (average 0.001711, setup 0.00)
+
+Prob1: 202 iterations in 0.40 seconds (average 0.001980, setup 0.00)
+
+yes = 4129, no = 621, maybe = 45372
+
+Computing remaining probabilities...
+Engine: Sparse
+
+Building sparse matrix... [n=50122, nnz=66885, compact] [310.3 KB]
+Creating vector for diagonals... [dist=1, compact] [97.9 KB]
+Creating vector for RHS... [dist=2, compact] [97.9 KB]
+Allocating iteration vectors... [2 x 391.6 KB]
+TOTAL: [1.3 MB]
+
+Starting iterations...
+
+Jacobi: 499 iterations in 0.24 seconds (average 0.000461, setup 0.01)
+
+Value in the initial state: 0.911405139966166
+
+Time for model checking: 0.761 seconds.
+
+Result: 0.911405139966166 (+/- 8.352818352405086E-6 estimated; rel err 9.16476985494636E-6)
+
+---------------------------------------------------------------------
+
+Model checking: R{"time"}=? [ F "done" ]
+
+Prob0: 64 iterations in 0.18 seconds (average 0.002812, setup 0.00)
+
+Prob1: 1 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+goal = 2040, inf = 0, maybe = 48082
+
+Computing remaining rewards...
+Engine: Sparse
+
+Building sparse matrix... [n=50122, nnz=70665, compact] [325.1 KB]
+Creating vector for diagonals... [dist=1, compact] [97.9 KB]
+Creating vector for RHS... [dist=2, compact] [97.9 KB]
+Allocating iteration vectors... [2 x 391.6 KB]
+TOTAL: [1.3 MB]
+
+Starting iterations...
+
+Jacobi: 459 iterations in 0.27 seconds (average 0.000545, setup 0.02)
+
+Value in the initial state: 38.84751683846396
+
+Time for model checking: 0.42 seconds.
+
+Result: 38.84751683846396 (+/- 3.5760929077187364E-4 estimated; rel err 9.205460731477054E-6)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=6 "team_formed" ]
+
+Prob0: 35 iterations in 0.04 seconds (average 0.001143, setup 0.00)
+
+yes = 25599, no = 2594, maybe = 21929
+
+Computing probabilities...
+Engine: Sparse
+
+Building sparse matrix... [n=50122, nnz=33293, compact] [179.1 KB]
+Creating vector for yes... [dist=2, compact] [97.9 KB]
+Allocating iteration vectors... [2 x 391.6 KB]
+TOTAL: [1.0 MB]
+
+Starting iterations...
+
+Iterative method: 6 iterations in 0.01 seconds (average 0.000000, setup 0.01)
+
+Value in the initial state: 0.5625
+
+Time for model checking: 0.057 seconds.
+
+Result: 0.5625 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F "overstaffed" ]
+
+yes = 0, no = 50122, maybe = 0
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.002 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Note: There were 6 warnings during computation.
+
+Picked up JAVA_TOOL_OPTIONS: 

@@ -1,0 +1,2 @@
+P=? [ F<=60 (ph=0 & mode_1=PatrolMirror & mode_2=PatrolMirror) ]
+P=? [ F<=60 (onGuard_1 & onGuard_2) ]

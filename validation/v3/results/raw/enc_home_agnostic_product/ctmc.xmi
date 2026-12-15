@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="ASCII"?>
+<prismctmc:PrismModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:prismctmc="http://exgent/prismctmc" name="SmartHome" encoding="product" mode="trait-agnostic">
+  <constants name="N" type="int" value="3"/>
+  <constants name="TOUT" type="int" value="5"/>
+  <constants name="A_c" type="double" value="0.08"/>
+  <constants name="B" type="double" value="2.5"/>
+  <constants name="TINIT" type="int" value="16"/>
+  <constants name="SIGMA" type="double" value="0.4"/>
+  <constants name="PARRIVE" type="double" value="0.25"/>
+  <constants name="PLEAVE" type="double" value="0.08"/>
+  <constants name="TMIN" type="int" value="15"/>
+  <constants name="DT" type="int" value="3"/>
+  <constants name="TCOLD" type="int" value="18"/>
+  <constants name="TCOMF" type="int" value="21"/>
+  <constants name="TIES" type="int" value="1"/>
+  <constants name="LT" type="int" value="3"/>
+  <constants name="PERIOD" type="int" value="1"/>
+  <constants name="SYNC_RATE" type="int" value="2"/>
+  <constants name="DEFAULT_RATE" type="int" value="1"/>
+  <constants name="HeatingMirror" type="int" value="0"/>
+  <constants name="EcoMirror" type="int" value="1"/>
+  <constants name="StandbyMirror" type="int" value="2"/>
+  <formulas name="occupied_1" expr="occ_1"/>
+  <formulas name="tooCold_1" expr="((TMIN + (DT * (temp_1 + 1))) &lt;= TCOLD)"/>
+  <formulas name="comfortable_1" expr="((TMIN + (DT * temp_1)) >= TCOMF)"/>
+  <formulas name="in_Heating_1" expr="((((heaterState_1 = HeatingMirror) &amp; !(comfortable_1)) &amp; !(tooCold_1)) | (((heaterState_1 = HeatingMirror) &amp; !(comfortable_1)) &amp; occupied_1))"/>
+  <formulas name="in_Eco_1" expr="(!(occupied_1) &amp; tooCold_1)"/>
+  <formulas name="in_Standby_1" expr="((((!((heaterState_1 = HeatingMirror)) &amp; !(tooCold_1)) | (comfortable_1 &amp; occupied_1)) | (comfortable_1 &amp; !(tooCold_1))) | (!((heaterState_1 = HeatingMirror)) &amp; occupied_1))"/>
+  <formulas name="in_Operational_1" expr="((in_Heating_1 | in_Eco_1) | in_Standby_1)"/>
+  <formulas name="want_StandbyMirror_1" expr="((((!((heaterState_1 = HeatingMirror)) &amp; !(tooCold_1)) | (comfortable_1 &amp; occupied_1)) | (comfortable_1 &amp; !(tooCold_1))) | (!((heaterState_1 = HeatingMirror)) &amp; occupied_1))"/>
+  <formulas name="want_HeatingMirror_1" expr="((((heaterState_1 = HeatingMirror) &amp; !(comfortable_1)) &amp; !(tooCold_1)) | (((heaterState_1 = HeatingMirror) &amp; !(comfortable_1)) &amp; occupied_1))"/>
+  <formulas name="want_EcoMirror_1" expr="(!(occupied_1) &amp; tooCold_1)"/>
+  <formulas name="elig_HeatingBudget_1" expr="(occupied_1 &amp; !(comfortable_1))"/>
+  <formulas name="prio_HeatingBudget_1" expr="0"/>
+  <formulas name="occupied_2" expr="occ_2"/>
+  <formulas name="tooCold_2" expr="((TMIN + (DT * (temp_2 + 1))) &lt;= TCOLD)"/>
+  <formulas name="comfortable_2" expr="((TMIN + (DT * temp_2)) >= TCOMF)"/>
+  <formulas name="in_Heating_2" expr="((((heaterState_2 = HeatingMirror) &amp; !(comfortable_2)) &amp; !(tooCold_2)) | (((heaterState_2 = HeatingMirror) &amp; !(comfortable_2)) &amp; occupied_2))"/>
+  <formulas name="in_Eco_2" expr="(!(occupied_2) &amp; tooCold_2)"/>
+  <formulas name="in_Standby_2" expr="((((!((heaterState_2 = HeatingMirror)) &amp; !(tooCold_2)) | (comfortable_2 &amp; occupied_2)) | (comfortable_2 &amp; !(tooCold_2))) | (!((heaterState_2 = HeatingMirror)) &amp; occupied_2))"/>
+  <formulas name="in_Operational_2" expr="((in_Heating_2 | in_Eco_2) | in_Standby_2)"/>
+  <formulas name="want_StandbyMirror_2" expr="((((!((heaterState_2 = HeatingMirror)) &amp; !(tooCold_2)) | (comfortable_2 &amp; occupied_2)) | (comfortable_2 &amp; !(tooCold_2))) | (!((heaterState_2 = HeatingMirror)) &amp; occupied_2))"/>
+  <formulas name="want_HeatingMirror_2" expr="((((heaterState_2 = HeatingMirror) &amp; !(comfortable_2)) &amp; !(tooCold_2)) | (((heaterState_2 = HeatingMirror) &amp; !(comfortable_2)) &amp; occupied_2))"/>
+  <formulas name="want_EcoMirror_2" expr="(!(occupied_2) &amp; tooCold_2)"/>
+  <formulas name="elig_HeatingBudget_2" expr="(occupied_2 &amp; !(comfortable_2))"/>
+  <formulas name="prio_HeatingBudget_2" expr="0"/>
+  <formulas name="occupied_3" expr="occ_3"/>
+  <formulas name="tooCold_3" expr="((TMIN + (DT * (temp_3 + 1))) &lt;= TCOLD)"/>
+  <formulas name="comfortable_3" expr="((TMIN + (DT * temp_3)) >= TCOMF)"/>
+  <formulas name="in_Heating_3" expr="((((heaterState_3 = HeatingMirror) &amp; !(comfortable_3)) &amp; !(tooCold_3)) | (((heaterState_3 = HeatingMirror) &amp; !(comfortable_3)) &amp; occupied_3))"/>
+  <formulas name="in_Eco_3" expr="(!(occupied_3) &amp; tooCold_3)"/>
+  <formulas name="in_Standby_3" expr="((((!((heaterState_3 = HeatingMirror)) &amp; !(tooCold_3)) | (comfortable_3 &amp; occupied_3)) | (comfortable_3 &amp; !(tooCold_3))) | (!((heaterState_3 = HeatingMirror)) &amp; occupied_3))"/>
+  <formulas name="in_Operational_3" expr="((in_Heating_3 | in_Eco_3) | in_Standby_3)"/>
+  <formulas name="want_StandbyMirror_3" expr="((((!((heaterState_3 = HeatingMirror)) &amp; !(tooCold_3)) | (comfortable_3 &amp; occupied_3)) | (comfortable_3 &amp; !(tooCold_3))) | (!((heaterState_3 = HeatingMirror)) &amp; occupied_3))"/>
+  <formulas name="want_HeatingMirror_3" expr="((((heaterState_3 = HeatingMirror) &amp; !(comfortable_3)) &amp; !(tooCold_3)) | (((heaterState_3 = HeatingMirror) &amp; !(comfortable_3)) &amp; occupied_3))"/>
+  <formulas name="want_EcoMirror_3" expr="(!(occupied_3) &amp; tooCold_3)"/>
+  <formulas name="elig_HeatingBudget_3" expr="(occupied_3 &amp; !(comfortable_3))"/>
+  <formulas name="prio_HeatingBudget_3" expr="0"/>
+  <formulas name="cnt_1" expr="(((elig_HeatingBudget_1 ? 1 : 0) + (elig_HeatingBudget_2 ? 1 : 0)) + (elig_HeatingBudget_3 ? 1 : 0))"/>
+  <formulas name="cnt_2_1" expr="((((elig_HeatingBudget_1 &amp; ((prio_HeatingBudget_1 > prio_HeatingBudget_1) | ((prio_HeatingBudget_1 = prio_HeatingBudget_1) &amp; (heaterState_1 = HeatingMirror)))) ? 1 : 0) + ((elig_HeatingBudget_2 &amp; ((prio_HeatingBudget_2 > prio_HeatingBudget_1) | ((prio_HeatingBudget_2 = prio_HeatingBudget_1) &amp; (heaterState_2 = HeatingMirror)))) ? 1 : 0)) + ((elig_HeatingBudget_3 &amp; ((prio_HeatingBudget_3 > prio_HeatingBudget_1) | ((prio_HeatingBudget_3 = prio_HeatingBudget_1) &amp; (heaterState_3 = HeatingMirror)))) ? 1 : 0))"/>
+  <formulas name="cnt_3_2" expr="((((elig_HeatingBudget_1 &amp; ((prio_HeatingBudget_1 > prio_HeatingBudget_2) | ((prio_HeatingBudget_1 = prio_HeatingBudget_2) &amp; (heaterState_1 = HeatingMirror)))) ? 1 : 0) + ((elig_HeatingBudget_2 &amp; ((prio_HeatingBudget_2 > prio_HeatingBudget_2) | ((prio_HeatingBudget_2 = prio_HeatingBudget_2) &amp; (heaterState_2 = HeatingMirror)))) ? 1 : 0)) + ((elig_HeatingBudget_3 &amp; ((prio_HeatingBudget_3 > prio_HeatingBudget_2) | ((prio_HeatingBudget_3 = prio_HeatingBudget_2) &amp; (heaterState_3 = HeatingMirror)))) ? 1 : 0))"/>
+  <formulas name="cnt_4_3" expr="((((elig_HeatingBudget_1 &amp; ((prio_HeatingBudget_1 > prio_HeatingBudget_3) | ((prio_HeatingBudget_1 = prio_HeatingBudget_3) &amp; (heaterState_1 = HeatingMirror)))) ? 1 : 0) + ((elig_HeatingBudget_2 &amp; ((prio_HeatingBudget_2 > prio_HeatingBudget_3) | ((prio_HeatingBudget_2 = prio_HeatingBudget_3) &amp; (heaterState_2 = HeatingMirror)))) ? 1 : 0)) + ((elig_HeatingBudget_3 &amp; ((prio_HeatingBudget_3 > prio_HeatingBudget_3) | ((prio_HeatingBudget_3 = prio_HeatingBudget_3) &amp; (heaterState_3 = HeatingMirror)))) ? 1 : 0))"/>
+  <formulas name="cnt_5" expr="((((heaterState_1 = HeatingMirror) ? 1 : 0) + ((heaterState_2 = HeatingMirror) ? 1 : 0)) + ((heaterState_3 = HeatingMirror) ? 1 : 0))"/>
+  <formulas name="cnt_6" expr="(((comfortable_1 ? 1 : 0) + (comfortable_2 ? 1 : 0)) + (comfortable_3 ? 1 : 0))"/>
+  <formulas name="cnt_7" expr="((((heaterState_1 = EcoMirror) ? 1 : 0) + ((heaterState_2 = EcoMirror) ? 1 : 0)) + ((heaterState_3 = EcoMirror) ? 1 : 0))"/>
+  <formulas name="cnt_8" expr="((((occ_1 &amp; tooCold_1) ? 1 : 0) + ((occ_2 &amp; tooCold_2) ? 1 : 0)) + ((occ_3 &amp; tooCold_3) ? 1 : 0))"/>
+  <modules name="Heater_1">
+    <variables name="heaterState_1" type="int" high="2" init="2"/>
+    <variables name="temp_1" type="int" high="3" init="0"/>
+    <variables name="occ_1" type="bool" high="1" init="true"/>
+    <commands action="sync_StandbyMirror" guard="((heaterState_1 != StandbyMirror) &amp; want_StandbyMirror_1)" rate="SYNC_RATE">
+      <assignments var="heaterState_1" expr="StandbyMirror"/>
+    </commands>
+    <commands action="sync_EcoMirror" guard="((heaterState_1 != EcoMirror) &amp; want_EcoMirror_1)" rate="SYNC_RATE">
+      <assignments var="heaterState_1" expr="EcoMirror"/>
+    </commands>
+    <commands action="warm" guard="(temp_1 &lt; LT)" rate="DEFAULT_RATE">
+      <assignments var="temp_1" expr="(temp_1 + 1)"/>
+    </commands>
+    <commands action="cool" guard="(temp_1 > 0)" rate="DEFAULT_RATE">
+      <assignments var="temp_1" expr="(temp_1 - 1)"/>
+    </commands>
+    <commands action="arrive" guard="!(occ_1)" rate="DEFAULT_RATE">
+      <assignments var="occ_1" expr="true"/>
+    </commands>
+    <commands action="leave" guard="occ_1" rate="DEFAULT_RATE">
+      <assignments var="occ_1" expr="false"/>
+    </commands>
+    <commands action="join_HeatingBudget" guard="(((elig_HeatingBudget_1 &amp; (heaterState_1 != HeatingMirror)) &amp; (cnt_1 >= 1)) &amp; (cnt_2_1 &lt; 2))" rate="(1 / (PERIOD * 0.5))">
+      <assignments var="heaterState_1" expr="HeatingMirror"/>
+    </commands>
+  </modules>
+  <modules name="Heater_2">
+    <variables name="heaterState_2" type="int" high="2" init="2"/>
+    <variables name="temp_2" type="int" high="3" init="0"/>
+    <variables name="occ_2" type="bool" high="1" init="true"/>
+    <commands action="sync_StandbyMirror" guard="((heaterState_2 != StandbyMirror) &amp; want_StandbyMirror_2)" rate="SYNC_RATE">
+      <assignments var="heaterState_2" expr="StandbyMirror"/>
+    </commands>
+    <commands action="sync_EcoMirror" guard="((heaterState_2 != EcoMirror) &amp; want_EcoMirror_2)" rate="SYNC_RATE">
+      <assignments var="heaterState_2" expr="EcoMirror"/>
+    </commands>
+    <commands action="warm" guard="(temp_2 &lt; LT)" rate="DEFAULT_RATE">
+      <assignments var="temp_2" expr="(temp_2 + 1)"/>
+    </commands>
+    <commands action="cool" guard="(temp_2 > 0)" rate="DEFAULT_RATE">
+      <assignments var="temp_2" expr="(temp_2 - 1)"/>
+    </commands>
+    <commands action="arrive" guard="!(occ_2)" rate="DEFAULT_RATE">
+      <assignments var="occ_2" expr="true"/>
+    </commands>
+    <commands action="leave" guard="occ_2" rate="DEFAULT_RATE">
+      <assignments var="occ_2" expr="false"/>
+    </commands>
+    <commands action="join_HeatingBudget" guard="(((elig_HeatingBudget_2 &amp; (heaterState_2 != HeatingMirror)) &amp; (cnt_1 >= 1)) &amp; (cnt_3_2 &lt; 2))" rate="(1 / (PERIOD * 0.5))">
+      <assignments var="heaterState_2" expr="HeatingMirror"/>
+    </commands>
+  </modules>
+  <modules name="Heater_3">
+    <variables name="heaterState_3" type="int" high="2" init="2"/>
+    <variables name="temp_3" type="int" high="3" init="0"/>
+    <variables name="occ_3" type="bool" high="1" init="true"/>
+    <commands action="sync_StandbyMirror" guard="((heaterState_3 != StandbyMirror) &amp; want_StandbyMirror_3)" rate="SYNC_RATE">
+      <assignments var="heaterState_3" expr="StandbyMirror"/>
+    </commands>
+    <commands action="sync_EcoMirror" guard="((heaterState_3 != EcoMirror) &amp; want_EcoMirror_3)" rate="SYNC_RATE">
+      <assignments var="heaterState_3" expr="EcoMirror"/>
+    </commands>
+    <commands action="warm" guard="(temp_3 &lt; LT)" rate="DEFAULT_RATE">
+      <assignments var="temp_3" expr="(temp_3 + 1)"/>
+    </commands>
+    <commands action="cool" guard="(temp_3 > 0)" rate="DEFAULT_RATE">
+      <assignments var="temp_3" expr="(temp_3 - 1)"/>
+    </commands>
+    <commands action="arrive" guard="!(occ_3)" rate="DEFAULT_RATE">
+      <assignments var="occ_3" expr="true"/>
+    </commands>
+    <commands action="leave" guard="occ_3" rate="DEFAULT_RATE">
+      <assignments var="occ_3" expr="false"/>
+    </commands>
+    <commands action="join_HeatingBudget" guard="(((elig_HeatingBudget_3 &amp; (heaterState_3 != HeatingMirror)) &amp; (cnt_1 >= 1)) &amp; (cnt_4_3 &lt; 2))" rate="(1 / (PERIOD * 0.5))">
+      <assignments var="heaterState_3" expr="HeatingMirror"/>
+    </commands>
+  </modules>
+  <labels name="over_budget" expr="(cnt_5 > 2)"/>
+  <labels name="all_comfortable" expr="(cnt_6 = N)"/>
+  <rewards name="energy" expr="(cnt_5 + (0.5 * cnt_7))"/>
+  <rewards name="discomfort" expr="cnt_8"/>
+  <properties id="SH1" formula="P=? [ F&lt;=24 &quot;over_budget&quot; ]" requirement="More than two heaters run at once within 24 periods (budget violation)."/>
+  <properties id="SH2" formula="R{&quot;energy&quot;}=? [ C&lt;=24 ]" requirement="Expected heating energy over 24 periods (heater-periods)."/>
+  <properties id="SH3" formula="R{&quot;discomfort&quot;}=? [ C&lt;=24 ]" requirement="Expected occupied-and-cold room-periods over 24 periods."/>
+  <properties id="SH4" formula="P=? [ F&lt;=8 &quot;all_comfortable&quot; ]" requirement="All rooms reach comfort within 8 periods."/>
+  <traces source="HeaterMirror.HeatingMirror" target="const HeatingMirror" rule="R1 Model2CTMC"/>
+  <traces source="HeaterMirror.EcoMirror" target="const EcoMirror" rule="R1 Model2CTMC"/>
+  <traces source="HeaterMirror.StandbyMirror" target="const StandbyMirror" rule="R1 Model2CTMC"/>
+  <traces source="Heater.heaterState" target="var heaterState_i / counters" rule="R2 Knowledge2Var"/>
+  <traces source="Heater.temp" target="var temp_i / counters" rule="R2 Knowledge2Var"/>
+  <traces source="Heater.occ" target="var occ_i / counters" rule="R2 Knowledge2Var"/>
+  <traces source="Heater.occupied" target="formula occupied" rule="R3 Predicate2Formula"/>
+  <traces source="Heater.tooCold" target="formula tooCold" rule="R3 Predicate2Formula"/>
+  <traces source="Heater.comfortable" target="formula comfortable" rule="R3 Predicate2Formula"/>
+  <traces source="Heater.Heating" target="formula in_Heating" rule="R4 Resolution2Formula"/>
+  <traces source="Heater.Eco" target="formula in_Eco" rule="R4 Resolution2Formula"/>
+  <traces source="Heater.Standby" target="formula in_Standby" rule="R4 Resolution2Formula"/>
+  <traces source="Heater.Operational" target="formula in_Operational" rule="R4 Resolution2Formula"/>
+  <traces source="Heater.syncFields -> StandbyMirror" target="formula want_StandbyMirror + sync command" rule="R5 Sync2Command"/>
+  <traces source="Heater.syncFields -> HeatingMirror" target="formula want_HeatingMirror (no command: value only retained, never raised)" rule="R5 Sync2Command"/>
+  <traces source="Heater.syncFields -> EcoMirror" target="formula want_EcoMirror + sync command" rule="R5 Sync2Command"/>
+  <traces source="Heater.warm" target="command warm" rule="R6 Action2Command + default-rate rule (trait StateSpaceTrait ignored)"/>
+  <traces source="Heater.cool" target="command cool" rule="R6 Action2Command + default-rate rule (trait StateSpaceTrait ignored)"/>
+  <traces source="Heater.arrive" target="command arrive" rule="R6 Action2Command + default-rate rule (trait StatisticsTrait ignored)"/>
+  <traces source="Heater.leave" target="command leave" rule="R6 Action2Command + default-rate rule (trait StatisticsTrait ignored)"/>
+  <traces source="HeatingBudget.membership(all)" target="formula elig_HeatingBudget" rule="R7 Ensemble2Coordination"/>
+  <traces source="HeatingBudget.utility(coldness)" target="formula prio_HeatingBudget = 0 (trait StateSpaceTrait ignored)" rule="R7 Ensemble2Coordination"/>
+  <traces source="Controller.actuation(HeatingBudget)" target="command join_HeatingBudget in Heater" rule="R7 Ensemble2Coordination"/>
+  <traces source="label over_budget" target="label &quot;over_budget&quot;" rule="R9 Label"/>
+  <traces source="label all_comfortable" target="label &quot;all_comfortable&quot;" rule="R9 Label"/>
+  <traces source="reward energy" target="rewards &quot;energy&quot;" rule="R9 Reward"/>
+  <traces source="reward discomfort" target="rewards &quot;discomfort&quot;" rule="R9 Reward"/>
+  <traces source="requirement SH1" target="property P=? [ F&lt;=24 &quot;over_budget&quot; ]" rule="R9 Requirement2Property"/>
+  <traces source="requirement SH2" target="property R{&quot;energy&quot;}=? [ C&lt;=24 ]" rule="R9 Requirement2Property"/>
+  <traces source="requirement SH3" target="property R{&quot;discomfort&quot;}=? [ C&lt;=24 ]" rule="R9 Requirement2Property"/>
+  <traces source="requirement SH4" target="property P=? [ F&lt;=8 &quot;all_comfortable&quot; ]" rule="R9 Requirement2Property"/>
+</prismctmc:PrismModel>

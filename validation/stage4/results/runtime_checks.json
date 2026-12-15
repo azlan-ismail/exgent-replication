@@ -1,0 +1,17 @@
+{
+  "controlled_periods": 416,
+  "closed_loop_runs": 200,
+  "closed_loop_periods": 4800,
+  "followup_grid_periods": 4800,
+  "checks": {
+    "sensing": 10016,
+    "selection_optimum": 10016,
+    "resolution_writeback": 10016,
+    "actuation": 10016,
+    "closed_loop_environment": 9600
+  },
+  "failures": [],
+  "nonunique_optima": 334,
+  "membership_identity_differences_from_stable_policy": 0,
+  "interpretation": "Explicit source policy refinement must have zero identity differences; this does not change the original nondeterministic optimal relation."
+}

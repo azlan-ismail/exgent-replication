@@ -1,0 +1,119 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 18:13:44 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=5g
+Command line: prism -javamaxmem 5g -explicit /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/fire_N2/model.sm /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/fire_N2/model.props
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/fire_N2/model.sm"...
+
+Type:        DTMC
+Modules:     Period FireBrigade_1_brigadeState FireBrigade_1_loc FireBrigade_1_water FireBrigade_2_brigadeState FireBrigade_2_loc FireBrigade_2_water Environment_fire
+Variables:   ph brigadeState_1 loc_1 prog_1 water_1 brigadeState_2 loc_2 prog_2 water_2 fire
+Labels:      "fire_out" "burned_down" "done" "team_formed" "overstaffed"
+Rewards:     "time"
+
+Parsing properties file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/fire_N2/model.props"...
+
+5 properties:
+(1) P=? [ F<=90 "fire_out" ]
+(2) P=? [ F "burned_down" ]
+(3) R{"time"}=? [ F "done" ]
+(4) P=? [ F<=6 "team_formed" ]
+(5) P=? [ F "overstaffed" ]
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=90 "fire_out" ]
+
+Building model (engine:explicit)...
+
+Computing reachable states... 55596 states
+Reachable states exploration and model construction done in 1.251 secs.
+Sorting reachable states list...
+
+Time for model construction: 1.438 seconds.
+
+Type:        DTMC
+States:      55596 (1 initial)
+Transitions: 109318
+
+Starting bounded probabilistic reachability...
+Bounded probabilistic reachability took 90 iterations and 0.072 seconds.
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.094 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F "burned_down" ]
+
+Starting probabilistic reachability...
+Calculating predecessor relation for discrete-time Markov chain...  done (0.041 seconds)
+Starting Prob0...
+Prob0 took 0.053 seconds.
+Starting Prob1...
+Prob1 took 0.028 seconds.
+target=5499, yes=55596, no=0, maybe=0
+Probabilistic reachability took 0.133 seconds.
+
+Value in the initial state: 1.0
+
+Time for model checking: 0.148 seconds.
+
+Result: 1.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"time"}=? [ F "done" ]
+Building reward structure...
+
+Starting expected reachability...
+Starting Prob1...
+Prob1 took 0.052 seconds.
+target=5499, inf=0, rest=50097
+Starting value iteration (with Jacobi) ...
+Value iteration (with Jacobi) took 151 iterations, 15676669 multiplications and 0.209 seconds.
+Expected reachability took 0.274 seconds.
+
+Value in the initial state: 39.77123353983194
+
+Time for model checking: 0.319 seconds.
+
+Result: 39.77123353983194 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=6 "team_formed" ]
+
+Starting bounded probabilistic reachability...
+Bounded probabilistic reachability took 6 iterations and 0.022 seconds.
+
+Value in the initial state: 0.5625
+
+Time for model checking: 0.025 seconds.
+
+Result: 0.5625 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F "overstaffed" ]
+
+Starting probabilistic reachability...
+Starting Prob0...
+Starting Prob1...
+target=0, yes=0, no=55596, maybe=0
+Probabilistic reachability took 0.001 seconds.
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.005 seconds.
+
+Result: 0.0 (exact floating point)
+
+Picked up JAVA_TOOL_OPTIONS: 

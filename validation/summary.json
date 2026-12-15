@@ -1,0 +1,752 @@
+{
+  "date": "2026-11-03",
+  "runtime_selection_cases": 190,
+  "runtime_selection_pass": 190,
+  "top_M_counterexamples": 33,
+  "state_cases": 24,
+  "original_state_match": 20,
+  "corrected_state_match": 24,
+  "original_writeback_match": 23,
+  "corrected_writeback_match": 24,
+  "one_step_configurations": 15,
+  "one_step_all_pass": true,
+  "product_counting_max_difference": 1.9049650745728286e-11,
+  "dtmc_values_reproduced": 56,
+  "expected_dtmc_values": 56,
+  "max_delta_from_committed_values": 9.947598300641403e-14,
+  "all_reproduced_state_counts_match": true,
+  "large_model_retry_status": "timeout",
+  "remaining_retry_status": "ok",
+  "large_model_all_properties_completed": true,
+  "comparisons": [
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "2",
+        "aware",
+        "FB1"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "2",
+        "aware",
+        "FB2"
+      ],
+      "original_value": 1.0,
+      "rerun_value": 1.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "2",
+        "aware",
+        "FB3"
+      ],
+      "original_value": 39.77123353983194,
+      "rerun_value": 39.77123353983194,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "2",
+        "aware",
+        "FB4"
+      ],
+      "original_value": 0.5625,
+      "rerun_value": 0.5625,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "2",
+        "aware",
+        "FB5"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "2",
+        "agnostic",
+        "FB1"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "2",
+        "agnostic",
+        "FB2"
+      ],
+      "original_value": 1.0,
+      "rerun_value": 1.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "2",
+        "agnostic",
+        "FB3"
+      ],
+      "original_value": 34.0,
+      "rerun_value": 34.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "2",
+        "agnostic",
+        "FB4"
+      ],
+      "original_value": 1.0,
+      "rerun_value": 1.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "2",
+        "agnostic",
+        "FB5"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "3",
+        "agnostic",
+        "FB1"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "3",
+        "agnostic",
+        "FB2"
+      ],
+      "original_value": 1.0,
+      "rerun_value": 1.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "3",
+        "agnostic",
+        "FB3"
+      ],
+      "original_value": 34.0,
+      "rerun_value": 34.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "3",
+        "agnostic",
+        "FB4"
+      ],
+      "original_value": 1.0,
+      "rerun_value": 1.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "3",
+        "agnostic",
+        "FB5"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "2",
+        "aware",
+        "FB1"
+      ],
+      "original_value": 0.08814206685472066,
+      "rerun_value": 0.08814206685472067,
+      "abs_delta": 1.3877787807814457e-17,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "2",
+        "aware",
+        "FB2"
+      ],
+      "original_value": 0.911405139966166,
+      "rerun_value": 0.911405139966166,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "2",
+        "aware",
+        "FB3"
+      ],
+      "original_value": 38.84751683846395,
+      "rerun_value": 38.84751683846396,
+      "abs_delta": 7.105427357601002e-15,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "2",
+        "aware",
+        "FB4"
+      ],
+      "original_value": 0.5625,
+      "rerun_value": 0.5625,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "2",
+        "aware",
+        "FB5"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "2",
+        "agnostic",
+        "FB1"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "2",
+        "agnostic",
+        "FB2"
+      ],
+      "original_value": 1.0,
+      "rerun_value": 1.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "2",
+        "agnostic",
+        "FB3"
+      ],
+      "original_value": 34.0,
+      "rerun_value": 34.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "2",
+        "agnostic",
+        "FB4"
+      ],
+      "original_value": 1.0,
+      "rerun_value": 1.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "2",
+        "agnostic",
+        "FB5"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "3",
+        "aware",
+        "FB1"
+      ],
+      "original_value": 0.4921291383154864,
+      "rerun_value": 0.4921291383154861,
+      "abs_delta": 2.7755575615628914e-16,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "3",
+        "aware",
+        "FB2"
+      ],
+      "original_value": 0.3859192174531264,
+      "rerun_value": 0.3859192174531257,
+      "abs_delta": 7.216449660063518e-16,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "3",
+        "aware",
+        "FB3"
+      ],
+      "original_value": 43.41374412203402,
+      "rerun_value": 43.413744122033975,
+      "abs_delta": 4.263256414560601e-14,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "3",
+        "aware",
+        "FB4"
+      ],
+      "original_value": 0.84375,
+      "rerun_value": 0.84375,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "3",
+        "aware",
+        "FB5"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "3",
+        "agnostic",
+        "FB1"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "3",
+        "agnostic",
+        "FB2"
+      ],
+      "original_value": 1.0,
+      "rerun_value": 1.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "3",
+        "agnostic",
+        "FB3"
+      ],
+      "original_value": 34.0,
+      "rerun_value": 34.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "3",
+        "agnostic",
+        "FB4"
+      ],
+      "original_value": 1.0,
+      "rerun_value": 1.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "congested",
+        "3",
+        "agnostic",
+        "FB5"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "2",
+        "aware",
+        "SH1"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "2",
+        "aware",
+        "SH2"
+      ],
+      "original_value": 26.735264485949145,
+      "rerun_value": 26.7352644859491,
+      "abs_delta": 4.618527782440651e-14,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "2",
+        "aware",
+        "SH3"
+      ],
+      "original_value": 4.541322037992151,
+      "rerun_value": 4.541322037992147,
+      "abs_delta": 3.552713678800501e-15,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "2",
+        "aware",
+        "SH4"
+      ],
+      "original_value": 0.7441661303146054,
+      "rerun_value": 0.7441661303146048,
+      "abs_delta": 6.661338147750939e-16,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "2",
+        "agnostic",
+        "SH1"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "2",
+        "agnostic",
+        "SH2"
+      ],
+      "original_value": 48.0,
+      "rerun_value": 48.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "2",
+        "agnostic",
+        "SH3"
+      ],
+      "original_value": 24.0,
+      "rerun_value": 24.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "2",
+        "agnostic",
+        "SH4"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "3",
+        "aware",
+        "SH1"
+      ],
+      "original_value": 0.9988888034829289,
+      "rerun_value": 0.9988888034829283,
+      "abs_delta": 5.551115123125783e-16,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "3",
+        "aware",
+        "SH2"
+      ],
+      "original_value": 39.600883626781304,
+      "rerun_value": 39.600883626781204,
+      "abs_delta": 9.947598300641403e-14,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "3",
+        "aware",
+        "SH3"
+      ],
+      "original_value": 8.158854129541671,
+      "rerun_value": 8.158854129541663,
+      "abs_delta": 8.881784197001252e-15,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "3",
+        "aware",
+        "SH4"
+      ],
+      "original_value": 0.12699057343673115,
+      "rerun_value": 0.12699057343673104,
+      "abs_delta": 1.1102230246251565e-16,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "3",
+        "agnostic",
+        "SH1"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "3",
+        "agnostic",
+        "SH2"
+      ],
+      "original_value": 54.0,
+      "rerun_value": 54.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "3",
+        "agnostic",
+        "SH3"
+      ],
+      "original_value": 36.0,
+      "rerun_value": 36.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "home",
+        "default",
+        "3",
+        "agnostic",
+        "SH4"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "3",
+        "aware",
+        "FB1"
+      ],
+      "original_value": 0.7805257326714877,
+      "rerun_value": 0.7805257326714903,
+      "abs_delta": 2.55351295663786e-15,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "3",
+        "aware",
+        "FB2"
+      ],
+      "original_value": 0.14507121353115676,
+      "rerun_value": 0.14507121353115726,
+      "abs_delta": 4.996003610813204e-16,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "3",
+        "aware",
+        "FB3"
+      ],
+      "original_value": 29.471700299236783,
+      "rerun_value": 29.47170029923686,
+      "abs_delta": 7.815970093361102e-14,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "3",
+        "aware",
+        "FB4"
+      ],
+      "original_value": 0.84375,
+      "rerun_value": 0.84375,
+      "abs_delta": 0.0,
+      "states_match": true
+    },
+    {
+      "key": [
+        "fire",
+        "free-flow",
+        "3",
+        "aware",
+        "FB5"
+      ],
+      "original_value": 0.0,
+      "rerun_value": 0.0,
+      "abs_delta": 0.0,
+      "states_match": true
+    }
+  ],
+  "corrected_product_counting_max_difference": 1.9049650745728286e-11
+}

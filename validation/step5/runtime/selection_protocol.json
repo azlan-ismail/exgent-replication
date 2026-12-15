@@ -1,0 +1,14 @@
+{
+  "status": "frozen before source and target probe runs",
+  "cases": 648,
+  "priority_modes": 2,
+  "location_patterns": 4,
+  "state_vectors_per_pattern": 81,
+  "reference": "actual pinned TCOF core, author-defined single-team projection with explicit tie refinement",
+  "comparison": "target join effects equal source selected set minus existing protecting agents",
+  "delivery": "kernel agreement implied only for identical independent delivery contract; not external communication validation",
+  "inputs_sha256": {
+    "cases_P1.csv": "b1b8c83e1aeb1447614c4d5ab01a57862c1d5acc605f4437201c6c7597878fc5",
+    "cases_P0.csv": "9a0a9baa563549485ede9182ba8419c28fcf65f1e1218317290801fe99eeae36"
+  }
+}

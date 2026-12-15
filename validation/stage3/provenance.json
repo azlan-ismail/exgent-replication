@@ -1,0 +1,10 @@
+{
+  "repo_baseline": "cb99d5f1f4f67fc77ae5473cb2dfc8559108c045",
+  "tcof_commit": "a1ac8c824545768c5f4d87919659b91625b152f1",
+  "original_source_sha256": "c1fec95dc71b7ffc1ff6705e82e252430fce4e71e1dc15d8a9310fa3d9377e36",
+  "repaired_source_sha256": "8bdea32a4bbea1f7e4af852d010376d599f1511e2805e6412be88f939171d9aa",
+  "ports_window_primary": 1,
+  "ports_window_sensitivity": 3,
+  "compatibility": "Stage1 Scala2.12.20/Java17 build with Utils String.lines pretty-printing disambiguation; source solver unmodified",
+  "gaussian_backend_general_translation": false
+}

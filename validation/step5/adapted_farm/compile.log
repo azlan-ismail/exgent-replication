@@ -1,0 +1,8 @@
+three warnings found
+/workspace/scratch/45c683760697/step5_tools/tcoef-a1ac8c824545768c5f4d87919659b91625b152f1/src/main/scala/tcof/RootEnsemble.scala:4: warning: imported `Model` is permanently hidden by definition of class Model in package tcof
+import org.chocosolver.solver.Model
+                              ^
+/workspace/scratch/45c683760697/step5_tools/tcoef-a1ac8c824545768c5f4d87919659b91625b152f1/src/main/scala/tcof/Component.scala:5: warning: imported `Model` is permanently hidden by definition of class Model in package tcof
+import org.chocosolver.solver.Model
+                              ^
+warning: 9 feature warnings; re-run with -feature for details

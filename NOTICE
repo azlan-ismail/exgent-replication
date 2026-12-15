@@ -1,0 +1,12 @@
+ExGenT replication package
+Copyright 2026 Nur Diana Madinah Ab Hadi, Norizan Md Diah and Azlan Ismail,
+Universiti Teknologi MARA (UiTM)
+
+Code is licensed under the Apache License 2.0 (LICENSE). Data, generated models,
+recorded results and documentation are licensed under Creative Commons
+Attribution 4.0 International (LICENSES/CC-BY-4.0.txt). See README.md, section
+"Licence", for which files are which.
+
+This package does not include the TCOF framework or the AFCEns application; see
+THIRD_PARTY.md. Nor does it include any other third-party software: the Eclipse
+EMF libraries, PRISM, Scala and Choco Solver are downloaded at pinned versions.

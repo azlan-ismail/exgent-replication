@@ -1,0 +1,33 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 19:34:01 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=1g
+Command line: prism /workspace/scratch/be3c403dd1c4/exgent-work/validation/stage2/results/heldout/N2_DT0.75/model.sm -explicit -exportstates /workspace/scratch/be3c403dd1c4/exgent-work/validation/stage2/results/kernel_N2_fine/states.sta -exporttrans /workspace/scratch/be3c403dd1c4/exgent-work/validation/stage2/results/kernel_N2_fine/transitions.tra
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/stage2/results/heldout/N2_DT0.75/model.sm"...
+
+Type:        DTMC
+Modules:     Period Heater_1_heaterState Heater_1_temp Heater_1_occ Heater_2_heaterState Heater_2_temp Heater_2_occ
+Variables:   ph heaterState_1 temp_1 occ_1 heaterState_2 temp_2 occ_2
+Labels:      "over_budget" "all_comfortable"
+Rewards:     "energy" "discomfort"
+
+Building model (engine:explicit)...
+
+Computing reachable states... 2071 states
+Reachable states exploration and model construction done in 0.759 secs.
+Sorting reachable states list...
+
+Time for model construction: 0.964 seconds.
+
+Type:        DTMC
+States:      2071 (1 initial)
+Transitions: 8086
+
+Exporting reachable states in plain text format to file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/stage2/results/kernel_N2_fine/states.sta"...
+
+Exporting model in plain text format to file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/stage2/results/kernel_N2_fine/transitions.tra"...
+

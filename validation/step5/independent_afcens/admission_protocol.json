@@ -1,0 +1,22 @@
+{
+  "timestamp_utc": "2026-11-03T23:38:23.875468+00:00",
+  "source_revision": "44ec32c8b30bb7144edad1f1e90cc01b194459af",
+  "purpose": "Source admission only, NOT semantic performance evaluation",
+  "review_status_before_execution": "Whole source manually reviewed; expected incompatible; not a blind study",
+  "abstraction": "Empty diagnostic binding; NOT a valid finite-domain abstraction and not a candidate repair",
+  "source_changes": [],
+  "compiler_changes": [],
+  "decision_rule": "Reject when whole application requires unsupported constructs; compiler exit 2 expected for absent extends Model; never interpret emitted model as valid",
+  "properties_and_simulation": "Not executed if admission fails",
+  "compiler_sha256": {
+    "Expr.java": "43647eeb17284213f4625f9d9e5fbc473dd53b04a117fb5c99e0f993b70ea719",
+    "Extract.java": "77ee32b3e040b1fa51a91270a8dc564dc3918f11e4932f8abc0b9d5451329802",
+    "Json.java": "b47cf5615aae8883a3e4ece698eab3f37bfb5623eb7ad2d1eb0307a4d0398772",
+    "Main.java": "faa3cf95fe5189e68ba88139c4e0390e70f4b621987812ef39992159eef3d5e7",
+    "Model.java": "1735e66a7181e0b278617c28a9dc1e32c1e5426152ae042b0dc6ff07c26f4410",
+    "Transform.java": "f7c8c7a01083b983f0339d25e37027590cc5873fed3200d7b100c1771d69c593",
+    "Xmi.java": "d518e39f30730c6a26446260b01965a4733360c3d5bfdb74b2f5b09610183df6"
+  },
+  "source_sha256": "1a57b9c949012445a31758704f59b60d8cb097facca1978cd82db96a64978f38",
+  "diagnostic_spec_sha256": "6687d6a0a7cc456653a47181191c21c60e03f12875859254c477eebca0446720"
+}

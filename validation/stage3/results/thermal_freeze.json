@@ -1,0 +1,41 @@
+{
+  "configs": [
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      0.4
+    ],
+    [
+      2,
+      0.8
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      0.4
+    ],
+    [
+      3,
+      0.8
+    ]
+  ],
+  "grids": [
+    1,
+    0.5,
+    0.25
+  ],
+  "seed": 20261107,
+  "runs": 20000,
+  "thermal_sha256": "27dcb0bccbfec531a7ae07ded28826756e5829b88b7f4b9db3541a4b8a66b9da",
+  "bounds": [
+    6,
+    36
+  ],
+  "policy": "source rounded utility, active first, ID ties"
+}

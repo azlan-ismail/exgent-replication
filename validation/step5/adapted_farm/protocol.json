@@ -1,0 +1,59 @@
+{
+  "timestamp_utc": "2026-11-04T00:06:02.809172+00:00",
+  "classification": "Investigator-authored externally inspired bounded adaptation; not unchanged independent transfer",
+  "compiler_changed": false,
+  "source_controller_cases": 729,
+  "source_state_cases": 9,
+  "variants": {
+    "nominal": {},
+    "delivery_disabled": {
+      "PMSG": 0
+    },
+    "perfect_delivery": {
+      "PMSG": 1
+    },
+    "slow_charging": {
+      "CHARGE": 0.3
+    }
+  },
+  "properties_in_order": [
+    "P[F<=60 crop_loss]",
+    "P[F<=30 birds_cleared]",
+    "P[F<=60 charging]",
+    "P[F<=60 two_active]"
+  ],
+  "transition_absolute_tolerance": 1e-12,
+  "bounded_probability_absolute_tolerance": 1e-10,
+  "resource_limits": {
+    "PRISM_wall_seconds": 120,
+    "java_heap": "1g",
+    "CUDD": "1g"
+  },
+  "failure_policy": "Preserve failed outputs; do not patch compiler or silently replace inputs after freeze",
+  "input_sha256": {
+    "BoundedFarm.scala": "9a8b2331f294c322c9b7f82afc9dfd654095fa619d9ae85f43e0f34242d17cdb",
+    "FarmRuntime.scala": "d5f844487d6d6c0f2ca09b8c77987080b020d4adaf87fd3925d2c75fed66b103",
+    "build_runtime.py": "91a5c6ba96f30b4950ff1b6fe9286052af174fb45b3b4fdcd5a83af2379c7ad1",
+    "run_evaluation.py": "41aeab96758cede81653625145e3e30546c65224f4d0a6ba604846dd7bd9a67b",
+    "reference.py": "2d256c6c646d3331005d83be6ec85f5d69e2f1832e57d14ab2e1808f545489ff",
+    "farm.json": "74222e69c6564dc49380e38fea7614af8566433141a1697d99985f57233dd240",
+    "CONTRACT.txt": "66cc1d51498a018064131cf56aab68daf16107f4ace66a5ea2d3352d3b8f6331",
+    "selections.csv": "5f4f2a740e6fe76779389d84ad9b85bd3c74baff39381204fcea7adfe02254b4",
+    "states.csv": "2a848cc1c949fb27ca1ace27ec09f0f08694491782e84cce5e7bb77d8193e23c",
+    "../compiler/src/exgent2/Expr.java": "43647eeb17284213f4625f9d9e5fbc473dd53b04a117fb5c99e0f993b70ea719",
+    "../compiler/src/exgent2/Extract.java": "77ee32b3e040b1fa51a91270a8dc564dc3918f11e4932f8abc0b9d5451329802",
+    "../compiler/src/exgent2/Json.java": "b47cf5615aae8883a3e4ece698eab3f37bfb5623eb7ad2d1eb0307a4d0398772",
+    "../compiler/src/exgent2/Main.java": "faa3cf95fe5189e68ba88139c4e0390e70f4b621987812ef39992159eef3d5e7",
+    "../compiler/src/exgent2/Model.java": "1735e66a7181e0b278617c28a9dc1e32c1e5426152ae042b0dc6ff07c26f4410",
+    "../compiler/src/exgent2/Transform.java": "f7c8c7a01083b983f0339d25e37027590cc5873fed3200d7b100c1771d69c593",
+    "../compiler/src/exgent2/Xmi.java": "d518e39f30730c6a26446260b01965a4733360c3d5bfdb74b2f5b09610183df6"
+  },
+  "versions": {
+    "java": "17",
+    "PRISM": "4.9",
+    "Scala": "2.12.20",
+    "TCOF": "a1ac8c824545768c5f4d87919659b91625b152f1",
+    "NumPy": "2.3.5",
+    "SciPy": "1.17.0"
+  }
+}

@@ -1,0 +1,4 @@
+P=? [ F<=24 (ph=0 & "all_comfortable") ]
+P=? [ F<=24 (ph=2 & "over_budget") ]
+R{"energy"}=? [ C<=24 ]
+R{"discomfort"}=? [ C<=24 ]

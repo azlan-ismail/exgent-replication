@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-04",
+  "original_diagnostic_exit_code": 2,
+  "diagnostic_report": "rejected_diagnostic/report.json",
+  "reproduction_exit_code": 0,
+  "reproduction_result": "EXPECTED_REJECTION_CONFIRMED",
+  "reference_execution": false,
+  "probability_evaluation": false,
+  "compiler_changed": false,
+  "upstream_source_changed": false
+}

@@ -1,0 +1,8 @@
+{
+  "case": "dtmc_fire_free-flow_N3_aware",
+  "engine": "explicit",
+  "action": "Original runner interrupted through session control after over 600 seconds on the explicit free-flow N=3 model. Direct PID signalling was unsuccessful; the session was then stopped.",
+  "elapsed_s": 647.9400000000005,
+  "retry_engine": "sparse",
+  "execution_note": "Not a prespecified benchmark timeout. Other baseline cases resumed with sparse engine and a 600 second limit."
+}

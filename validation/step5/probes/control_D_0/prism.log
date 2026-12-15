@@ -1,0 +1,35 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Tue Nov 03 17:01:34 CST 2026
+Hostname: 538d1989241a
+Memory limits: cudd=1g, java(heap)=1g
+Command line: prism /workspace/scratch/45c683760697/step5_repo/validation/step5/probes/control_D_0/probe.sm -explicit -exportstates /workspace/scratch/45c683760697/step5_repo/validation/step5/probes/control_D_0/states.sta -exporttrans /workspace/scratch/45c683760697/step5_repo/validation/step5/probes/control_D_0/transitions.tra -exportlabels /workspace/scratch/45c683760697/step5_repo/validation/step5/probes/control_D_0/labels.lab
+
+Parsing PRISM model file "/workspace/scratch/45c683760697/step5_repo/validation/step5/probes/control_D_0/probe.sm"...
+
+Type:        DTMC
+Modules:     Period FireBrigade_1_brigadeState FireBrigade_1_loc FireBrigade_1_water FireBrigade_2_brigadeState FireBrigade_2_loc FireBrigade_2_water FireBrigade_3_brigadeState FireBrigade_3_loc FireBrigade_3_water FireBrigade_4_brigadeState FireBrigade_4_loc FireBrigade_4_water Environment_fire
+Variables:   ph brigadeState_1 loc_1 prog_1 water_1 brigadeState_2 loc_2 prog_2 water_2 brigadeState_3 loc_3 prog_3 water_3 brigadeState_4 loc_4 prog_4 water_4 fire
+Labels:      "fire_out" "burned_down" "done" "team_formed" "overstaffed"
+Rewards:     "time"
+
+Building model (engine:explicit)...
+
+Computing reachable states... 2 states
+Reachable states exploration and model construction done in 0.011 secs.
+Sorting reachable states list...
+
+Time for model construction: 0.056 seconds.
+
+Type:        DTMC
+States:      2 (1 initial)
+Transitions: 2
+
+Exporting reachable states in plain text format to file "/workspace/scratch/45c683760697/step5_repo/validation/step5/probes/control_D_0/states.sta"...
+
+Exporting model in plain text format to file "/workspace/scratch/45c683760697/step5_repo/validation/step5/probes/control_D_0/transitions.tra"...
+
+Exporting labels and satisfying states in plain text format to file "/workspace/scratch/45c683760697/step5_repo/validation/step5/probes/control_D_0/labels.lab"...
+

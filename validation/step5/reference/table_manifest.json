@@ -1,0 +1,20 @@
+{
+  "selection_tables": {
+    "0": {
+      "rows": 20736,
+      "sha256": "65181a692e364eb53f6ee58f0e60fcde8be5d3490a9aeccaad7e3cae5ef250bb"
+    },
+    "1": {
+      "rows": 20736,
+      "sha256": "108633392c5b69a7cc365be4cff85912f9e19797d7c4821bda6f49d0c2e62f8e"
+    }
+  },
+  "component_state_rows": 8,
+  "compiled_runtime_revision": "a1ac8c824545768c5f4d87919659b91625b152f1",
+  "source_core_changed": false,
+  "tie_refinement": "same controlled policy as previous stage",
+  "lookup_inputs_sha256": {
+    "all_cases_P0.csv": "6c986d998f0b2194cb7a86e364d6a1b26851f1cd8b518dfe7187240bdd20f5f2",
+    "all_cases_P1.csv": "f574bfa94ca4a67119652899984aa3d6534b1c8de619b1cb1617374a5b0e7278"
+  }
+}

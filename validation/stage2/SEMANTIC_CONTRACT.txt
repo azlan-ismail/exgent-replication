@@ -1,0 +1,28 @@
+Stage 2 supported claims and proof obligations
+
+Evidence scopes
+A. Exact finite target-kernel conformance: the generated three-room home DTMC agrees with an independently implemented discrete transition kernel on all reachable states. This is an exhaustive finite-instance check, not a general transformation theorem.
+B. Controlled original ProtectScenario runtime conformance: original component/ensemble callbacks, Choco solver, knowledge exchange and scodec codecs run on external fixtures. Selection is compared against exhaustive feasible-subset optimization; delivered assignment outcomes are compared against exact masks. This is executable application evidence, not a RoboCup deployment.
+C. Continuous physical conformance: NOT established. Noise, quantization, boundary clamping, initial binning and environment scheduling are abstractions. SmartHome is study-authored and does not compile unchanged; its original-source equivalence is not established.
+
+Discrete home contract
+One period contains initiator assignment, component state resolution/writeback, and independent environment updates. The experimental generator explicitly qualifies activity at phase 2, comfort at phase 0, and rewards at phase 2. Initial T=16 is below comfort; F includes the initial state. Three target steps represent one period. Rewards are charged exactly once per period.
+Flat StateOr is exclusive, targeting the pinned executable TCOF implementation (the upstream prose differs). Flat StateAnd is all-or-none. Nested composites are rejected by the corrected transformer. The admission checker rejects declarations of multiple ensembles, signed utilities, unspecified solver policy, delayed delivery, Gaussian noise and source-equivalence claims. This checker validates a declared experiment contract; it does not infer these conditions from arbitrary Scala programs.
+Selection is one independent optional group with positive additive utilities and an explicit stable-rank-then-ID policy. Ranking is not a general encoding of global CP optimization. TCOF's unspecified optimal ties cannot be equated with that policy without an additional relation. Persistent effects remain distinct from newly selected membership.
+
+Conditional finite-kernel lemma
+Let S be the reachable discrete states, K the independent kernel and G the generated DTMC kernel. If both initial distributions coincide and K(s,t)=G(s,t) for all s,t in S, induction gives identical finite-path distributions. Therefore events and accumulated rewards have identical expectations when their observation maps and charging phases also coincide. The implemented check verifies the kernel premise for one finite home instance at floating-point tolerance 1e-12. It is not a proof over all programs, nor a relation between continuous temperatures and bins.
+
+General source-to-target obligations still open
+- A semantic source fragment with a genuine parser/type/admission analysis.
+- A relation between source local/remote knowledge, message queues and target state.
+- Preservation of feasible optimal selections, including global constraints and ties.
+- State-resolution/writeback correspondence and lifecycle scheduling.
+- Environment-kernel correspondence or a proved abstraction-error bound.
+- Property/reward translation with explicit observation boundaries.
+- An executable independent case study, beyond constructed probes and parameter variations.
+
+Runtime adapter replacements (external environment only)
+The ProtectScenario file, solver and callbacks are unmodified. A mock ScalaAgent/FireBrigadeAgent supplies StandardWorldModel entities and configuration. sendSpeak is intercepted into a queue retaining original encoded bytes; receipt uses original AKSpeak decoding and callback matching. sendExtinguish/sendRest/sendMove record requests; no fire propagation, water depletion or motion physics is claimed. Fixture skips LOS preprocessing by marking the shared LOS cache initialized; tested callbacks do not use LOS, while original map population remains active. Each actor owns a distinct world/model and scenario; station-side brigade mirrors are distinct objects. A changed initial position snapshot for N=4 is corrected by actual status messages and exercises changed priorities.
+Station executes before brigades. Station-to-brigade delay is 0 or 1 period; brigade-to-station feedback is at least one period. Loss is tested as complete loss and exhaustive per-recipient assignment masks. Delay tests are counterexamples to silently assuming immediate delivery, not claims that the existing ExGenT model encodes delay. Empty-tank tests place brigades at a refuge and observe Refilling, cleared assignment and rest; navigation to a refuge and refill completion are outside this fixture.
+The adapter calls the original scenario/component lifecycle directly, not CentralAgent/FireBrigadeAgent think or the RoboCup kernel. Scala 2.12.20/Java 17 and the Stage 1 Utils pretty-printing compatibility change are retained. No solver seed-control claim is made.

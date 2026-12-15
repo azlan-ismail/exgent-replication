@@ -1,0 +1,194 @@
+{
+  "status": "BLOCKED_SEMANTIC_ADMISSION",
+  "execution_kind": "Python enumeration of inspected expressions; no TCOF solver, generator, or PRISM execution",
+  "repository_commit": "93d0cdc073123855658ecedfe15b15a8523b2cc6",
+  "source_sha256": {
+    "validation/corrected/exgent-v2/specs/firebrigade.json": "22f7bf0182df0330eb1ab50ed3cb54cec0ca42eaea7e2dae71dfd434172ae24b",
+    "scenarios/ProtectScenario.scala": "944db8ea7a58613deabf31a39fbbcc944c18cef8a89f8e93776ab720b37fdea7",
+    "validation/corrected/exgent-v2/src/exgent2/Transform.java": "1a91c51c6810681a8428aa2be8cade68651c1980b4cc7d61967a2ec6f4447515"
+  },
+  "actual_fixture": {
+    "N": 3,
+    "initial_location": "Station",
+    "all_idle": true,
+    "priority_observable_under_initial_state": false
+  },
+  "map_shortest_paths": {
+    "Station": {
+      "Station": 0,
+      "Fire": 41,
+      "Refuge": 18
+    },
+    "Fire": {
+      "Station": 41,
+      "Fire": 0,
+      "Refuge": 33
+    },
+    "Refuge": {
+      "Station": 18,
+      "Fire": 33,
+      "Refuge": 0
+    }
+  },
+  "priority_diagnostics": [
+    {
+      "assumed_source_units_per_grid_cell": 1,
+      "N": 3,
+      "location_assignments": 27,
+      "assignments_with_source_ties": 0,
+      "selected_set_mismatches": 0,
+      "first_counterexample": []
+    },
+    {
+      "assumed_source_units_per_grid_cell": 1,
+      "N": 4,
+      "location_assignments": 81,
+      "assignments_with_source_ties": 81,
+      "selected_set_mismatches": 45,
+      "first_counterexample": [
+        {
+          "locations": [
+            "Station",
+            "Station",
+            "Station",
+            "Fire"
+          ],
+          "source_scores": [
+            100,
+            100,
+            100,
+            100
+          ],
+          "source_selected_1based": [
+            1,
+            2,
+            3
+          ],
+          "target_selected_1based": [
+            1,
+            2,
+            4
+          ],
+          "source_optimum_count": 4
+        }
+      ]
+    },
+    {
+      "assumed_source_units_per_grid_cell": 10000,
+      "N": 3,
+      "location_assignments": 27,
+      "assignments_with_source_ties": 0,
+      "selected_set_mismatches": 0,
+      "first_counterexample": []
+    },
+    {
+      "assumed_source_units_per_grid_cell": 10000,
+      "N": 4,
+      "location_assignments": 81,
+      "assignments_with_source_ties": 45,
+      "selected_set_mismatches": 0,
+      "first_counterexample": []
+    }
+  ],
+  "priority_caveat": "Grid-to-RCRS distance mapping is absent. Both scales are hypothetical diagnostics; N=4 is a development extension, not an original fixture result. All cases are all-idle with all candidates eligible; the tie policy is smallest lexicographic selected index set among source utility optima.",
+  "eligibility_diagnostics": [
+    {
+      "state": "IdleMirror",
+      "assigned_location": "none",
+      "source_eligible": true,
+      "abstract_eligible": true,
+      "equal": true
+    },
+    {
+      "state": "IdleMirror",
+      "assigned_location": "same_fire",
+      "source_eligible": true,
+      "abstract_eligible": true,
+      "equal": true
+    },
+    {
+      "state": "IdleMirror",
+      "assigned_location": "other_fire",
+      "source_eligible": true,
+      "abstract_eligible": true,
+      "equal": true
+    },
+    {
+      "state": "ProtectingMirror",
+      "assigned_location": "none",
+      "source_eligible": false,
+      "abstract_eligible": true,
+      "equal": false
+    },
+    {
+      "state": "ProtectingMirror",
+      "assigned_location": "same_fire",
+      "source_eligible": true,
+      "abstract_eligible": true,
+      "equal": true
+    },
+    {
+      "state": "ProtectingMirror",
+      "assigned_location": "other_fire",
+      "source_eligible": false,
+      "abstract_eligible": true,
+      "equal": false
+    },
+    {
+      "state": "RefillingMirror",
+      "assigned_location": "none",
+      "source_eligible": false,
+      "abstract_eligible": false,
+      "equal": true
+    },
+    {
+      "state": "RefillingMirror",
+      "assigned_location": "same_fire",
+      "source_eligible": false,
+      "abstract_eligible": false,
+      "equal": true
+    },
+    {
+      "state": "RefillingMirror",
+      "assigned_location": "other_fire",
+      "source_eligible": false,
+      "abstract_eligible": false,
+      "equal": true
+    }
+  ],
+  "eligibility_caveat": "The two unequal cases are outside a proved single-fire assigned-location invariant. This diagnostic does not establish their reachability.",
+  "retained_status_diagnostic": {
+    "locations": [
+      "Station",
+      "Fire",
+      "Fire",
+      "Refuge"
+    ],
+    "prior_protecting_1based": [
+      1
+    ],
+    "joining_1based": [
+      2,
+      3,
+      4
+    ],
+    "post_delivery_protecting_1based": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "delivery_assumed": 1,
+    "caveat": "Constructed phase-0 state, reachability not proved. Protecting status is not identical to selected ensemble membership; the source also retains prior status. Not evidence of a compiler-only error."
+  },
+  "admission_gaps": [
+    "No grid-to-source coordinate mapping or declared alternative abstract priority policy",
+    "No proof of the single-fire assigned-location invariant behind sameLocations=true",
+    "Whole source has nested ensembles and allDisjoint; single-team reduction needs an explicit fixture contract",
+    "No admitted independent application",
+    "Actual pinned TCOF runtime and PRISM not executed in this diagnostic"
+  ],
+  "S5_E1": "NOT_EXECUTED_NO_ADMITTED_CASE",
+  "S5_E2": "NOT_EXECUTED_PREFLIGHT_NOT_PASSED",
+  "scientific_conclusion": "No unconditional source-to-target priority correspondence established. Do not treat these diagnostics as probability estimates or an ablation study."
+}

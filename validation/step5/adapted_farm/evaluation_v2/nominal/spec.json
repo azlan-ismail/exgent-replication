@@ -1,0 +1,198 @@
+{
+  "scenario": "BoundedFarmAdaptation",
+  "source": "../../BoundedFarm.scala",
+  "period": 1,
+  "params": {
+    "N": 2,
+    "BMAX": 2,
+    "SPEED": 1,
+    "TRAFFIC": 0.8,
+    "PMSG": 0.75,
+    "DRAIN": 0.35,
+    "CHARGE": 0.6,
+    "ARRIVAL": 0.15,
+    "REPEL": 0.25,
+    "DAMAGE": 0.25,
+    "RESIDUAL": 0.05,
+    "LIMIT": 3
+  },
+  "abstraction": {
+    "KT": 1
+  },
+  "map": {
+    "width": 3,
+    "height": 1,
+    "blocked": [],
+    "places": {
+      "Home": [
+        0,
+        0
+      ],
+      "Field": [
+        2,
+        0
+      ],
+      "Charger": [
+        1,
+        0
+      ]
+    }
+  },
+  "components": {
+    "Drone": {
+      "count": "N",
+      "knowledge": {
+        "mode": {
+          "enum": "FarmMode",
+          "init": "IdleMirror"
+        },
+        "loc": {
+          "values": [
+            "Home",
+            "Field",
+            "Charger"
+          ],
+          "init": "Home"
+        },
+        "battery": {
+          "min": 0,
+          "max": "BMAX",
+          "init": "BMAX"
+        }
+      },
+      "predicates": {
+        "lowBattery": "battery == 0",
+        "recharging": "mode == ChargingMirror && battery < BMAX",
+        "onGuard": "mode == PatrolMirror && loc == Field && battery > 0"
+      },
+      "actions": [
+        {
+          "name": "flyToField",
+          "guard": "mode == PatrolMirror && loc != Field",
+          "update": {
+            "loc": "Field"
+          },
+          "trait": "Map2DTrait",
+          "rate": "travel(loc, Field)",
+          "phases": {
+            "var": "prog",
+            "k": "KT"
+          }
+        },
+        {
+          "name": "returnToCharger",
+          "guard": "mode == ChargingMirror && loc != Charger",
+          "update": {
+            "loc": "Charger"
+          },
+          "trait": "Map2DTrait",
+          "rate": "travel(loc, Charger)",
+          "phases": {
+            "var": "prog",
+            "k": "KT"
+          }
+        },
+        {
+          "name": "patrolEnergy",
+          "guard": "onGuard",
+          "update": {
+            "battery": "battery - 1"
+          },
+          "rate": "DRAIN"
+        },
+        {
+          "name": "charge",
+          "guard": "mode == ChargingMirror && loc == Charger && battery < BMAX",
+          "update": {
+            "battery": "battery + 1"
+          },
+          "rate": "CHARGE"
+        }
+      ]
+    }
+  },
+  "environment": {
+    "vars": {
+      "birds": {
+        "min": 0,
+        "max": 1,
+        "init": "1"
+      },
+      "damage": {
+        "min": 0,
+        "max": "LIMIT",
+        "init": "0"
+      }
+    },
+    "predicates": {},
+    "actions": [
+      {
+        "name": "arrival",
+        "guard": "birds == 0",
+        "update": {
+          "birds": "birds + 1"
+        },
+        "rate": "ARRIVAL"
+      },
+      {
+        "name": "repel",
+        "guard": "birds == 1 && count(Drone, onGuard) > 0",
+        "update": {
+          "birds": "birds - 1"
+        },
+        "rate": "REPEL * count(Drone, onGuard)"
+      },
+      {
+        "name": "cropDamage",
+        "guard": "birds == 1 && damage < LIMIT",
+        "update": {
+          "damage": "damage + 1"
+        },
+        "rate": "count(Drone, onGuard) > 0 ? RESIDUAL : DAMAGE"
+      }
+    ]
+  },
+  "ensembles": {
+    "PatrolTeam": {
+      "deliveryProb": {
+        "expr": "PMSG"
+      },
+      "priority": {
+        "trait": "Map2DTrait",
+        "expr": "100 + proximity(loc, Field)"
+      }
+    }
+  },
+  "terminal": "false",
+  "labels": {
+    "crop_loss": "damage == LIMIT",
+    "birds_cleared": "birds == 0",
+    "charging": "count(Drone, mode == ChargingMirror) > 0",
+    "two_active": "count(Drone, mode == PatrolMirror) > 1"
+  },
+  "rewards": {
+    "time": "1"
+  },
+  "properties": [
+    {
+      "id": "F1",
+      "req": "Accumulated damage reaches the declared limit within 20 periods.",
+      "csl": "P=? [ F<=20 \"crop_loss\" ]"
+    },
+    {
+      "id": "F2",
+      "req": "Birds are cleared at least once within 10 periods.",
+      "csl": "P=? [ F<=10 \"birds_cleared\" ]"
+    },
+    {
+      "id": "F3",
+      "req": "At least one drone enters charging mode within 20 periods.",
+      "csl": "P=? [ F<=20 \"charging\" ]"
+    },
+    {
+      "id": "F4",
+      "req": "Persistent assignments yield two active patrol modes within 20 periods (diagnostic).",
+      "csl": "P=? [ F<=20 \"two_active\" ]"
+    }
+  ]
+}

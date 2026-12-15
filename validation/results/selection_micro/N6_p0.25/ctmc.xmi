@@ -1,0 +1,638 @@
+<?xml version="1.0" encoding="ASCII"?>
+<prismctmc:PrismModel xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:prismctmc="http://exgent/prismctmc" name="FireBrigade" encoding="dtmc-product" mode="trait-aware">
+  <constants name="N" type="int" value="6"/>
+  <constants name="XMAX" type="int" value="100"/>
+  <constants name="X0" type="int" value="30"/>
+  <constants name="G_c" type="int" value="0"/>
+  <constants name="SIGMA" type="double" value="1.5"/>
+  <constants name="E_c" type="int" value="0"/>
+  <constants name="WCAP" type="int" value="16"/>
+  <constants name="WUSE" type="int" value="1"/>
+  <constants name="REFILL" type="int" value="4"/>
+  <constants name="SPEED" type="int" value="4"/>
+  <constants name="TRAFFIC" type="int" value="0"/>
+  <constants name="PMSG" type="double" value="0.25"/>
+  <constants name="TIES" type="int" value="1"/>
+  <constants name="L" type="int" value="5"/>
+  <constants name="W_c" type="int" value="3"/>
+  <constants name="KT" type="int" value="1"/>
+  <constants name="PERIOD" type="int" value="1"/>
+  <constants name="SYNC_RATE" type="int" value="2"/>
+  <constants name="DEFAULT_RATE" type="int" value="1"/>
+  <constants name="ProtectingMirror" type="int" value="0"/>
+  <constants name="RefillingMirror" type="int" value="1"/>
+  <constants name="IdleMirror" type="int" value="2"/>
+  <constants name="Station" type="int" value="0"/>
+  <constants name="Fire" type="int" value="1"/>
+  <constants name="Refuge" type="int" value="2"/>
+  <formulas name="burning" expr="((fire > 0) &amp; (fire &lt; L))"/>
+  <formulas name="refillingAtRefuge_1" expr="((loc_1 = Refuge) &amp; (water_1 &lt; W_c))"/>
+  <formulas name="tankEmpty_1" expr="(water_1 = 0)"/>
+  <formulas name="sameLocations_1" expr="true"/>
+  <formulas name="extinguishing_1" expr="(((brigadeState_1 = ProtectingMirror) &amp; (loc_1 = Fire)) &amp; (water_1 > 0))"/>
+  <formulas name="in_Protecting_1" expr="(brigadeState_1 = ProtectingMirror)"/>
+  <formulas name="in_Refilling_1" expr="(refillingAtRefuge_1 | tankEmpty_1)"/>
+  <formulas name="in_Idle_1" expr="((!((brigadeState_1 = ProtectingMirror)) &amp; !(refillingAtRefuge_1)) &amp; !(tankEmpty_1))"/>
+  <formulas name="in_Operational_1" expr="((in_Protecting_1 | in_Refilling_1) | in_Idle_1)"/>
+  <formulas name="want_IdleMirror_1" expr="((!((brigadeState_1 = ProtectingMirror)) &amp; !(refillingAtRefuge_1)) &amp; !(tankEmpty_1))"/>
+  <formulas name="want_ProtectingMirror_1" expr="(((brigadeState_1 = ProtectingMirror) &amp; !(refillingAtRefuge_1)) &amp; !(tankEmpty_1))"/>
+  <formulas name="want_RefillingMirror_1" expr="(refillingAtRefuge_1 | tankEmpty_1)"/>
+  <formulas name="elig_ProtectionTeam_1" expr="((brigadeState_1 = IdleMirror) | ((brigadeState_1 = ProtectingMirror) &amp; sameLocations_1))"/>
+  <formulas name="prio_ProtectionTeam_1" expr="((loc_1 = Station) ? -41 : ((loc_1 = Fire) ? 0 : ((loc_1 = Refuge) ? -33 : 0)))"/>
+  <formulas name="refillingAtRefuge_2" expr="((loc_2 = Refuge) &amp; (water_2 &lt; W_c))"/>
+  <formulas name="tankEmpty_2" expr="(water_2 = 0)"/>
+  <formulas name="sameLocations_2" expr="true"/>
+  <formulas name="extinguishing_2" expr="(((brigadeState_2 = ProtectingMirror) &amp; (loc_2 = Fire)) &amp; (water_2 > 0))"/>
+  <formulas name="in_Protecting_2" expr="(brigadeState_2 = ProtectingMirror)"/>
+  <formulas name="in_Refilling_2" expr="(refillingAtRefuge_2 | tankEmpty_2)"/>
+  <formulas name="in_Idle_2" expr="((!((brigadeState_2 = ProtectingMirror)) &amp; !(refillingAtRefuge_2)) &amp; !(tankEmpty_2))"/>
+  <formulas name="in_Operational_2" expr="((in_Protecting_2 | in_Refilling_2) | in_Idle_2)"/>
+  <formulas name="want_IdleMirror_2" expr="((!((brigadeState_2 = ProtectingMirror)) &amp; !(refillingAtRefuge_2)) &amp; !(tankEmpty_2))"/>
+  <formulas name="want_ProtectingMirror_2" expr="(((brigadeState_2 = ProtectingMirror) &amp; !(refillingAtRefuge_2)) &amp; !(tankEmpty_2))"/>
+  <formulas name="want_RefillingMirror_2" expr="(refillingAtRefuge_2 | tankEmpty_2)"/>
+  <formulas name="elig_ProtectionTeam_2" expr="((brigadeState_2 = IdleMirror) | ((brigadeState_2 = ProtectingMirror) &amp; sameLocations_2))"/>
+  <formulas name="prio_ProtectionTeam_2" expr="((loc_2 = Station) ? -41 : ((loc_2 = Fire) ? 0 : ((loc_2 = Refuge) ? -33 : 0)))"/>
+  <formulas name="refillingAtRefuge_3" expr="((loc_3 = Refuge) &amp; (water_3 &lt; W_c))"/>
+  <formulas name="tankEmpty_3" expr="(water_3 = 0)"/>
+  <formulas name="sameLocations_3" expr="true"/>
+  <formulas name="extinguishing_3" expr="(((brigadeState_3 = ProtectingMirror) &amp; (loc_3 = Fire)) &amp; (water_3 > 0))"/>
+  <formulas name="in_Protecting_3" expr="(brigadeState_3 = ProtectingMirror)"/>
+  <formulas name="in_Refilling_3" expr="(refillingAtRefuge_3 | tankEmpty_3)"/>
+  <formulas name="in_Idle_3" expr="((!((brigadeState_3 = ProtectingMirror)) &amp; !(refillingAtRefuge_3)) &amp; !(tankEmpty_3))"/>
+  <formulas name="in_Operational_3" expr="((in_Protecting_3 | in_Refilling_3) | in_Idle_3)"/>
+  <formulas name="want_IdleMirror_3" expr="((!((brigadeState_3 = ProtectingMirror)) &amp; !(refillingAtRefuge_3)) &amp; !(tankEmpty_3))"/>
+  <formulas name="want_ProtectingMirror_3" expr="(((brigadeState_3 = ProtectingMirror) &amp; !(refillingAtRefuge_3)) &amp; !(tankEmpty_3))"/>
+  <formulas name="want_RefillingMirror_3" expr="(refillingAtRefuge_3 | tankEmpty_3)"/>
+  <formulas name="elig_ProtectionTeam_3" expr="((brigadeState_3 = IdleMirror) | ((brigadeState_3 = ProtectingMirror) &amp; sameLocations_3))"/>
+  <formulas name="prio_ProtectionTeam_3" expr="((loc_3 = Station) ? -41 : ((loc_3 = Fire) ? 0 : ((loc_3 = Refuge) ? -33 : 0)))"/>
+  <formulas name="refillingAtRefuge_4" expr="((loc_4 = Refuge) &amp; (water_4 &lt; W_c))"/>
+  <formulas name="tankEmpty_4" expr="(water_4 = 0)"/>
+  <formulas name="sameLocations_4" expr="true"/>
+  <formulas name="extinguishing_4" expr="(((brigadeState_4 = ProtectingMirror) &amp; (loc_4 = Fire)) &amp; (water_4 > 0))"/>
+  <formulas name="in_Protecting_4" expr="(brigadeState_4 = ProtectingMirror)"/>
+  <formulas name="in_Refilling_4" expr="(refillingAtRefuge_4 | tankEmpty_4)"/>
+  <formulas name="in_Idle_4" expr="((!((brigadeState_4 = ProtectingMirror)) &amp; !(refillingAtRefuge_4)) &amp; !(tankEmpty_4))"/>
+  <formulas name="in_Operational_4" expr="((in_Protecting_4 | in_Refilling_4) | in_Idle_4)"/>
+  <formulas name="want_IdleMirror_4" expr="((!((brigadeState_4 = ProtectingMirror)) &amp; !(refillingAtRefuge_4)) &amp; !(tankEmpty_4))"/>
+  <formulas name="want_ProtectingMirror_4" expr="(((brigadeState_4 = ProtectingMirror) &amp; !(refillingAtRefuge_4)) &amp; !(tankEmpty_4))"/>
+  <formulas name="want_RefillingMirror_4" expr="(refillingAtRefuge_4 | tankEmpty_4)"/>
+  <formulas name="elig_ProtectionTeam_4" expr="((brigadeState_4 = IdleMirror) | ((brigadeState_4 = ProtectingMirror) &amp; sameLocations_4))"/>
+  <formulas name="prio_ProtectionTeam_4" expr="((loc_4 = Station) ? -41 : ((loc_4 = Fire) ? 0 : ((loc_4 = Refuge) ? -33 : 0)))"/>
+  <formulas name="refillingAtRefuge_5" expr="((loc_5 = Refuge) &amp; (water_5 &lt; W_c))"/>
+  <formulas name="tankEmpty_5" expr="(water_5 = 0)"/>
+  <formulas name="sameLocations_5" expr="true"/>
+  <formulas name="extinguishing_5" expr="(((brigadeState_5 = ProtectingMirror) &amp; (loc_5 = Fire)) &amp; (water_5 > 0))"/>
+  <formulas name="in_Protecting_5" expr="(brigadeState_5 = ProtectingMirror)"/>
+  <formulas name="in_Refilling_5" expr="(refillingAtRefuge_5 | tankEmpty_5)"/>
+  <formulas name="in_Idle_5" expr="((!((brigadeState_5 = ProtectingMirror)) &amp; !(refillingAtRefuge_5)) &amp; !(tankEmpty_5))"/>
+  <formulas name="in_Operational_5" expr="((in_Protecting_5 | in_Refilling_5) | in_Idle_5)"/>
+  <formulas name="want_IdleMirror_5" expr="((!((brigadeState_5 = ProtectingMirror)) &amp; !(refillingAtRefuge_5)) &amp; !(tankEmpty_5))"/>
+  <formulas name="want_ProtectingMirror_5" expr="(((brigadeState_5 = ProtectingMirror) &amp; !(refillingAtRefuge_5)) &amp; !(tankEmpty_5))"/>
+  <formulas name="want_RefillingMirror_5" expr="(refillingAtRefuge_5 | tankEmpty_5)"/>
+  <formulas name="elig_ProtectionTeam_5" expr="((brigadeState_5 = IdleMirror) | ((brigadeState_5 = ProtectingMirror) &amp; sameLocations_5))"/>
+  <formulas name="prio_ProtectionTeam_5" expr="((loc_5 = Station) ? -41 : ((loc_5 = Fire) ? 0 : ((loc_5 = Refuge) ? -33 : 0)))"/>
+  <formulas name="refillingAtRefuge_6" expr="((loc_6 = Refuge) &amp; (water_6 &lt; W_c))"/>
+  <formulas name="tankEmpty_6" expr="(water_6 = 0)"/>
+  <formulas name="sameLocations_6" expr="true"/>
+  <formulas name="extinguishing_6" expr="(((brigadeState_6 = ProtectingMirror) &amp; (loc_6 = Fire)) &amp; (water_6 > 0))"/>
+  <formulas name="in_Protecting_6" expr="(brigadeState_6 = ProtectingMirror)"/>
+  <formulas name="in_Refilling_6" expr="(refillingAtRefuge_6 | tankEmpty_6)"/>
+  <formulas name="in_Idle_6" expr="((!((brigadeState_6 = ProtectingMirror)) &amp; !(refillingAtRefuge_6)) &amp; !(tankEmpty_6))"/>
+  <formulas name="in_Operational_6" expr="((in_Protecting_6 | in_Refilling_6) | in_Idle_6)"/>
+  <formulas name="want_IdleMirror_6" expr="((!((brigadeState_6 = ProtectingMirror)) &amp; !(refillingAtRefuge_6)) &amp; !(tankEmpty_6))"/>
+  <formulas name="want_ProtectingMirror_6" expr="(((brigadeState_6 = ProtectingMirror) &amp; !(refillingAtRefuge_6)) &amp; !(tankEmpty_6))"/>
+  <formulas name="want_RefillingMirror_6" expr="(refillingAtRefuge_6 | tankEmpty_6)"/>
+  <formulas name="elig_ProtectionTeam_6" expr="((brigadeState_6 = IdleMirror) | ((brigadeState_6 = ProtectingMirror) &amp; sameLocations_6))"/>
+  <formulas name="prio_ProtectionTeam_6" expr="((loc_6 = Station) ? -41 : ((loc_6 = Fire) ? 0 : ((loc_6 = Refuge) ? -33 : 0)))"/>
+  <formulas name="cnt_1" expr="((((((elig_ProtectionTeam_1 ? 1 : 0) + (elig_ProtectionTeam_2 ? 1 : 0)) + (elig_ProtectionTeam_3 ? 1 : 0)) + (elig_ProtectionTeam_4 ? 1 : 0)) + (elig_ProtectionTeam_5 ? 1 : 0)) + (elig_ProtectionTeam_6 ? 1 : 0))"/>
+  <formulas name="cnt_2_1" expr="(((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_1) &amp; (brigadeState_1 = ProtectingMirror)))) ? 1 : 0) + ((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_1) &amp; (brigadeState_2 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_1) &amp; (brigadeState_3 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_1) &amp; (brigadeState_4 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_1) &amp; (brigadeState_5 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_1) &amp; (brigadeState_6 = ProtectingMirror)))) ? 1 : 0))"/>
+  <formulas name="cnt_3_2" expr="(((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_2) &amp; (brigadeState_1 = ProtectingMirror)))) ? 1 : 0) + ((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_2) &amp; (brigadeState_2 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_2) &amp; (brigadeState_3 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_2) &amp; (brigadeState_4 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_2) &amp; (brigadeState_5 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_2) &amp; (brigadeState_6 = ProtectingMirror)))) ? 1 : 0))"/>
+  <formulas name="cnt_4_3" expr="(((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_3) &amp; (brigadeState_1 = ProtectingMirror)))) ? 1 : 0) + ((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_3) &amp; (brigadeState_2 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_3) &amp; (brigadeState_3 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_3) &amp; (brigadeState_4 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_3) &amp; (brigadeState_5 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_3) &amp; (brigadeState_6 = ProtectingMirror)))) ? 1 : 0))"/>
+  <formulas name="cnt_5_4" expr="(((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_4) &amp; (brigadeState_1 = ProtectingMirror)))) ? 1 : 0) + ((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_4) &amp; (brigadeState_2 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_4) &amp; (brigadeState_3 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_4) &amp; (brigadeState_4 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_4) &amp; (brigadeState_5 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_4) &amp; (brigadeState_6 = ProtectingMirror)))) ? 1 : 0))"/>
+  <formulas name="cnt_6_5" expr="(((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_5) &amp; (brigadeState_1 = ProtectingMirror)))) ? 1 : 0) + ((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_5) &amp; (brigadeState_2 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_5) &amp; (brigadeState_3 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_5) &amp; (brigadeState_4 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_5) &amp; (brigadeState_5 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_5) &amp; (brigadeState_6 = ProtectingMirror)))) ? 1 : 0))"/>
+  <formulas name="cnt_7_6" expr="(((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_6) &amp; (brigadeState_1 = ProtectingMirror)))) ? 1 : 0) + ((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_6) &amp; (brigadeState_2 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_6) &amp; (brigadeState_3 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_6) &amp; (brigadeState_4 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_6) &amp; (brigadeState_5 = ProtectingMirror)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_6) &amp; (brigadeState_6 = ProtectingMirror)))) ? 1 : 0))"/>
+  <formulas name="cnt_8" expr="((((((extinguishing_1 ? 1 : 0) + (extinguishing_2 ? 1 : 0)) + (extinguishing_3 ? 1 : 0)) + (extinguishing_4 ? 1 : 0)) + (extinguishing_5 ? 1 : 0)) + (extinguishing_6 ? 1 : 0))"/>
+  <formulas name="cnt_9" expr="(((((((brigadeState_1 = ProtectingMirror) ? 1 : 0) + ((brigadeState_2 = ProtectingMirror) ? 1 : 0)) + ((brigadeState_3 = ProtectingMirror) ? 1 : 0)) + ((brigadeState_4 = ProtectingMirror) ? 1 : 0)) + ((brigadeState_5 = ProtectingMirror) ? 1 : 0)) + ((brigadeState_6 = ProtectingMirror) ? 1 : 0))"/>
+  <modules name="Period">
+    <variables name="ph" type="int" high="2" init="0"/>
+    <commands action="step" guard="true" rate="1">
+      <assignments var="ph" expr="(ph = 2 ? 0 : ph + 1)"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_1_brigadeState">
+    <variables name="brigadeState_1" type="int" high="2" init="2"/>
+    <commands action="join_ProtectionTeam" guard="(((ph = 0) &amp; (((elig_ProtectionTeam_1 &amp; (brigadeState_1 != ProtectingMirror)) &amp; (cnt_1 >= 2)) &amp; (((((((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_1) &amp; ((brigadeState_2 = ProtectingMirror) | false)))) ? 1 : 0) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_1) &amp; ((brigadeState_3 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_1) &amp; ((brigadeState_4 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_1) &amp; ((brigadeState_5 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_1) &amp; ((brigadeState_6 = ProtectingMirror) | false)))) ? 1 : 0)) &lt; 3))) &amp; !(((fire = 0) | (fire = L))))" rate="">
+      <branches prob="PMSG">
+        <assignments var="brigadeState_1" expr="ProtectingMirror"/>
+      </branches>
+      <branches prob="(1 - PMSG)"/>
+    </commands>
+    <commands action="sync" guard="((ph = 1) &amp; !(((fire = 0) | (fire = L))))" rate="1">
+      <branches prob="1">
+        <assignments var="brigadeState_1" expr="(want_IdleMirror_1 ? IdleMirror : (want_ProtectingMirror_1 ? ProtectingMirror : (want_RefillingMirror_1 ? RefillingMirror : brigadeState_1)))"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((ph = 0) &amp; (((elig_ProtectionTeam_1 &amp; (brigadeState_1 != ProtectingMirror)) &amp; (cnt_1 >= 2)) &amp; (((((((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_1) &amp; ((brigadeState_2 = ProtectingMirror) | false)))) ? 1 : 0) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_1) &amp; ((brigadeState_3 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_1) &amp; ((brigadeState_4 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_1) &amp; ((brigadeState_5 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_1) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_1) &amp; ((brigadeState_6 = ProtectingMirror) | false)))) ? 1 : 0)) &lt; 3))) &amp; !(((fire = 0) | (fire = L)))) | ((ph = 1) &amp; !(((fire = 0) | (fire = L))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_1_loc">
+    <variables name="loc_1" type="int" high="2" init="0"/>
+    <variables name="prog_1" type="int" high="10" init="0"/>
+    <commands action="moveToRefuge_progress" guard="((((ph = 2) &amp; ((brigadeState_1 = RefillingMirror) &amp; (loc_1 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_1 &lt; (((loc_1 = Fire) ? 9 : ((loc_1 = Station) ? 5 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="prog_1" expr="prog_1 + 1"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToRefuge" guard="((((ph = 2) &amp; ((brigadeState_1 = RefillingMirror) &amp; (loc_1 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_1 = (((loc_1 = Fire) ? 9 : ((loc_1 = Station) ? 5 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="loc_1" expr="Refuge"/>
+        <assignments var="prog_1" expr="0"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToFire_progress" guard="((((ph = 2) &amp; ((brigadeState_1 = ProtectingMirror) &amp; (loc_1 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_1 &lt; (((loc_1 = Refuge) ? 9 : ((loc_1 = Station) ? 11 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="prog_1" expr="prog_1 + 1"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToFire" guard="((((ph = 2) &amp; ((brigadeState_1 = ProtectingMirror) &amp; (loc_1 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_1 = (((loc_1 = Refuge) ? 9 : ((loc_1 = Station) ? 11 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="loc_1" expr="Fire"/>
+        <assignments var="prog_1" expr="0"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="reset_prog" guard="(((ph = 2) &amp; (prog_1 > 0)) &amp; !((((brigadeState_1 = RefillingMirror) &amp; (loc_1 != Refuge)) | ((brigadeState_1 = ProtectingMirror) &amp; (loc_1 != Fire)))))" rate="1">
+      <branches prob="1">
+        <assignments var="prog_1" expr="0"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((((((ph = 2) &amp; ((brigadeState_1 = RefillingMirror) &amp; (loc_1 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_1 &lt; (((loc_1 = Fire) ? 9 : ((loc_1 = Station) ? 5 : 1)) - 1))) | ((((ph = 2) &amp; ((brigadeState_1 = RefillingMirror) &amp; (loc_1 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_1 = (((loc_1 = Fire) ? 9 : ((loc_1 = Station) ? 5 : 1)) - 1)))) | ((((ph = 2) &amp; ((brigadeState_1 = ProtectingMirror) &amp; (loc_1 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_1 &lt; (((loc_1 = Refuge) ? 9 : ((loc_1 = Station) ? 11 : 1)) - 1)))) | ((((ph = 2) &amp; ((brigadeState_1 = ProtectingMirror) &amp; (loc_1 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_1 = (((loc_1 = Refuge) ? 9 : ((loc_1 = Station) ? 11 : 1)) - 1)))) | (((ph = 2) &amp; (prog_1 > 0)) &amp; !((((brigadeState_1 = RefillingMirror) &amp; (loc_1 != Refuge)) | ((brigadeState_1 = ProtectingMirror) &amp; (loc_1 != Fire)))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_1_water">
+    <variables name="water_1" type="int" high="3" init="3"/>
+    <commands action="useWater+refill" guard="((((ph = 2) &amp; (extinguishing_1 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) | (((ph = 2) &amp; ((loc_1 = Refuge) &amp; (water_1 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))))" rate="">
+      <branches prob="(1 - ((((((ph = 2) &amp; (extinguishing_1 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_1 = Refuge) &amp; (water_1 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)) - floor((((((ph = 2) &amp; (extinguishing_1 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_1 = Refuge) &amp; (water_1 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)))))">
+        <assignments var="water_1" expr="max(0, min(3, water_1 + floor((((((ph = 2) &amp; (extinguishing_1 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_1 = Refuge) &amp; (water_1 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)))))"/>
+      </branches>
+      <branches prob="((((((ph = 2) &amp; (extinguishing_1 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_1 = Refuge) &amp; (water_1 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)) - floor((((((ph = 2) &amp; (extinguishing_1 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_1 = Refuge) &amp; (water_1 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0))))">
+        <assignments var="water_1" expr="max(0, min(3, water_1 + floor((((((ph = 2) &amp; (extinguishing_1 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_1 = Refuge) &amp; (water_1 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0))) + 1))"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((ph = 2) &amp; (extinguishing_1 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) | (((ph = 2) &amp; ((loc_1 = Refuge) &amp; (water_1 &lt; W_c))) &amp; !(((fire = 0) | (fire = L))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_2_brigadeState">
+    <variables name="brigadeState_2" type="int" high="2" init="2"/>
+    <commands action="join_ProtectionTeam" guard="(((ph = 0) &amp; (((elig_ProtectionTeam_2 &amp; (brigadeState_2 != ProtectingMirror)) &amp; (cnt_1 >= 2)) &amp; (((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_2) &amp; ((brigadeState_1 = ProtectingMirror) | true)))) ? 1 : 0) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_2) &amp; ((brigadeState_3 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_2) &amp; ((brigadeState_4 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_2) &amp; ((brigadeState_5 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_2) &amp; ((brigadeState_6 = ProtectingMirror) | false)))) ? 1 : 0)) &lt; 3))) &amp; !(((fire = 0) | (fire = L))))" rate="">
+      <branches prob="PMSG">
+        <assignments var="brigadeState_2" expr="ProtectingMirror"/>
+      </branches>
+      <branches prob="(1 - PMSG)"/>
+    </commands>
+    <commands action="sync" guard="((ph = 1) &amp; !(((fire = 0) | (fire = L))))" rate="1">
+      <branches prob="1">
+        <assignments var="brigadeState_2" expr="(want_IdleMirror_2 ? IdleMirror : (want_ProtectingMirror_2 ? ProtectingMirror : (want_RefillingMirror_2 ? RefillingMirror : brigadeState_2)))"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((ph = 0) &amp; (((elig_ProtectionTeam_2 &amp; (brigadeState_2 != ProtectingMirror)) &amp; (cnt_1 >= 2)) &amp; (((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_2) &amp; ((brigadeState_1 = ProtectingMirror) | true)))) ? 1 : 0) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_2) &amp; ((brigadeState_3 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_2) &amp; ((brigadeState_4 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_2) &amp; ((brigadeState_5 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_2) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_2) &amp; ((brigadeState_6 = ProtectingMirror) | false)))) ? 1 : 0)) &lt; 3))) &amp; !(((fire = 0) | (fire = L)))) | ((ph = 1) &amp; !(((fire = 0) | (fire = L))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_2_loc">
+    <variables name="loc_2" type="int" high="2" init="0"/>
+    <variables name="prog_2" type="int" high="10" init="0"/>
+    <commands action="moveToRefuge_progress" guard="((((ph = 2) &amp; ((brigadeState_2 = RefillingMirror) &amp; (loc_2 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_2 &lt; (((loc_2 = Fire) ? 9 : ((loc_2 = Station) ? 5 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="prog_2" expr="prog_2 + 1"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToRefuge" guard="((((ph = 2) &amp; ((brigadeState_2 = RefillingMirror) &amp; (loc_2 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_2 = (((loc_2 = Fire) ? 9 : ((loc_2 = Station) ? 5 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="loc_2" expr="Refuge"/>
+        <assignments var="prog_2" expr="0"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToFire_progress" guard="((((ph = 2) &amp; ((brigadeState_2 = ProtectingMirror) &amp; (loc_2 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_2 &lt; (((loc_2 = Refuge) ? 9 : ((loc_2 = Station) ? 11 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="prog_2" expr="prog_2 + 1"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToFire" guard="((((ph = 2) &amp; ((brigadeState_2 = ProtectingMirror) &amp; (loc_2 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_2 = (((loc_2 = Refuge) ? 9 : ((loc_2 = Station) ? 11 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="loc_2" expr="Fire"/>
+        <assignments var="prog_2" expr="0"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="reset_prog" guard="(((ph = 2) &amp; (prog_2 > 0)) &amp; !((((brigadeState_2 = RefillingMirror) &amp; (loc_2 != Refuge)) | ((brigadeState_2 = ProtectingMirror) &amp; (loc_2 != Fire)))))" rate="1">
+      <branches prob="1">
+        <assignments var="prog_2" expr="0"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((((((ph = 2) &amp; ((brigadeState_2 = RefillingMirror) &amp; (loc_2 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_2 &lt; (((loc_2 = Fire) ? 9 : ((loc_2 = Station) ? 5 : 1)) - 1))) | ((((ph = 2) &amp; ((brigadeState_2 = RefillingMirror) &amp; (loc_2 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_2 = (((loc_2 = Fire) ? 9 : ((loc_2 = Station) ? 5 : 1)) - 1)))) | ((((ph = 2) &amp; ((brigadeState_2 = ProtectingMirror) &amp; (loc_2 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_2 &lt; (((loc_2 = Refuge) ? 9 : ((loc_2 = Station) ? 11 : 1)) - 1)))) | ((((ph = 2) &amp; ((brigadeState_2 = ProtectingMirror) &amp; (loc_2 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_2 = (((loc_2 = Refuge) ? 9 : ((loc_2 = Station) ? 11 : 1)) - 1)))) | (((ph = 2) &amp; (prog_2 > 0)) &amp; !((((brigadeState_2 = RefillingMirror) &amp; (loc_2 != Refuge)) | ((brigadeState_2 = ProtectingMirror) &amp; (loc_2 != Fire)))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_2_water">
+    <variables name="water_2" type="int" high="3" init="3"/>
+    <commands action="useWater+refill" guard="((((ph = 2) &amp; (extinguishing_2 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) | (((ph = 2) &amp; ((loc_2 = Refuge) &amp; (water_2 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))))" rate="">
+      <branches prob="(1 - ((((((ph = 2) &amp; (extinguishing_2 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_2 = Refuge) &amp; (water_2 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)) - floor((((((ph = 2) &amp; (extinguishing_2 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_2 = Refuge) &amp; (water_2 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)))))">
+        <assignments var="water_2" expr="max(0, min(3, water_2 + floor((((((ph = 2) &amp; (extinguishing_2 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_2 = Refuge) &amp; (water_2 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)))))"/>
+      </branches>
+      <branches prob="((((((ph = 2) &amp; (extinguishing_2 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_2 = Refuge) &amp; (water_2 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)) - floor((((((ph = 2) &amp; (extinguishing_2 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_2 = Refuge) &amp; (water_2 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0))))">
+        <assignments var="water_2" expr="max(0, min(3, water_2 + floor((((((ph = 2) &amp; (extinguishing_2 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_2 = Refuge) &amp; (water_2 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0))) + 1))"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((ph = 2) &amp; (extinguishing_2 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) | (((ph = 2) &amp; ((loc_2 = Refuge) &amp; (water_2 &lt; W_c))) &amp; !(((fire = 0) | (fire = L))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_3_brigadeState">
+    <variables name="brigadeState_3" type="int" high="2" init="2"/>
+    <commands action="join_ProtectionTeam" guard="(((ph = 0) &amp; (((elig_ProtectionTeam_3 &amp; (brigadeState_3 != ProtectingMirror)) &amp; (cnt_1 >= 2)) &amp; (((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_3) &amp; ((brigadeState_1 = ProtectingMirror) | true)))) ? 1 : 0) + ((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_3) &amp; ((brigadeState_2 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_3) &amp; ((brigadeState_4 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_3) &amp; ((brigadeState_5 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_3) &amp; ((brigadeState_6 = ProtectingMirror) | false)))) ? 1 : 0)) &lt; 3))) &amp; !(((fire = 0) | (fire = L))))" rate="">
+      <branches prob="PMSG">
+        <assignments var="brigadeState_3" expr="ProtectingMirror"/>
+      </branches>
+      <branches prob="(1 - PMSG)"/>
+    </commands>
+    <commands action="sync" guard="((ph = 1) &amp; !(((fire = 0) | (fire = L))))" rate="1">
+      <branches prob="1">
+        <assignments var="brigadeState_3" expr="(want_IdleMirror_3 ? IdleMirror : (want_ProtectingMirror_3 ? ProtectingMirror : (want_RefillingMirror_3 ? RefillingMirror : brigadeState_3)))"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((ph = 0) &amp; (((elig_ProtectionTeam_3 &amp; (brigadeState_3 != ProtectingMirror)) &amp; (cnt_1 >= 2)) &amp; (((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_3) &amp; ((brigadeState_1 = ProtectingMirror) | true)))) ? 1 : 0) + ((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_3) &amp; ((brigadeState_2 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_3) &amp; ((brigadeState_4 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_3) &amp; ((brigadeState_5 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_3) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_3) &amp; ((brigadeState_6 = ProtectingMirror) | false)))) ? 1 : 0)) &lt; 3))) &amp; !(((fire = 0) | (fire = L)))) | ((ph = 1) &amp; !(((fire = 0) | (fire = L))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_3_loc">
+    <variables name="loc_3" type="int" high="2" init="0"/>
+    <variables name="prog_3" type="int" high="10" init="0"/>
+    <commands action="moveToRefuge_progress" guard="((((ph = 2) &amp; ((brigadeState_3 = RefillingMirror) &amp; (loc_3 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_3 &lt; (((loc_3 = Fire) ? 9 : ((loc_3 = Station) ? 5 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="prog_3" expr="prog_3 + 1"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToRefuge" guard="((((ph = 2) &amp; ((brigadeState_3 = RefillingMirror) &amp; (loc_3 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_3 = (((loc_3 = Fire) ? 9 : ((loc_3 = Station) ? 5 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="loc_3" expr="Refuge"/>
+        <assignments var="prog_3" expr="0"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToFire_progress" guard="((((ph = 2) &amp; ((brigadeState_3 = ProtectingMirror) &amp; (loc_3 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_3 &lt; (((loc_3 = Refuge) ? 9 : ((loc_3 = Station) ? 11 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="prog_3" expr="prog_3 + 1"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToFire" guard="((((ph = 2) &amp; ((brigadeState_3 = ProtectingMirror) &amp; (loc_3 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_3 = (((loc_3 = Refuge) ? 9 : ((loc_3 = Station) ? 11 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="loc_3" expr="Fire"/>
+        <assignments var="prog_3" expr="0"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="reset_prog" guard="(((ph = 2) &amp; (prog_3 > 0)) &amp; !((((brigadeState_3 = RefillingMirror) &amp; (loc_3 != Refuge)) | ((brigadeState_3 = ProtectingMirror) &amp; (loc_3 != Fire)))))" rate="1">
+      <branches prob="1">
+        <assignments var="prog_3" expr="0"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((((((ph = 2) &amp; ((brigadeState_3 = RefillingMirror) &amp; (loc_3 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_3 &lt; (((loc_3 = Fire) ? 9 : ((loc_3 = Station) ? 5 : 1)) - 1))) | ((((ph = 2) &amp; ((brigadeState_3 = RefillingMirror) &amp; (loc_3 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_3 = (((loc_3 = Fire) ? 9 : ((loc_3 = Station) ? 5 : 1)) - 1)))) | ((((ph = 2) &amp; ((brigadeState_3 = ProtectingMirror) &amp; (loc_3 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_3 &lt; (((loc_3 = Refuge) ? 9 : ((loc_3 = Station) ? 11 : 1)) - 1)))) | ((((ph = 2) &amp; ((brigadeState_3 = ProtectingMirror) &amp; (loc_3 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_3 = (((loc_3 = Refuge) ? 9 : ((loc_3 = Station) ? 11 : 1)) - 1)))) | (((ph = 2) &amp; (prog_3 > 0)) &amp; !((((brigadeState_3 = RefillingMirror) &amp; (loc_3 != Refuge)) | ((brigadeState_3 = ProtectingMirror) &amp; (loc_3 != Fire)))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_3_water">
+    <variables name="water_3" type="int" high="3" init="3"/>
+    <commands action="useWater+refill" guard="((((ph = 2) &amp; (extinguishing_3 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) | (((ph = 2) &amp; ((loc_3 = Refuge) &amp; (water_3 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))))" rate="">
+      <branches prob="(1 - ((((((ph = 2) &amp; (extinguishing_3 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_3 = Refuge) &amp; (water_3 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)) - floor((((((ph = 2) &amp; (extinguishing_3 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_3 = Refuge) &amp; (water_3 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)))))">
+        <assignments var="water_3" expr="max(0, min(3, water_3 + floor((((((ph = 2) &amp; (extinguishing_3 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_3 = Refuge) &amp; (water_3 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)))))"/>
+      </branches>
+      <branches prob="((((((ph = 2) &amp; (extinguishing_3 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_3 = Refuge) &amp; (water_3 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)) - floor((((((ph = 2) &amp; (extinguishing_3 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_3 = Refuge) &amp; (water_3 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0))))">
+        <assignments var="water_3" expr="max(0, min(3, water_3 + floor((((((ph = 2) &amp; (extinguishing_3 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_3 = Refuge) &amp; (water_3 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0))) + 1))"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((ph = 2) &amp; (extinguishing_3 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) | (((ph = 2) &amp; ((loc_3 = Refuge) &amp; (water_3 &lt; W_c))) &amp; !(((fire = 0) | (fire = L))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_4_brigadeState">
+    <variables name="brigadeState_4" type="int" high="2" init="2"/>
+    <commands action="join_ProtectionTeam" guard="(((ph = 0) &amp; (((elig_ProtectionTeam_4 &amp; (brigadeState_4 != ProtectingMirror)) &amp; (cnt_1 >= 2)) &amp; (((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_4) &amp; ((brigadeState_1 = ProtectingMirror) | true)))) ? 1 : 0) + ((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_4) &amp; ((brigadeState_2 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_4) &amp; ((brigadeState_3 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_4) &amp; ((brigadeState_5 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_4) &amp; ((brigadeState_6 = ProtectingMirror) | false)))) ? 1 : 0)) &lt; 3))) &amp; !(((fire = 0) | (fire = L))))" rate="">
+      <branches prob="PMSG">
+        <assignments var="brigadeState_4" expr="ProtectingMirror"/>
+      </branches>
+      <branches prob="(1 - PMSG)"/>
+    </commands>
+    <commands action="sync" guard="((ph = 1) &amp; !(((fire = 0) | (fire = L))))" rate="1">
+      <branches prob="1">
+        <assignments var="brigadeState_4" expr="(want_IdleMirror_4 ? IdleMirror : (want_ProtectingMirror_4 ? ProtectingMirror : (want_RefillingMirror_4 ? RefillingMirror : brigadeState_4)))"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((ph = 0) &amp; (((elig_ProtectionTeam_4 &amp; (brigadeState_4 != ProtectingMirror)) &amp; (cnt_1 >= 2)) &amp; (((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_4) &amp; ((brigadeState_1 = ProtectingMirror) | true)))) ? 1 : 0) + ((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_4) &amp; ((brigadeState_2 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_4) &amp; ((brigadeState_3 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_4) &amp; ((brigadeState_5 = ProtectingMirror) | false)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_4) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_4) &amp; ((brigadeState_6 = ProtectingMirror) | false)))) ? 1 : 0)) &lt; 3))) &amp; !(((fire = 0) | (fire = L)))) | ((ph = 1) &amp; !(((fire = 0) | (fire = L))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_4_loc">
+    <variables name="loc_4" type="int" high="2" init="0"/>
+    <variables name="prog_4" type="int" high="10" init="0"/>
+    <commands action="moveToRefuge_progress" guard="((((ph = 2) &amp; ((brigadeState_4 = RefillingMirror) &amp; (loc_4 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_4 &lt; (((loc_4 = Fire) ? 9 : ((loc_4 = Station) ? 5 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="prog_4" expr="prog_4 + 1"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToRefuge" guard="((((ph = 2) &amp; ((brigadeState_4 = RefillingMirror) &amp; (loc_4 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_4 = (((loc_4 = Fire) ? 9 : ((loc_4 = Station) ? 5 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="loc_4" expr="Refuge"/>
+        <assignments var="prog_4" expr="0"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToFire_progress" guard="((((ph = 2) &amp; ((brigadeState_4 = ProtectingMirror) &amp; (loc_4 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_4 &lt; (((loc_4 = Refuge) ? 9 : ((loc_4 = Station) ? 11 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="prog_4" expr="prog_4 + 1"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToFire" guard="((((ph = 2) &amp; ((brigadeState_4 = ProtectingMirror) &amp; (loc_4 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_4 = (((loc_4 = Refuge) ? 9 : ((loc_4 = Station) ? 11 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="loc_4" expr="Fire"/>
+        <assignments var="prog_4" expr="0"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="reset_prog" guard="(((ph = 2) &amp; (prog_4 > 0)) &amp; !((((brigadeState_4 = RefillingMirror) &amp; (loc_4 != Refuge)) | ((brigadeState_4 = ProtectingMirror) &amp; (loc_4 != Fire)))))" rate="1">
+      <branches prob="1">
+        <assignments var="prog_4" expr="0"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((((((ph = 2) &amp; ((brigadeState_4 = RefillingMirror) &amp; (loc_4 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_4 &lt; (((loc_4 = Fire) ? 9 : ((loc_4 = Station) ? 5 : 1)) - 1))) | ((((ph = 2) &amp; ((brigadeState_4 = RefillingMirror) &amp; (loc_4 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_4 = (((loc_4 = Fire) ? 9 : ((loc_4 = Station) ? 5 : 1)) - 1)))) | ((((ph = 2) &amp; ((brigadeState_4 = ProtectingMirror) &amp; (loc_4 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_4 &lt; (((loc_4 = Refuge) ? 9 : ((loc_4 = Station) ? 11 : 1)) - 1)))) | ((((ph = 2) &amp; ((brigadeState_4 = ProtectingMirror) &amp; (loc_4 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_4 = (((loc_4 = Refuge) ? 9 : ((loc_4 = Station) ? 11 : 1)) - 1)))) | (((ph = 2) &amp; (prog_4 > 0)) &amp; !((((brigadeState_4 = RefillingMirror) &amp; (loc_4 != Refuge)) | ((brigadeState_4 = ProtectingMirror) &amp; (loc_4 != Fire)))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_4_water">
+    <variables name="water_4" type="int" high="3" init="3"/>
+    <commands action="useWater+refill" guard="((((ph = 2) &amp; (extinguishing_4 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) | (((ph = 2) &amp; ((loc_4 = Refuge) &amp; (water_4 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))))" rate="">
+      <branches prob="(1 - ((((((ph = 2) &amp; (extinguishing_4 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_4 = Refuge) &amp; (water_4 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)) - floor((((((ph = 2) &amp; (extinguishing_4 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_4 = Refuge) &amp; (water_4 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)))))">
+        <assignments var="water_4" expr="max(0, min(3, water_4 + floor((((((ph = 2) &amp; (extinguishing_4 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_4 = Refuge) &amp; (water_4 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)))))"/>
+      </branches>
+      <branches prob="((((((ph = 2) &amp; (extinguishing_4 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_4 = Refuge) &amp; (water_4 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)) - floor((((((ph = 2) &amp; (extinguishing_4 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_4 = Refuge) &amp; (water_4 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0))))">
+        <assignments var="water_4" expr="max(0, min(3, water_4 + floor((((((ph = 2) &amp; (extinguishing_4 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_4 = Refuge) &amp; (water_4 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0))) + 1))"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((ph = 2) &amp; (extinguishing_4 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) | (((ph = 2) &amp; ((loc_4 = Refuge) &amp; (water_4 &lt; W_c))) &amp; !(((fire = 0) | (fire = L))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_5_brigadeState">
+    <variables name="brigadeState_5" type="int" high="2" init="2"/>
+    <commands action="join_ProtectionTeam" guard="(((ph = 0) &amp; (((elig_ProtectionTeam_5 &amp; (brigadeState_5 != ProtectingMirror)) &amp; (cnt_1 >= 2)) &amp; (((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_5) &amp; ((brigadeState_1 = ProtectingMirror) | true)))) ? 1 : 0) + ((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_5) &amp; ((brigadeState_2 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_5) &amp; ((brigadeState_3 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_5) &amp; ((brigadeState_4 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_5) &amp; ((brigadeState_6 = ProtectingMirror) | false)))) ? 1 : 0)) &lt; 3))) &amp; !(((fire = 0) | (fire = L))))" rate="">
+      <branches prob="PMSG">
+        <assignments var="brigadeState_5" expr="ProtectingMirror"/>
+      </branches>
+      <branches prob="(1 - PMSG)"/>
+    </commands>
+    <commands action="sync" guard="((ph = 1) &amp; !(((fire = 0) | (fire = L))))" rate="1">
+      <branches prob="1">
+        <assignments var="brigadeState_5" expr="(want_IdleMirror_5 ? IdleMirror : (want_ProtectingMirror_5 ? ProtectingMirror : (want_RefillingMirror_5 ? RefillingMirror : brigadeState_5)))"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((ph = 0) &amp; (((elig_ProtectionTeam_5 &amp; (brigadeState_5 != ProtectingMirror)) &amp; (cnt_1 >= 2)) &amp; (((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_5) &amp; ((brigadeState_1 = ProtectingMirror) | true)))) ? 1 : 0) + ((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_5) &amp; ((brigadeState_2 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_5) &amp; ((brigadeState_3 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_5) &amp; ((brigadeState_4 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_6 &amp; ((prio_ProtectionTeam_6 > prio_ProtectionTeam_5) | ((prio_ProtectionTeam_6 = prio_ProtectionTeam_5) &amp; ((brigadeState_6 = ProtectingMirror) | false)))) ? 1 : 0)) &lt; 3))) &amp; !(((fire = 0) | (fire = L)))) | ((ph = 1) &amp; !(((fire = 0) | (fire = L))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_5_loc">
+    <variables name="loc_5" type="int" high="2" init="0"/>
+    <variables name="prog_5" type="int" high="10" init="0"/>
+    <commands action="moveToRefuge_progress" guard="((((ph = 2) &amp; ((brigadeState_5 = RefillingMirror) &amp; (loc_5 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_5 &lt; (((loc_5 = Fire) ? 9 : ((loc_5 = Station) ? 5 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="prog_5" expr="prog_5 + 1"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToRefuge" guard="((((ph = 2) &amp; ((brigadeState_5 = RefillingMirror) &amp; (loc_5 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_5 = (((loc_5 = Fire) ? 9 : ((loc_5 = Station) ? 5 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="loc_5" expr="Refuge"/>
+        <assignments var="prog_5" expr="0"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToFire_progress" guard="((((ph = 2) &amp; ((brigadeState_5 = ProtectingMirror) &amp; (loc_5 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_5 &lt; (((loc_5 = Refuge) ? 9 : ((loc_5 = Station) ? 11 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="prog_5" expr="prog_5 + 1"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToFire" guard="((((ph = 2) &amp; ((brigadeState_5 = ProtectingMirror) &amp; (loc_5 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_5 = (((loc_5 = Refuge) ? 9 : ((loc_5 = Station) ? 11 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="loc_5" expr="Fire"/>
+        <assignments var="prog_5" expr="0"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="reset_prog" guard="(((ph = 2) &amp; (prog_5 > 0)) &amp; !((((brigadeState_5 = RefillingMirror) &amp; (loc_5 != Refuge)) | ((brigadeState_5 = ProtectingMirror) &amp; (loc_5 != Fire)))))" rate="1">
+      <branches prob="1">
+        <assignments var="prog_5" expr="0"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((((((ph = 2) &amp; ((brigadeState_5 = RefillingMirror) &amp; (loc_5 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_5 &lt; (((loc_5 = Fire) ? 9 : ((loc_5 = Station) ? 5 : 1)) - 1))) | ((((ph = 2) &amp; ((brigadeState_5 = RefillingMirror) &amp; (loc_5 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_5 = (((loc_5 = Fire) ? 9 : ((loc_5 = Station) ? 5 : 1)) - 1)))) | ((((ph = 2) &amp; ((brigadeState_5 = ProtectingMirror) &amp; (loc_5 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_5 &lt; (((loc_5 = Refuge) ? 9 : ((loc_5 = Station) ? 11 : 1)) - 1)))) | ((((ph = 2) &amp; ((brigadeState_5 = ProtectingMirror) &amp; (loc_5 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_5 = (((loc_5 = Refuge) ? 9 : ((loc_5 = Station) ? 11 : 1)) - 1)))) | (((ph = 2) &amp; (prog_5 > 0)) &amp; !((((brigadeState_5 = RefillingMirror) &amp; (loc_5 != Refuge)) | ((brigadeState_5 = ProtectingMirror) &amp; (loc_5 != Fire)))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_5_water">
+    <variables name="water_5" type="int" high="3" init="3"/>
+    <commands action="useWater+refill" guard="((((ph = 2) &amp; (extinguishing_5 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) | (((ph = 2) &amp; ((loc_5 = Refuge) &amp; (water_5 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))))" rate="">
+      <branches prob="(1 - ((((((ph = 2) &amp; (extinguishing_5 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_5 = Refuge) &amp; (water_5 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)) - floor((((((ph = 2) &amp; (extinguishing_5 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_5 = Refuge) &amp; (water_5 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)))))">
+        <assignments var="water_5" expr="max(0, min(3, water_5 + floor((((((ph = 2) &amp; (extinguishing_5 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_5 = Refuge) &amp; (water_5 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)))))"/>
+      </branches>
+      <branches prob="((((((ph = 2) &amp; (extinguishing_5 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_5 = Refuge) &amp; (water_5 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)) - floor((((((ph = 2) &amp; (extinguishing_5 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_5 = Refuge) &amp; (water_5 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0))))">
+        <assignments var="water_5" expr="max(0, min(3, water_5 + floor((((((ph = 2) &amp; (extinguishing_5 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_5 = Refuge) &amp; (water_5 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0))) + 1))"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((ph = 2) &amp; (extinguishing_5 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) | (((ph = 2) &amp; ((loc_5 = Refuge) &amp; (water_5 &lt; W_c))) &amp; !(((fire = 0) | (fire = L))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_6_brigadeState">
+    <variables name="brigadeState_6" type="int" high="2" init="2"/>
+    <commands action="join_ProtectionTeam" guard="(((ph = 0) &amp; (((elig_ProtectionTeam_6 &amp; (brigadeState_6 != ProtectingMirror)) &amp; (cnt_1 >= 2)) &amp; (((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_6) &amp; ((brigadeState_1 = ProtectingMirror) | true)))) ? 1 : 0) + ((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_6) &amp; ((brigadeState_2 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_6) &amp; ((brigadeState_3 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_6) &amp; ((brigadeState_4 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_6) &amp; ((brigadeState_5 = ProtectingMirror) | true)))) ? 1 : 0)) &lt; 3))) &amp; !(((fire = 0) | (fire = L))))" rate="">
+      <branches prob="PMSG">
+        <assignments var="brigadeState_6" expr="ProtectingMirror"/>
+      </branches>
+      <branches prob="(1 - PMSG)"/>
+    </commands>
+    <commands action="sync" guard="((ph = 1) &amp; !(((fire = 0) | (fire = L))))" rate="1">
+      <branches prob="1">
+        <assignments var="brigadeState_6" expr="(want_IdleMirror_6 ? IdleMirror : (want_ProtectingMirror_6 ? ProtectingMirror : (want_RefillingMirror_6 ? RefillingMirror : brigadeState_6)))"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((ph = 0) &amp; (((elig_ProtectionTeam_6 &amp; (brigadeState_6 != ProtectingMirror)) &amp; (cnt_1 >= 2)) &amp; (((((((elig_ProtectionTeam_1 &amp; ((prio_ProtectionTeam_1 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_1 = prio_ProtectionTeam_6) &amp; ((brigadeState_1 = ProtectingMirror) | true)))) ? 1 : 0) + ((elig_ProtectionTeam_2 &amp; ((prio_ProtectionTeam_2 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_2 = prio_ProtectionTeam_6) &amp; ((brigadeState_2 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_3 &amp; ((prio_ProtectionTeam_3 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_3 = prio_ProtectionTeam_6) &amp; ((brigadeState_3 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_4 &amp; ((prio_ProtectionTeam_4 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_4 = prio_ProtectionTeam_6) &amp; ((brigadeState_4 = ProtectingMirror) | true)))) ? 1 : 0)) + ((elig_ProtectionTeam_5 &amp; ((prio_ProtectionTeam_5 > prio_ProtectionTeam_6) | ((prio_ProtectionTeam_5 = prio_ProtectionTeam_6) &amp; ((brigadeState_5 = ProtectingMirror) | true)))) ? 1 : 0)) &lt; 3))) &amp; !(((fire = 0) | (fire = L)))) | ((ph = 1) &amp; !(((fire = 0) | (fire = L))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_6_loc">
+    <variables name="loc_6" type="int" high="2" init="0"/>
+    <variables name="prog_6" type="int" high="10" init="0"/>
+    <commands action="moveToRefuge_progress" guard="((((ph = 2) &amp; ((brigadeState_6 = RefillingMirror) &amp; (loc_6 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_6 &lt; (((loc_6 = Fire) ? 9 : ((loc_6 = Station) ? 5 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="prog_6" expr="prog_6 + 1"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToRefuge" guard="((((ph = 2) &amp; ((brigadeState_6 = RefillingMirror) &amp; (loc_6 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_6 = (((loc_6 = Fire) ? 9 : ((loc_6 = Station) ? 5 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="loc_6" expr="Refuge"/>
+        <assignments var="prog_6" expr="0"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToFire_progress" guard="((((ph = 2) &amp; ((brigadeState_6 = ProtectingMirror) &amp; (loc_6 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_6 &lt; (((loc_6 = Refuge) ? 9 : ((loc_6 = Station) ? 11 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="prog_6" expr="prog_6 + 1"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="moveToFire" guard="((((ph = 2) &amp; ((brigadeState_6 = ProtectingMirror) &amp; (loc_6 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_6 = (((loc_6 = Refuge) ? 9 : ((loc_6 = Station) ? 11 : 1)) - 1)))" rate="">
+      <branches prob="TRAFFIC">
+        <assignments var="loc_6" expr="Fire"/>
+        <assignments var="prog_6" expr="0"/>
+      </branches>
+      <branches prob="(1 - TRAFFIC)"/>
+    </commands>
+    <commands action="reset_prog" guard="(((ph = 2) &amp; (prog_6 > 0)) &amp; !((((brigadeState_6 = RefillingMirror) &amp; (loc_6 != Refuge)) | ((brigadeState_6 = ProtectingMirror) &amp; (loc_6 != Fire)))))" rate="1">
+      <branches prob="1">
+        <assignments var="prog_6" expr="0"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((((((ph = 2) &amp; ((brigadeState_6 = RefillingMirror) &amp; (loc_6 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_6 &lt; (((loc_6 = Fire) ? 9 : ((loc_6 = Station) ? 5 : 1)) - 1))) | ((((ph = 2) &amp; ((brigadeState_6 = RefillingMirror) &amp; (loc_6 != Refuge))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_6 = (((loc_6 = Fire) ? 9 : ((loc_6 = Station) ? 5 : 1)) - 1)))) | ((((ph = 2) &amp; ((brigadeState_6 = ProtectingMirror) &amp; (loc_6 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_6 &lt; (((loc_6 = Refuge) ? 9 : ((loc_6 = Station) ? 11 : 1)) - 1)))) | ((((ph = 2) &amp; ((brigadeState_6 = ProtectingMirror) &amp; (loc_6 != Fire))) &amp; !(((fire = 0) | (fire = L)))) &amp; (prog_6 = (((loc_6 = Refuge) ? 9 : ((loc_6 = Station) ? 11 : 1)) - 1)))) | (((ph = 2) &amp; (prog_6 > 0)) &amp; !((((brigadeState_6 = RefillingMirror) &amp; (loc_6 != Refuge)) | ((brigadeState_6 = ProtectingMirror) &amp; (loc_6 != Fire)))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="FireBrigade_6_water">
+    <variables name="water_6" type="int" high="3" init="3"/>
+    <commands action="useWater+refill" guard="((((ph = 2) &amp; (extinguishing_6 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) | (((ph = 2) &amp; ((loc_6 = Refuge) &amp; (water_6 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))))" rate="">
+      <branches prob="(1 - ((((((ph = 2) &amp; (extinguishing_6 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_6 = Refuge) &amp; (water_6 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)) - floor((((((ph = 2) &amp; (extinguishing_6 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_6 = Refuge) &amp; (water_6 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)))))">
+        <assignments var="water_6" expr="max(0, min(3, water_6 + floor((((((ph = 2) &amp; (extinguishing_6 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_6 = Refuge) &amp; (water_6 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)))))"/>
+      </branches>
+      <branches prob="((((((ph = 2) &amp; (extinguishing_6 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_6 = Refuge) &amp; (water_6 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0)) - floor((((((ph = 2) &amp; (extinguishing_6 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_6 = Refuge) &amp; (water_6 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0))))">
+        <assignments var="water_6" expr="max(0, min(3, water_6 + floor((((((ph = 2) &amp; (extinguishing_6 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((WUSE * W_c) / WCAP) * PERIOD)) : 0) + ((((ph = 2) &amp; ((loc_6 = Refuge) &amp; (water_6 &lt; W_c))) &amp; !(((fire = 0) | (fire = L)))) ? (((REFILL * W_c) / WCAP) * PERIOD) : 0))) + 1))"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((ph = 2) &amp; (extinguishing_6 &amp; burning)) &amp; !(((fire = 0) | (fire = L)))) | (((ph = 2) &amp; ((loc_6 = Refuge) &amp; (water_6 &lt; W_c))) &amp; !(((fire = 0) | (fire = L))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <modules name="Environment_fire">
+    <variables name="fire" type="int" high="5" init="2"/>
+    <commands action="fireGrow+fireShrink" guard="((((ph = 2) &amp; burning) &amp; !(((fire = 0) | (fire = L)))) | (((ph = 2) &amp; (burning &amp; (cnt_8 > 0))) &amp; !(((fire = 0) | (fire = L)))))" rate="">
+      <branches prob="(1 - ((((((ph = 2) &amp; burning) &amp; !(((fire = 0) | (fire = L)))) ? (((max(0, (G_c - (E_c * cnt_8))) * (L - 1)) / XMAX) * PERIOD) : 0) + ((((ph = 2) &amp; (burning &amp; (cnt_8 > 0))) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((max(0, ((E_c * cnt_8) - G_c)) * (L - 1)) / XMAX) * PERIOD)) : 0)) - floor((((((ph = 2) &amp; burning) &amp; !(((fire = 0) | (fire = L)))) ? (((max(0, (G_c - (E_c * cnt_8))) * (L - 1)) / XMAX) * PERIOD) : 0) + ((((ph = 2) &amp; (burning &amp; (cnt_8 > 0))) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((max(0, ((E_c * cnt_8) - G_c)) * (L - 1)) / XMAX) * PERIOD)) : 0)))))">
+        <assignments var="fire" expr="max(0, min(5, fire + floor((((((ph = 2) &amp; burning) &amp; !(((fire = 0) | (fire = L)))) ? (((max(0, (G_c - (E_c * cnt_8))) * (L - 1)) / XMAX) * PERIOD) : 0) + ((((ph = 2) &amp; (burning &amp; (cnt_8 > 0))) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((max(0, ((E_c * cnt_8) - G_c)) * (L - 1)) / XMAX) * PERIOD)) : 0)))))"/>
+      </branches>
+      <branches prob="((((((ph = 2) &amp; burning) &amp; !(((fire = 0) | (fire = L)))) ? (((max(0, (G_c - (E_c * cnt_8))) * (L - 1)) / XMAX) * PERIOD) : 0) + ((((ph = 2) &amp; (burning &amp; (cnt_8 > 0))) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((max(0, ((E_c * cnt_8) - G_c)) * (L - 1)) / XMAX) * PERIOD)) : 0)) - floor((((((ph = 2) &amp; burning) &amp; !(((fire = 0) | (fire = L)))) ? (((max(0, (G_c - (E_c * cnt_8))) * (L - 1)) / XMAX) * PERIOD) : 0) + ((((ph = 2) &amp; (burning &amp; (cnt_8 > 0))) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((max(0, ((E_c * cnt_8) - G_c)) * (L - 1)) / XMAX) * PERIOD)) : 0))))">
+        <assignments var="fire" expr="max(0, min(5, fire + floor((((((ph = 2) &amp; burning) &amp; !(((fire = 0) | (fire = L)))) ? (((max(0, (G_c - (E_c * cnt_8))) * (L - 1)) / XMAX) * PERIOD) : 0) + ((((ph = 2) &amp; (burning &amp; (cnt_8 > 0))) &amp; !(((fire = 0) | (fire = L)))) ? (-1 * (((max(0, ((E_c * cnt_8) - G_c)) * (L - 1)) / XMAX) * PERIOD)) : 0))) + 1))"/>
+      </branches>
+    </commands>
+    <commands action="idle" guard="!(((((ph = 2) &amp; burning) &amp; !(((fire = 0) | (fire = L)))) | (((ph = 2) &amp; (burning &amp; (cnt_8 > 0))) &amp; !(((fire = 0) | (fire = L))))))" rate="1">
+      <branches prob="1"/>
+    </commands>
+  </modules>
+  <labels name="fire_out" expr="(fire = 0)"/>
+  <labels name="burned_down" expr="(fire = L)"/>
+  <labels name="done" expr="((fire = 0) | (fire = L))"/>
+  <labels name="team_formed" expr="(cnt_9 >= 2)"/>
+  <labels name="overstaffed" expr="(cnt_9 > 3)"/>
+  <rewards name="time" expr="ph = 2 : 1"/>
+  <properties id="FB1" formula="P=? [ F&lt;=90 &quot;fire_out&quot; ]" requirement="The fire is extinguished within 30 periods."/>
+  <properties id="FB2" formula="P=? [ F &quot;burned_down&quot; ]" requirement="Probability that the building burns down (mission failure)."/>
+  <properties id="FB3" formula="R{&quot;time&quot;}=? [ F &quot;done&quot; ]" requirement="Expected mission duration until the fire is out or the building is lost."/>
+  <properties id="FB4" formula="P=? [ F&lt;=6 &quot;team_formed&quot; ]" requirement="A protection team of at least two brigades forms within 2 periods."/>
+  <properties id="FB5" formula="P=? [ F &quot;overstaffed&quot; ]" requirement="More than three brigades protect the fire (ensemble cardinality bound exceeded)."/>
+  <traces source="MirrorState.ProtectingMirror" target="const ProtectingMirror" rule="R1 Model2CTMC"/>
+  <traces source="MirrorState.RefillingMirror" target="const RefillingMirror" rule="R1 Model2CTMC"/>
+  <traces source="MirrorState.IdleMirror" target="const IdleMirror" rule="R1 Model2CTMC"/>
+  <traces source="FireBrigade_loc.Station" target="const Station" rule="R1 Model2CTMC"/>
+  <traces source="FireBrigade_loc.Fire" target="const Fire" rule="R1 Model2CTMC"/>
+  <traces source="FireBrigade_loc.Refuge" target="const Refuge" rule="R1 Model2CTMC"/>
+  <traces source="FireBrigade.brigadeState" target="var brigadeState_i / counters" rule="R2 Knowledge2Var"/>
+  <traces source="FireBrigade.loc" target="var loc_i / counters" rule="R2 Knowledge2Var"/>
+  <traces source="FireBrigade.water" target="var water_i / counters" rule="R2 Knowledge2Var"/>
+  <traces source="FireBrigade.refillingAtRefuge" target="formula refillingAtRefuge" rule="R3 Predicate2Formula"/>
+  <traces source="FireBrigade.tankEmpty" target="formula tankEmpty" rule="R3 Predicate2Formula"/>
+  <traces source="FireBrigade.sameLocations" target="formula sameLocations" rule="R3 Predicate2Formula"/>
+  <traces source="FireBrigade.extinguishing" target="formula extinguishing" rule="R3 Predicate2Formula"/>
+  <traces source="FireBrigade.Protecting" target="formula in_Protecting" rule="R4 Resolution2Formula"/>
+  <traces source="FireBrigade.Refilling" target="formula in_Refilling" rule="R4 Resolution2Formula"/>
+  <traces source="FireBrigade.Idle" target="formula in_Idle" rule="R4 Resolution2Formula"/>
+  <traces source="FireBrigade.Operational" target="formula in_Operational" rule="R4 Resolution2Formula"/>
+  <traces source="FireBrigade.syncFields -> IdleMirror" target="formula want_IdleMirror + sync command" rule="R5 Sync2Command"/>
+  <traces source="FireBrigade.syncFields -> ProtectingMirror" target="formula want_ProtectingMirror (no command: value only retained, never raised)" rule="R5 Sync2Command"/>
+  <traces source="FireBrigade.syncFields -> RefillingMirror" target="formula want_RefillingMirror + sync command" rule="R5 Sync2Command"/>
+  <traces source="FireBrigade.moveToRefuge timing" target="var prog [0..10]" rule="R6' PhaseRefinement (Erlang-11)"/>
+  <traces source="FireBrigade.moveToRefuge" target="command moveToRefuge" rule="R6 Action2Command + TR-Map2DTrait"/>
+  <traces source="FireBrigade.moveToFire" target="command moveToFire" rule="R6 Action2Command + TR-Map2DTrait"/>
+  <traces source="FireBrigade.useWater" target="command useWater" rule="R6 Action2Command + TR-RCRSConnectorTrait"/>
+  <traces source="FireBrigade.refill" target="command refill" rule="R6 Action2Command + TR-RCRSConnectorTrait"/>
+  <traces source="Environment.fire" target="var fire" rule="R2 Knowledge2Var"/>
+  <traces source="Environment.burning" target="formula burning" rule="R3 Predicate2Formula"/>
+  <traces source="Environment.fireGrow" target="command fireGrow" rule="R8 Environment2Module / R6 Action2Command + TR-RCRSConnectorTrait"/>
+  <traces source="Environment.fireShrink" target="command fireShrink" rule="R8 Environment2Module / R6 Action2Command + TR-RCRSConnectorTrait"/>
+  <traces source="ProtectionTeam.membership(all)" target="formula elig_ProtectionTeam" rule="R7 Ensemble2Coordination"/>
+  <traces source="ProtectionTeam.utility(proximityToFire)" target="formula prio_ProtectionTeam" rule="R7 Ensemble2Coordination"/>
+  <traces source="FireStation.actuation(ProtectionTeam)" target="command join_ProtectionTeam in FireBrigade" rule="R7 Ensemble2Coordination + TR-RCRSConnectorTrait"/>
+  <traces source="label fire_out" target="label &quot;fire_out&quot;" rule="R9 Label"/>
+  <traces source="label burned_down" target="label &quot;burned_down&quot;" rule="R9 Label"/>
+  <traces source="label done" target="label &quot;done&quot;" rule="R9 Label"/>
+  <traces source="label team_formed" target="label &quot;team_formed&quot;" rule="R9 Label"/>
+  <traces source="label overstaffed" target="label &quot;overstaffed&quot;" rule="R9 Label"/>
+  <traces source="reward time" target="rewards &quot;time&quot;" rule="R9 Reward"/>
+  <traces source="terminal fire == 0 || fire == L" target="guard conjunct on all commands" rule="R10 Terminal"/>
+  <traces source="FireStation.actuation(ProtectionTeam)" target="phase-0 command in FireBrigade_1_brigadeState" rule="R7 (DTMC: per-period delivery probability)"/>
+  <traces source="FireBrigade.syncFields" target="phase-1 command in FireBrigade_1_brigadeState" rule="R5 (DTMC: deterministic write-back)"/>
+  <traces source="FireBrigade.moveToRefuge" target="phase-2 travel commands in FireBrigade_1_loc" rule="R6 + TR-Map2DTrait (DTMC: ceil(d/v) moves w.p. TRAFFIC)"/>
+  <traces source="FireBrigade.moveToFire" target="phase-2 travel commands in FireBrigade_1_loc" rule="R6 + TR-Map2DTrait (DTMC: ceil(d/v) moves w.p. TRAFFIC)"/>
+  <traces source="FireBrigade.useWater" target="phase-2 net-drift command in FireBrigade_1_water" rule="R6 + TR-RCRSConnectorTrait (DTMC: mean-preserving integer jump; concurrent drifts on one variable add)"/>
+  <traces source="FireBrigade.refill" target="phase-2 net-drift command in FireBrigade_1_water" rule="R6 + TR-RCRSConnectorTrait (DTMC: mean-preserving integer jump; concurrent drifts on one variable add)"/>
+  <traces source="FireStation.actuation(ProtectionTeam)" target="phase-0 command in FireBrigade_2_brigadeState" rule="R7 (DTMC: per-period delivery probability)"/>
+  <traces source="FireBrigade.syncFields" target="phase-1 command in FireBrigade_2_brigadeState" rule="R5 (DTMC: deterministic write-back)"/>
+  <traces source="FireBrigade.moveToRefuge" target="phase-2 travel commands in FireBrigade_2_loc" rule="R6 + TR-Map2DTrait (DTMC: ceil(d/v) moves w.p. TRAFFIC)"/>
+  <traces source="FireBrigade.moveToFire" target="phase-2 travel commands in FireBrigade_2_loc" rule="R6 + TR-Map2DTrait (DTMC: ceil(d/v) moves w.p. TRAFFIC)"/>
+  <traces source="FireBrigade.useWater" target="phase-2 net-drift command in FireBrigade_2_water" rule="R6 + TR-RCRSConnectorTrait (DTMC: mean-preserving integer jump; concurrent drifts on one variable add)"/>
+  <traces source="FireBrigade.refill" target="phase-2 net-drift command in FireBrigade_2_water" rule="R6 + TR-RCRSConnectorTrait (DTMC: mean-preserving integer jump; concurrent drifts on one variable add)"/>
+  <traces source="FireStation.actuation(ProtectionTeam)" target="phase-0 command in FireBrigade_3_brigadeState" rule="R7 (DTMC: per-period delivery probability)"/>
+  <traces source="FireBrigade.syncFields" target="phase-1 command in FireBrigade_3_brigadeState" rule="R5 (DTMC: deterministic write-back)"/>
+  <traces source="FireBrigade.moveToRefuge" target="phase-2 travel commands in FireBrigade_3_loc" rule="R6 + TR-Map2DTrait (DTMC: ceil(d/v) moves w.p. TRAFFIC)"/>
+  <traces source="FireBrigade.moveToFire" target="phase-2 travel commands in FireBrigade_3_loc" rule="R6 + TR-Map2DTrait (DTMC: ceil(d/v) moves w.p. TRAFFIC)"/>
+  <traces source="FireBrigade.useWater" target="phase-2 net-drift command in FireBrigade_3_water" rule="R6 + TR-RCRSConnectorTrait (DTMC: mean-preserving integer jump; concurrent drifts on one variable add)"/>
+  <traces source="FireBrigade.refill" target="phase-2 net-drift command in FireBrigade_3_water" rule="R6 + TR-RCRSConnectorTrait (DTMC: mean-preserving integer jump; concurrent drifts on one variable add)"/>
+  <traces source="FireStation.actuation(ProtectionTeam)" target="phase-0 command in FireBrigade_4_brigadeState" rule="R7 (DTMC: per-period delivery probability)"/>
+  <traces source="FireBrigade.syncFields" target="phase-1 command in FireBrigade_4_brigadeState" rule="R5 (DTMC: deterministic write-back)"/>
+  <traces source="FireBrigade.moveToRefuge" target="phase-2 travel commands in FireBrigade_4_loc" rule="R6 + TR-Map2DTrait (DTMC: ceil(d/v) moves w.p. TRAFFIC)"/>
+  <traces source="FireBrigade.moveToFire" target="phase-2 travel commands in FireBrigade_4_loc" rule="R6 + TR-Map2DTrait (DTMC: ceil(d/v) moves w.p. TRAFFIC)"/>
+  <traces source="FireBrigade.useWater" target="phase-2 net-drift command in FireBrigade_4_water" rule="R6 + TR-RCRSConnectorTrait (DTMC: mean-preserving integer jump; concurrent drifts on one variable add)"/>
+  <traces source="FireBrigade.refill" target="phase-2 net-drift command in FireBrigade_4_water" rule="R6 + TR-RCRSConnectorTrait (DTMC: mean-preserving integer jump; concurrent drifts on one variable add)"/>
+  <traces source="FireStation.actuation(ProtectionTeam)" target="phase-0 command in FireBrigade_5_brigadeState" rule="R7 (DTMC: per-period delivery probability)"/>
+  <traces source="FireBrigade.syncFields" target="phase-1 command in FireBrigade_5_brigadeState" rule="R5 (DTMC: deterministic write-back)"/>
+  <traces source="FireBrigade.moveToRefuge" target="phase-2 travel commands in FireBrigade_5_loc" rule="R6 + TR-Map2DTrait (DTMC: ceil(d/v) moves w.p. TRAFFIC)"/>
+  <traces source="FireBrigade.moveToFire" target="phase-2 travel commands in FireBrigade_5_loc" rule="R6 + TR-Map2DTrait (DTMC: ceil(d/v) moves w.p. TRAFFIC)"/>
+  <traces source="FireBrigade.useWater" target="phase-2 net-drift command in FireBrigade_5_water" rule="R6 + TR-RCRSConnectorTrait (DTMC: mean-preserving integer jump; concurrent drifts on one variable add)"/>
+  <traces source="FireBrigade.refill" target="phase-2 net-drift command in FireBrigade_5_water" rule="R6 + TR-RCRSConnectorTrait (DTMC: mean-preserving integer jump; concurrent drifts on one variable add)"/>
+  <traces source="FireStation.actuation(ProtectionTeam)" target="phase-0 command in FireBrigade_6_brigadeState" rule="R7 (DTMC: per-period delivery probability)"/>
+  <traces source="FireBrigade.syncFields" target="phase-1 command in FireBrigade_6_brigadeState" rule="R5 (DTMC: deterministic write-back)"/>
+  <traces source="FireBrigade.moveToRefuge" target="phase-2 travel commands in FireBrigade_6_loc" rule="R6 + TR-Map2DTrait (DTMC: ceil(d/v) moves w.p. TRAFFIC)"/>
+  <traces source="FireBrigade.moveToFire" target="phase-2 travel commands in FireBrigade_6_loc" rule="R6 + TR-Map2DTrait (DTMC: ceil(d/v) moves w.p. TRAFFIC)"/>
+  <traces source="FireBrigade.useWater" target="phase-2 net-drift command in FireBrigade_6_water" rule="R6 + TR-RCRSConnectorTrait (DTMC: mean-preserving integer jump; concurrent drifts on one variable add)"/>
+  <traces source="FireBrigade.refill" target="phase-2 net-drift command in FireBrigade_6_water" rule="R6 + TR-RCRSConnectorTrait (DTMC: mean-preserving integer jump; concurrent drifts on one variable add)"/>
+  <traces source="Environment.fireGrow" target="phase-2 net-drift command in Environment_fire" rule="R6 + TR-RCRSConnectorTrait (DTMC: mean-preserving integer jump; concurrent drifts on one variable add)"/>
+  <traces source="Environment.fireShrink" target="phase-2 net-drift command in Environment_fire" rule="R6 + TR-RCRSConnectorTrait (DTMC: mean-preserving integer jump; concurrent drifts on one variable add)"/>
+</prismctmc:PrismModel>

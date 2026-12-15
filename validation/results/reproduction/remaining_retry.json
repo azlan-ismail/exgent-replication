@@ -1,0 +1,19 @@
+{
+  "status": "ok",
+  "wall_s": 348.21645283699036,
+  "states": 6150558,
+  "transitions": 16273622,
+  "build_s": 14.709,
+  "check_s": 331.973,
+  "results": [
+    29.47170029923686,
+    0.84375,
+    0.0
+  ],
+  "property_ids": [
+    "FB3",
+    "FB4",
+    "FB5"
+  ],
+  "model_sha256": "275b4b60c55552735687bf073b2dad2fe40742e0ce898105dc028048e1fcd524"
+}

@@ -1,0 +1,10 @@
+{
+  "runs": 200,
+  "estimates": {
+    "SH1": 0.965,
+    "SH2": 39.3075,
+    "SH3": 8.275,
+    "SH4": 0.21
+  },
+  "purpose": "Small actual-runtime execution cohort; not precision-matched to 20000-run approximation study"
+}

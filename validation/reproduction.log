@@ -1,0 +1,10 @@
+START encodings
+  encodings fire/aware: diff=1.90e-11
+  encodings fire/agnostic: diff=1.78e-15
+  encodings home/aware: diff=2.96e-12
+  encodings home/agnostic: diff=5.33e-15
+  wrote encodings.csv (4 rows)
+DONE encodings
+START dtmc
+  dtmc_fire_free-flow_N2_aware: ok states=55596 ['0', '1', '39.77', '0.5625', '0']
+  dtmc_fire_free-flow_N2_agnostic: ok states=105 ['0', '1', '34', '1', '0']

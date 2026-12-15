@@ -1,0 +1,13 @@
+{
+  "scenario": "AFCEns_original_admission_diagnostic",
+  "source": "/workspace/scratch/45c683760697/step5_tools/afcens-44ec32c8b30bb7144edad1f1e90cc01b194459af/simulator/src/main/scala/afcens/afccase/Scenario.scala",
+  "params": {},
+  "abstraction": {},
+  "components": {},
+  "environment": {},
+  "ensembles": {},
+  "terminal": "false",
+  "labels": {},
+  "rewards": {},
+  "properties": []
+}

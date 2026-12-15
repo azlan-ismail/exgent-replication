@@ -1,0 +1,36 @@
+[
+  {
+    "N": 2,
+    "properties": [
+      "SH1_all_phases",
+      "SH1_after_resolution",
+      "SH2",
+      "SH3",
+      "SH4_after_environment"
+    ],
+    "values": [
+      0.0,
+      0.0,
+      26.694358645567227,
+      4.632282947755644,
+      0.686253763459996
+    ]
+  },
+  {
+    "N": 3,
+    "properties": [
+      "SH1_all_phases",
+      "SH1_after_resolution",
+      "SH2",
+      "SH3",
+      "SH4_after_environment"
+    ],
+    "values": [
+      0.9988010618932008,
+      0.9201979331443056,
+      39.525813940414274,
+      8.32931804183589,
+      0.1100531789136903
+    ]
+  }
+]

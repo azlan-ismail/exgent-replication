@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the paper and this archive."
+title: "ExGenT: replication package for trait-aware transformation of ensemble specifications into Markov models"
+type: software
+version: "1.0.0"
+license: [Apache-2.0, CC-BY-4.0]
+authors:
+  - family-names: Ab Hadi
+    given-names: Nur Diana Madinah
+    affiliation: Universiti Teknologi MARA (UiTM)
+  - family-names: Md Diah
+    given-names: Norizan
+    affiliation: Universiti Teknologi MARA (UiTM)
+  - family-names: Ismail
+    given-names: Azlan
+    affiliation: Universiti Teknologi MARA (UiTM)
+repository-code: "https://github.com/azlan-ismail/exgent-replication"
+keywords:
+  - ensemble-based systems
+  - TCOF
+  - model transformation
+  - PRISM
+  - Markov chains
+  - probabilistic model checking
+preferred-citation:
+  type: article
+  title: "ExGenT: Trait-Aware Transformation of Ensemble Specifications into Markov Models"
+  authors:
+    - family-names: Ab Hadi
+      given-names: Nur Diana Madinah
+    - family-names: Md Diah
+      given-names: Norizan
+    - family-names: Ismail
+      given-names: Azlan
+  status: submitted

@@ -1,0 +1,5 @@
+tools/
+runtime_config.json
+__pycache__/
+results/**/*.sta
+results/**/*.tra

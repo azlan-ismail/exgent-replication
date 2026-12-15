@@ -1,0 +1,99 @@
+Stage 4 contract: policy refinement, kernel correspondence and nondeterministic bounds
+
+1. Scope and version
+The reference runtime is TCOF a1ac8c824545768c5f4d87919659b91625b152f1.
+The original sources, Stage 1 correction and Stages 2-3 evidence are not modified.
+Stage 4 adds a separate SmartHome variant with explicit member ranking. This is a
+semantic refinement of the original optimal-selection relation, not a discovery
+of an undocumented Choco tie policy. The original runtime may choose another optimum. The source rank restriction is
+supplied to match the target policy; automatic extraction of its Scala count/collect
+expression is not established.
+
+2. Optimal-selection relation
+For boundary state x, E(x) consists of occupied rooms with T<21. Feasible sets are
+empty or subsets of E(x) of size 1 or 2. U(S)=sum_{i in S} floor(100-4*T_i+0.5).
+Every eligible utility is positive. A(x)=argmax U(S) over the feasible sets.
+Order eligible rooms by descending utility, then current Heating first, then ID.
+The Stage 4 source restricts membership to rooms having fewer than two predecessors
+in this order. It retains the original additive objective and cardinality bounds.
+
+Proposition 1 (optimal deterministic refinement).
+The selected membership of this variant is unique and belongs to A(x).
+Proof. If |E|=0 the optional root selects no members. Otherwise the allowed set is
+the first min(2,|E|) rooms. Positive utilities force selection of all allowed rooms
+at a maximum. Replacing any omitted lower-utility eligible room by an allowed
+higher-utility room cannot reduce total utility; ties do not alter the sum. Thus
+this set is an original optimum. The strict total secondary order makes the
+membership unique. Root-group activation is immaterial when there are no members.
+This argument requires unique room IDs, positive additive utilities and no other
+cross-member constraints. It does not apply to arbitrary multi-role ensembles.
+
+3. Observation and environment contract
+All SmartHome sensing precedes ensemble selection; assignments precede component
+resolution and writeback; post-resolution power is charged before the environment
+step. Occupancy estimator W=1 is required by the Markov target. W=3 runtime tests
+check a controlled sensing variant, not a target with omitted occupancy history.
+SH1 observes more than two Heating mirrors after resolution; SH2 sums power; SH3
+sums occupied rooms with T<18 before the environment step; SH4 observes all rooms
+at least 21 after each of the first eight environment steps. SH1-SH3 normally have
+24 periods. The bounded MDP experiment uses eight periods for all four metrics.
+
+The bounded grid environment uses T'=Q_h(clip(.92*T+.4+2.5*a+epsilon,[6,36])).
+Epsilon is independent N(0,sigma^2) for each room and step. Occupancy independently
+departs with probability .08 and arrives with .25. Q_h rounds half-up. Cell
+probabilities are integrated over Gaussian intervals including unbounded extreme
+tails. When sigma=0 the update is deterministic. Bounds are modelling assumptions.
+The continuous comparator is clipped but not quantized; it uses the same innovations.
+
+4. Conditional kernel correspondence
+For fixed N,h,sigma, W=1, unique IDs and matching explicit member policy, relate
+source grid boundary states to generated phase-0 states by equality of temperature,
+occupancy and mirrors. Assume the extracted eligibility, utility ordering,
+assignment and exclusive StateOr/writeback expressions match the reference source,
+and that the generated thermal commands and occupancy product kernel implement
+the environment above. Then boundary path distributions and the designated
+finite-horizon property/reward values are equal.
+Proof. Proposition 1 fixes the same assignment set in both systems. Exclusive
+resolution selects Eco iff unoccupied and cold; otherwise Heating iff assigned or
+retained and not comfortable; otherwise Standby. Writeback and powers coincide.
+The thermal cell integration and independent occupancy flips give the same
+distribution of next boundary states. Induction on periods proves equality of
+cylinder probabilities. Events and per-period rewards agree at their designated
+phases. A horizon H corresponds to 3H generated transitions.
+The N3 h1 sigma0 target has an exhaustive reachable-kernel check; Stage 3 checks
+the N2 Gaussian target's commands and values. Neither is a proof of the Java
+extractor, a general Scala admission checker, or arbitrary nested StateOr behavior.
+
+5. Nondeterministic policy envelope
+The bounded reference MDP retains every action S in A(x), applies the same
+resolution/writeback and then the same discrete environment kernel. For any
+non-anticipating runtime policy whose choices belong to A(x), its bounded-event
+probability lies between the MDP minimum and maximum; bounded expected additive
+rewards obey the corresponding bounds. This follows from finite-horizon Bellman
+induction: an action-specific continuation value lies between the action minimum
+and maximum, and expectations preserve order. History-dependent and randomized
+policies are included; they must not observe future noise. Each property's extrema
+may use different schedulers; they are not a jointly attainable vector.
+The implemented exact experiment is only N3, h1, sigma0, eight periods. PRISM checks
+an independently constructed explicit MDP; this is not a new general ExGenT MDP
+compiler. The policy-controlled ExGenT DTMC values are checked to lie inside it.
+The envelope is not a confidence interval and does not cover Gaussian or continuous
+systems whose kernels differ from this particular MDP.
+
+6. Continuous approximation limitations
+Under identical action sequences and innovations, projection is 1-Lipschitz and
+quantization contributes at most h/2, so e_(t+1)<=.92*e_t+h/2, hence e_t<=6.25*h.
+For differing actions add 2.5*|a_t-aHat_t|. Decision thresholds and rounded utility
+can change actions, so this bound does not imply a threshold-probability bound.
+The 243 paired comparisons report empirical differences under a frozen follow-up
+design. Normal intervals are approximate; Bonferroni adjustment covers the stated
+SH4 family. Zero sampled discrepancies or clipping do not prove impossibility.
+
+7. Admission and external scope
+The upstream TestScenario is executed unchanged under controlled graph and history
+inputs. It has two roles, two interacting team instances and nonvacuous allDisjoint.
+It lies outside the evaluated single-role/single-team compilation contract. Its
+36 passing solver cases validate those runtime fixtures; they do not demonstrate
+successful automatic translation. A third independently sourced supported
+application, a sound source admission analysis, and a verified implementation of
+the translation remain open research requirements.

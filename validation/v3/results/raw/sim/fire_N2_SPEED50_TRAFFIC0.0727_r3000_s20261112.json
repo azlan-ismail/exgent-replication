@@ -1,0 +1,59 @@
+{
+ "scenario": "FireBrigade",
+ "N": 2,
+ "runs": 3000,
+ "seed": 20261112,
+ "params": {
+  "N": 3,
+  "XMAX": 100.0,
+  "X0": 30.0,
+  "G": 4.5,
+  "SIGMA": 1.5,
+  "E": 4.0,
+  "WCAP": 16.0,
+  "WUSE": 1.0,
+  "REFILL": 4.0,
+  "SPEED": 50.0,
+  "TRAFFIC": 0.0727,
+  "PMSG": 0.5,
+  "TIES": 1.0
+ },
+ "results": {
+  "FB1": {
+   "estimate": 0.097,
+   "ci_low": 0.08691891524815587,
+   "ci_high": 0.10811187465767674,
+   "kind": "probability",
+   "runs": 3000
+  },
+  "FB2": {
+   "estimate": 0.901,
+   "ci_low": 0.8897942111243534,
+   "ci_high": 0.9111801145524733,
+   "kind": "probability",
+   "runs": 3000
+  },
+  "FB3": {
+   "estimate": 39.22266666666667,
+   "ci_low": 38.610074661441836,
+   "ci_high": 39.8352586718915,
+   "kind": "expectation",
+   "runs": 3000
+  },
+  "FB4": {
+   "estimate": 0.5623333333333334,
+   "ci_low": 0.5445121050527078,
+   "ci_high": 0.5799951259544134,
+   "kind": "probability",
+   "runs": 3000
+  },
+  "FB5": {
+   "estimate": 0.0,
+   "ci_low": 1.0842021724855044e-19,
+   "ci_high": 0.0012788956648046956,
+   "kind": "probability",
+   "runs": 3000
+  }
+ },
+ "wall_s": 6.341582775115967
+}

@@ -1,0 +1,21 @@
+{
+  "exit_code": 0,
+  "elapsed_seconds": 0.6577244649997738,
+  "command": [
+    "java",
+    "-cp",
+    "/workspace/scratch/45c683760697/step5_repo/validation/step5/compiler/build",
+    "exgent2.Main",
+    "--spec",
+    "/workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/slow_charging/spec.json",
+    "--mode",
+    "aware",
+    "--encoding",
+    "product",
+    "--target",
+    "dtmc",
+    "--no-xmi",
+    "--out",
+    "/workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/slow_charging"
+  ]
+}

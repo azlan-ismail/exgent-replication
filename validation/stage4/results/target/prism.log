@@ -1,0 +1,95 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 21:43:35 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=3g
+Command line: prism -javamaxmem 3g /workspace/scratch/be3c403dd1c4/exgent-work/validation/stage4/results/target/model.sm /workspace/scratch/be3c403dd1c4/exgent-work/validation/stage4/results/target/model.props -explicit -exportstates /workspace/scratch/be3c403dd1c4/exgent-work/validation/stage4/results/target/states.sta -exporttrans /workspace/scratch/be3c403dd1c4/exgent-work/validation/stage4/results/target/transitions.tra
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/stage4/results/target/model.sm"...
+
+Type:        DTMC
+Modules:     Period Heater_1_heaterState Heater_1_temp Heater_1_occ Heater_2_heaterState Heater_2_temp Heater_2_occ Heater_3_heaterState Heater_3_temp Heater_3_occ
+Variables:   ph heaterState_1 temp_1 occ_1 heaterState_2 temp_2 occ_2 heaterState_3 temp_3 occ_3
+Labels:      "over_budget" "all_comfortable"
+Rewards:     "energy" "discomfort"
+
+Parsing properties file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/stage4/results/target/model.props"...
+
+4 properties:
+(1) P=? [ F<=24 (ph=0&"all_comfortable") ]
+(2) P=? [ F<=24 (ph=2&"over_budget") ]
+(3) R{"energy"}=? [ C<=24 ]
+(4) R{"discomfort"}=? [ C<=24 ]
+
+Building model (engine:explicit)...
+
+Computing reachable states... 14099 states
+Reachable states exploration and model construction done in 0.488 secs.
+Sorting reachable states list...
+
+Time for model construction: 0.586 seconds.
+
+Type:        DTMC
+States:      14099 (1 initial)
+Transitions: 35225
+
+Exporting reachable states in plain text format to file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/stage4/results/target/states.sta"...
+
+Exporting model in plain text format to file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/stage4/results/target/transitions.tra"...
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=24 (ph=0&"all_comfortable") ]
+
+Starting bounded probabilistic reachability...
+Bounded probabilistic reachability took 24 iterations and 0.029 seconds.
+
+Value in the initial state: 0.006820598342961321
+
+Time for model checking: 0.086 seconds.
+
+Result: 0.006820598342961321 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=24 (ph=2&"over_budget") ]
+
+Starting bounded probabilistic reachability...
+Bounded probabilistic reachability took 24 iterations and 0.021 seconds.
+
+Value in the initial state: 0.9573104653911415
+
+Time for model checking: 0.037 seconds.
+
+Result: 0.9573104653911415 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"energy"}=? [ C<=24 ]
+Building reward structure...
+
+Starting backwards cumulative rewards computation...
+Backwards cumulative rewards computation took 24 iters and 0.031 seconds.
+
+Value in the initial state: 16.01295670204526
+
+Time for model checking: 0.063 seconds.
+
+Result: 16.01295670204526 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"discomfort"}=? [ C<=24 ]
+Building reward structure...
+
+Starting backwards cumulative rewards computation...
+Backwards cumulative rewards computation took 24 iters and 0.022 seconds.
+
+Value in the initial state: 4.94678046875
+
+Time for model checking: 0.032 seconds.
+
+Result: 4.94678046875 (exact floating point)
+

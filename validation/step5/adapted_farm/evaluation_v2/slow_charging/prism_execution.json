@@ -1,0 +1,23 @@
+{
+  "exit_code": 0,
+  "elapsed_seconds": 1.5786017209993588,
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/measure_process.py",
+    "/workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/slow_charging/resources.json",
+    "/workspace/scratch/45c683760697/step5_tools/prism-4.9-linux64-x86/bin/prism",
+    "/workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/slow_charging/model.sm",
+    "/workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/slow_charging/model.props",
+    "-mtbdd",
+    "-epsilon",
+    "1e-12",
+    "-javamaxmem",
+    "1g",
+    "-cuddmaxmem",
+    "1g",
+    "-exportstates",
+    "/workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/slow_charging/states.sta",
+    "-exporttrans",
+    "/workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/slow_charging/transitions.tra"
+  ]
+}

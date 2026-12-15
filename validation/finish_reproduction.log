@@ -1,0 +1,22 @@
+  wrote resumed_dtmc.csv (5 rows)
+dtmc_fire_free-flow_N2_aware ok [0.0, 1.0, 39.77123353983194, 0.5625, 0.0]
+  wrote resumed_dtmc.csv (10 rows)
+dtmc_fire_free-flow_N2_agnostic ok [0.0, 1.0, 34.0, 1.0, 0.0]
+  wrote resumed_dtmc.csv (15 rows)
+dtmc_fire_free-flow_N3_agnostic ok [0.0, 1.0, 34.0, 1.0, 0.0]
+  wrote resumed_dtmc.csv (20 rows)
+dtmc_fire_congested_N2_aware ok [0.08814206685472067, 0.911405139966166, 38.84751683846396, 0.5625, 0.0]
+  wrote resumed_dtmc.csv (25 rows)
+dtmc_fire_congested_N2_agnostic ok [0.0, 1.0, 34.0, 1.0, 0.0]
+  wrote resumed_dtmc.csv (30 rows)
+dtmc_fire_congested_N3_aware ok [0.4921291383154861, 0.3859192174531257, 43.413744122033975, 0.84375, 0.0]
+  wrote resumed_dtmc.csv (35 rows)
+dtmc_fire_congested_N3_agnostic ok [0.0, 1.0, 34.0, 1.0, 0.0]
+  wrote resumed_dtmc.csv (39 rows)
+dtmc_home_default_N2_aware ok [0.0, 26.7352644859491, 4.541322037992147, 0.7441661303146048]
+  wrote resumed_dtmc.csv (43 rows)
+dtmc_home_default_N2_agnostic ok [0.0, 48.0, 24.0, 0.0]
+  wrote resumed_dtmc.csv (47 rows)
+dtmc_home_default_N3_aware ok [0.9988888034829283, 39.600883626781204, 8.158854129541663, 0.12699057343673104]
+  wrote resumed_dtmc.csv (51 rows)
+dtmc_home_default_N3_agnostic ok [0.0, 54.0, 36.0, 0.0]

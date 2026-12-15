@@ -1,0 +1,6 @@
+{
+  "cases": 648,
+  "mismatches": 0,
+  "examples": [],
+  "scope": "actual pinned TCOF solver on controlled single-team projection, explicit utility tie refinement within integer range; compare effects on non-protecting agents, not full RCRS execution"
+}

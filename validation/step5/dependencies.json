@@ -1,0 +1,53 @@
+{
+  "exgent_commit": "46e10b88c1ec7167be101cf0d39ee0fd37875950",
+  "tcof_url": "https://github.com/d3scomp/tcof.git",
+  "tcof_commit": "a1ac8c824545768c5f4d87919659b91625b152f1",
+  "downloads": [
+    {
+      "file": "ecj.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/eclipse/jdt/ecj/3.38.0/ecj-3.38.0.jar",
+      "sha256": "97c566b120009c203a2fc8b291f4a9adbc171cf1ccb70f06f6b4e1828c00ce8e"
+    },
+    {
+      "file": "prism.tar.gz",
+      "url": "https://www.prismmodelchecker.org/dl/prism-4.9-linux64-x86.tar.gz",
+      "sha256": "529c525d90c4aa954e9ddd4206e9dbc7f8838f1172e915d2a91b64103071385d"
+    },
+    {
+      "file": "emf/org.eclipse.emf.common.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/eclipse/emf/org.eclipse.emf.common/2.10.0-v20140514-1158/org.eclipse.emf.common-2.10.0-v20140514-1158.jar",
+      "sha256": "b9bea90688bc59504189c175fc049809fdde2105223b5d0288fad40ff8bac062"
+    },
+    {
+      "file": "emf/org.eclipse.emf.ecore.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/eclipse/emf/org.eclipse.emf.ecore/2.10.0-v20140514-1158/org.eclipse.emf.ecore-2.10.0-v20140514-1158.jar",
+      "sha256": "6e69860615d0325b535adff1b1e91c64fbb61046a0a59a52bb02203fc217dbed"
+    },
+    {
+      "file": "emf/org.eclipse.emf.ecore.xmi.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/eclipse/emf/org.eclipse.emf.ecore.xmi/2.10.0-v20140514-1158/org.eclipse.emf.ecore.xmi-2.10.0-v20140514-1158.jar",
+      "sha256": "f26a0c677cb60015969b14cf9b1770005f65d9d0b61f7dee6f7371a355f64759"
+    },
+    {
+      "file": "scala-deps/scala-library-2.12.20.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/scala-lang/scala-library/2.12.20/scala-library-2.12.20.jar",
+      "sha256": "4d8a8f984cce31a329a24f10b0bf336f042cb62aeb435290a1b20243154cfccb"
+    },
+    {
+      "file": "scala-deps/scala-reflect-2.12.20.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/scala-lang/scala-reflect/2.12.20/scala-reflect-2.12.20.jar",
+      "sha256": "5f1914cdc7a70580ea6038d929ebb25736ecf2234f677e2d47f8a4b2bc81e1fb"
+    },
+    {
+      "file": "scala-deps/scala-compiler-2.12.20.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/scala-lang/scala-compiler/2.12.20/scala-compiler-2.12.20.jar",
+      "sha256": "c88676d75c69721b717ea6c441ece04fff262abab9d210a2936abc2be3731fa2"
+    },
+    {
+      "file": "scala-deps/choco-solver-4.0.0-with-dependencies.jar",
+      "url": "https://repo.maven.apache.org/maven2/org/choco-solver/choco-solver/4.0.0/choco-solver-4.0.0-with-dependencies.jar",
+      "sha256": "5d5a646482bb01899522f70765ce983b92313f6323090e03b06baf5bbb50b90b"
+    }
+  ],
+  "note": "TCOF core source uses Scala 2.12.20 on Java 17, instead of upstream Scala 2.12.0. One Utils pretty-printing compatibility substitution; solver/model code unchanged."
+}

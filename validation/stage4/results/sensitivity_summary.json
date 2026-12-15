@@ -1,0 +1,78 @@
+{
+  "grid_configurations": 243,
+  "continuous_configurations": 81,
+  "simulated_paths": 6480000,
+  "paired_property_comparisons": 972,
+  "nonmonotone_SH4_groups": 42,
+  "SH4_groups": 81,
+  "simultaneous_SH4_intervals_excluding_zero": 153,
+  "worst_SH4": {
+    "N": 3,
+    "sigma": 0,
+    "h": 0.5,
+    "cold": 17.5,
+    "comfortable": 20.5,
+    "policy": "switch_first",
+    "runs": 20000,
+    "continuous_clips": 0,
+    "grid_clips": 0,
+    "properties": {
+      "SH1": {
+        "continuous": 0.9711,
+        "grid": 0.9647,
+        "grid_minus_continuous": -0.0064,
+        "difference_sum": -128.0,
+        "difference_sum_squares": 636.0,
+        "se": 0.0012601711794712966,
+        "nominal95": [
+          -0.008869935511763741,
+          -0.003930064488236259
+        ]
+      },
+      "SH2": {
+        "continuous": 38.45075,
+        "grid": 36.727825,
+        "grid_minus_continuous": -1.722925,
+        "difference_sum": -34458.5,
+        "difference_sum_squares": 70765.25,
+        "se": 0.005337698171481645,
+        "nominal95": [
+          -1.733386888416104,
+          -1.712463111583896
+        ]
+      },
+      "SH3": {
+        "continuous": 6.0587,
+        "grid": 5.9273,
+        "grid_minus_continuous": -0.1314,
+        "difference_sum": -2628.0,
+        "difference_sum_squares": 16848.0,
+        "se": 0.006423298602606523,
+        "nominal95": [
+          -0.14398966526110876,
+          -0.1188103347388912
+        ]
+      },
+      "SH4": {
+        "continuous": 0.00305,
+        "grid": 0.6038,
+        "grid_minus_continuous": 0.60075,
+        "difference_sum": 12015.0,
+        "difference_sum_squares": 12137.0,
+        "se": 0.003506862811593714,
+        "nominal95": [
+          0.5938765488892763,
+          0.6076234511107237
+        ],
+        "simultaneous95_bonferroni_normal": [
+          0.5877331004614987,
+          0.6137668995385013
+        ],
+        "grid_only_successes": 12076,
+        "continuous_only_successes": 61
+      }
+    }
+  },
+  "grid_clips": 0,
+  "continuous_clips_unique": 0
+}

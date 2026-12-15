@@ -1,0 +1,71 @@
+Stage 4 results — 2026-11-03
+
+1. Selection semantics
+The separate source variant imposes decreasing rounded utility, retained Heating,
+then increasing unique room ID. It preserves an original optimum under the stated
+positive-additive/single-team assumptions. All 49,664 checks over 10,016 periods
+passed. All 200 continuous paths match the canonical comparator, compared with
+184/200 before the refinement. There are zero selected-identity differences, even
+though 334 tested periods have nonunique optima under the original objective.
+This is a deliberate source refinement. It does not prove the original Choco
+solver implements the same secondary policy.
+
+2. Nondeterministic reference and generated target
+The bounded all-optimal-choice MDP has 6,977 time-indexed states, 3,364 nonterminal
+state-action pairs and 174 nonunique-optimum state occurrences. For N3, h1,
+sigma0 and eight periods, the exact envelopes are:
+ comfort probability       [0.00682059834, 0.03738859125]
+ budget-event probability  [0.95731046539, 0.96714575242]
+ expected power sum        [16.0129567020, 16.0468385184]
+ expected discomfort      [4.94678046875, 4.94678046875]
+PRISM and backward induction agree within 8.89e-16. Different extrema can require
+different schedulers; they are not a jointly attainable vector.
+The independently generated ExGenT control target with the deterministic thermal
+replacement has 14,099 reachable states and 35,225 transitions. Full kernel checks
+have maximum difference 2.78e-17. Fixed-policy values lie in all four envelopes.
+The MDP is a separate semantic reference, not a general automatic ExGenT backend.
+These bounds do not apply to Gaussian/continuous environments with different kernels.
+
+3. Approximation sensitivity
+The frozen follow-up design contains 243 grid configurations and 81 continuous
+comparators, each with 20,000 paths (6.48 million paths total). It varies N2/3/4,
+noise SD0/.4/.8, h1/.5/.25, three threshold pairs and three optimal tie policies.
+Common random innovations support paired grid-minus-continuous differences.
+All 972 property comparisons are retained. Approximate Bonferroni simultaneous95
+intervals cover the 243 SH4 comparisons only. No configuration was dropped or
+resampled because of its outcome. This was not externally preregistered.
+An independent scalar/exhaustive-selection implementation checked all 324
+configurations on 40 fresh-seed paths each: 51,840 outcome comparisons, zero error.
+
+For default thresholds, sigma.4, h.25 and stable policy, SH4 differences were:
+ N2: +.00615, nominal95 [.0006985,.0116015], adjusted95 [-.0041740,.0164740]
+ N3: +.00945, nominal95 [.0043245,.0145755], adjusted95 [-.0002566,.0191566]
+ N4: +.00450, nominal95 [.0014421,.0075579], adjusted95 [-.0012911,.0102911]
+The adjusted intervals all include zero; this is not an equivalence conclusion.
+
+42/81 groups showed at least one increase in absolute estimated SH4 error under
+refinement. This count is descriptive, not a claim of statistically demonstrated
+nonmonotonicity for every group. 153/243 adjusted SH4 intervals exclude zero.
+The largest observed difference is +.60075 at N3/sigma0/h.5, cold17.5/comfy20.5,
+switch-first policy: continuous .00305 versus grid .60380. Nominal95 difference
+[.5938765,.6076235], adjusted95 [.5877331,.6137669]. It is a selected extreme from
+the complete grid, not a typical error estimate. Quantization can change future
+actions and threshold events even when the thermal disturbance is zero.
+No clipping occurred in sampled paths; there is no universal tail guarantee.
+
+4. Independent external subject
+Upstream example.TestScenario at the pinned TCOF commit compiles unchanged and
+passes 36 controlled multi-role/multi-team allocation cases. Inputs use directed
+graphs with known distances, 2-4 fire brigades, 0-2 ambulances, two buildings,
+zero-burnout equilibrium and deterministic high/low message histories. Exhaustive
+allocation enumeration checks optimal utility, feasibility and disjointness.
+This subject has two roles and interacting teams. It is outside the supported
+compilation contract and is NOT counted as a successfully translated third case.
+The generalisability gate therefore remains open.
+
+5. Status
+Completed: policy-controlled execution, bounded tie envelopes, generated kernel
+checks, frozen sensitivity with independent oracle, and external runtime/scope test.
+Still open: a third independent successfully translated application; sound static
+source admission and verified extractor; a general ExGenT MDP backend; continuous
+feedback threshold-property error guarantees.

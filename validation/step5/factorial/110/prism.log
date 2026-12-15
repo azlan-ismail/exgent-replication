@@ -1,0 +1,10 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Tue Nov 03 17:16:00 CST 2026
+Hostname: 538d1989241a
+Memory limits: cudd=1g, java(heap)=1g
+Command line: prism /workspace/scratch/45c683760697/step5_repo/validation/step5/factorial/110/evaluation.sm /workspace/scratch/45c683760697/step5_repo/validation/step5/factorial/110/evaluation.props -mtbdd -epsilon 1e-10 -javamaxmem 1g -cuddmaxmem 1g
+
+Parsing PRISM model file "/workspace/scratch/45c683760697/step5_repo/validation/step5/factorial/110/evaluation.sm"...

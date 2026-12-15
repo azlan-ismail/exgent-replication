@@ -1,0 +1,65 @@
+{
+  "stage": "2",
+  "date": "2026-11-03",
+  "discrete_kernel": {
+    "states_checked": 18972,
+    "transitions": 140499,
+    "phase_counts": {
+      "0": 11545,
+      "1": 5498,
+      "2": 1929
+    },
+    "max_absolute_difference": 3.3306690738754696e-16,
+    "mismatches": [],
+    "mismatch_count": 0
+  },
+  "runtime": {
+    "application_cases": 47,
+    "periods": 141,
+    "assertions": 201,
+    "failures": [],
+    "wire_roundtrips": 758
+  },
+  "heldout_configurations": 5,
+  "heldout_property_comparisons": 20,
+  "inside_nominal_95ci": 18,
+  "observations": [
+    {
+      "N": 2,
+      "properties": [
+        "SH1_all_phases",
+        "SH1_after_resolution",
+        "SH2",
+        "SH3",
+        "SH4_after_environment"
+      ],
+      "values": [
+        0.0,
+        0.0,
+        26.694358645567227,
+        4.632282947755644,
+        0.686253763459996
+      ]
+    },
+    {
+      "N": 3,
+      "properties": [
+        "SH1_all_phases",
+        "SH1_after_resolution",
+        "SH2",
+        "SH3",
+        "SH4_after_environment"
+      ],
+      "values": [
+        0.9988010618932008,
+        0.9201979331443056,
+        39.525813940414274,
+        8.32931804183589,
+        0.1100531789136903
+      ]
+    }
+  ],
+  "baseline_files_unchanged": 38,
+  "heldout_implementation_hashes_unchanged": true,
+  "source_runtime_gate": "partial: controlled ProtectScenario passes; SmartHome source is not executable unchanged; full physical equivalence unproved"
+}

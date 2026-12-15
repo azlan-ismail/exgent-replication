@@ -1,0 +1,6 @@
+{
+  "generated_rows": 186,
+  "max_cdf_difference": 1.1102230246251565e-16,
+  "max_mass_error": 1.1102230246251565e-16,
+  "scope": "Every Gaussian thermal command; not exhaustive global reachability checking"
+}

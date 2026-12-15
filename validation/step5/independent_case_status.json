@@ -1,0 +1,66 @@
+{
+  "status": "EXTERNAL_APPLICATION_ADMISSION_EXECUTED_REJECTED",
+  "date": "2026-11-04",
+  "scope": "bounded repository and whole-source inventory search; not exhaustive",
+  "queries": [
+    "tcoef language:Scala",
+    "tcof language:Scala",
+    "\"trait-based\" ensembles",
+    "tcoel"
+  ],
+  "current_upstream": {
+    "repository": "d3scomp/tcoef",
+    "master_revision": "a1ac8c824545768c5f4d87919659b91625b152f1",
+    "observation": "Same revision as the pinned runtime; Model subclasses are ProtectScenario and TestScenario"
+  },
+  "candidates": [
+    {
+      "source": "d3scomp/tcoef:ProtectScenario",
+      "decision": "development subject; not independent held-out case"
+    },
+    {
+      "source": "d3scomp/tcoef:TestScenario",
+      "decision": "already examined boundary case; multiple roles, predictive membership and interacting ensembles outside the admitted fragment"
+    },
+    {
+      "source": "plasil/tcof:RescueScenario",
+      "decision": "coordination/root block commented out; dependency traits do not constitute an admitted whole executable coordination case"
+    },
+    {
+      "source": "plasil/tcof:TestScenario",
+      "decision": "unsupported multi-role and predictive/statistical constructs"
+    },
+    {
+      "source": "smartarch/afcens",
+      "revision": "44ec32c8b30bb7144edad1f1e90cc01b194459af",
+      "decision": "Rejected whole-application admission: incompatible frontend, nested/global coordination, task effects, actor-based behaviour",
+      "evidence": "independent_afcens/ASSESSMENT.txt",
+      "executed_diagnostic_exit_code": 2
+    }
+  ],
+  "conclusion": "S5-E1 cannot be reported as successful transfer; synthetic examples or investigator-written ports do not silently replace an independently authored supported application",
+  "options_to_resolve": [
+    "obtain an independently authored supported TCOF whole application",
+    "explicitly redesign E1 as an externally sourced application port with adaptation disclosure and narrower claims",
+    "extend supported language features, then choose a fresh evaluation case after development"
+  ],
+  "latest_search_queries": [
+    "TCOEL github application",
+    "smart farming ensembles github",
+    "tcoef",
+    "ensemble org:d3scomp"
+  ],
+  "adapted_case": {
+    "status": "COMPLETE_VALIDATED",
+    "source": "adapted_farm/BoundedFarm.scala",
+    "origin": "investigator-authored, externally inspired by AFCEns",
+    "authorization": "bounded adaptation explicitly selected by user",
+    "unchanged_independent_transfer": false,
+    "whole_source_runtime": "actual complete adapted controller executed on pinned TCOF; environment supplied separately",
+    "variants": 4,
+    "property_comparisons": 16,
+    "reachable_transition_row_comparisons": 6485,
+    "maximum_property_error": 3.3306690738754696e-16,
+    "evidence": "adapted_farm/RESULTS.txt"
+  }
+}

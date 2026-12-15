@@ -1,0 +1,10 @@
+HEAD is now at a1ac8c8 Update README.md
+/workspace/scratch/be3c403dd1c4/exgent-work/validation/tools/tcof/src/main/scala/tcof/Component.scala:5: warning: imported `Model` is permanently hidden by definition of class Model in package tcof
+import org.chocosolver.solver.Model
+                              ^
+/workspace/scratch/be3c403dd1c4/exgent-work/validation/tools/tcof/src/main/scala/tcof/RootEnsemble.scala:4: warning: imported `Model` is permanently hidden by definition of class Model in package tcof
+import org.chocosolver.solver.Model
+                              ^
+warning: 9 feature warnings; re-run with -feature for details
+three warnings found
+Ready. Run python validation/run_stage1.py

@@ -1,0 +1,51 @@
+ExGenT Stage 3 — executable SmartHome and noise-aware abstraction
+3 November 2026
+
+Outcome
+SmartHome is now executable as an isolated, documented repaired variant on pinned TCOF. Original constraints, utilities, state writeback and actuator callbacks execute through the real framework. Trace tests pass against independent semantic oracles. A Gaussian-noise point-grid backend is implemented and model checked. The results also expose a consequential solver-tie policy distinction and residual threshold-event approximation error. Full unrestricted source-to-physical-system preservation is NOT established.
+Source baseline: repository after Stage 2 commit cb99d5f1f4f67fc77ae5473cb2dfc8559108c045. Prior stages and original SmartHomeScenario.scala are unchanged. Framework: TCOF a1ac8c824545768c5f4d87919659b91625b152f1, Scala2.12.20/Java17 compatibility build, same Stage1 Utils pretty-printing adaptation.
+
+1. Executable integration
+The repaired runtime/SmartHomeScenario.scala supplies explicit ports for temperature, motion, occupancy estimation and valve power; exposes two predicates to the ensemble; and uses an optional HeatingRoot containing HeatingBudget, satisfying the framework's root type requirement. This resolves the original 12 compile errors. A successful compile log and source diff are included.
+The ports and scheduling assumptions are documented, not presented as recovered original code. All heaters sense before controller selection; heater constraints are solved after controller assignment. The primary occupancy estimator uses W=1 latest sample; W=3 has separate controlled tests. Optional root semantics allow no active budget when no room is eligible. Sensor/actuator ports are adapters, not hardware validation. Original state constraints, utility calculations, syncFields and power callbacks remain intact.
+
+2. Runtime validation
+400 seeded one-period boundary cases (N=1..4) plus16 multistep occupancy-history periods were exercised. Two closed-loop cohorts each execute200 runs x24 periods: primary continuous Gaussian environment N=3 and follow-up point-grid Gaussian environment N=2. The latter was added after successful target construction and is not described as preregistered.
+Total:10,016 executed periods;49,664 oracle checks;zero failures. Checks cover sensed occupancy, exhaustive feasible optimal selection, exclusive state resolution/writeback, power and environmental updates. Independently computed temperatures agree to1e-10 on the checked update relation. Full inputs, Gaussian innovations, uniform occupancy draws and traces are saved.
+The original unmodified scenario still fails to compile; this result belongs to the documented repaired variant. It does not retroactively turn the original extraction example into an executable baseline.
+
+3. Solver policy is a real assumption
+Across all controlled/closed-loop traces,338 selections admitted multiple optimal subsets. Actual member identities differed from the canonical current-member-then-ID policy in20 observed decisions; each actual choice remained feasible and utility optimal.
+For the200 primary continuous runs,184 full trajectories matched an independent canonical-policy implementation under identical external innovations. Sixteen first diverged at an equally optimal selection. The runtime-minus-canonical comfort-success difference was0.025 (paired normal95% interval[0.00331,0.04669]). This is a small-cohort estimate under one framework/toolchain, not a universal effect size. It is sufficient to reject silently equating the two policies.
+Primary runtime estimates (200 runs): SH1=0.970, SH2=39.305 heater-periods, SH3=8.280 occupied/cold room-periods, SH4=0.235. The paired canonical run gives SH4=0.210. These are not precision-matched to the separate20,000-run approximation study. Do not compare differently seeded/cohort-sized point estimates as if they were paired.
+A source-to-target theorem must require matching policies, unique optimum, or explicitly model nondeterministic optimal choices. For N<=2 with strictly positive eligible utilities, all eligible rooms are selected, so the selected set is unique.
+
+4. Gaussian-noise backend
+The earlier thermal abstraction used random rounding and omitted Gaussian noise. Stage3 integrates a normal CDF over nearest-point cells on[6,36] degrees, including clipped tails. Grid points are separated by h; transitions retain sigma. For sigma=0 the update is deterministic rounded/clipped drift. Point-temperature predicates replace the prior interval-upper-bound cold predicate.
+The independent row checks cover1,917 combinations of temperature/action/grid/noise, with maximum mass error2.22e-16 and no negative probabilities. All186 generated Gaussian PRISM commands were checked independently using an erf-based CDF expression; maximum probability difference1.11e-16 and mass error1.11e-16.
+The actual PRISM target (N=2,h=1,sigma=0.4) has32,997 states and4,133,997 transitions. Explicit model checking completed in12.84 seconds within the180-second budget. Values:
+ SH1 active over-budget by24:       0
+ SH2 energy by24:                  25.5841706944
+ SH3 discomfort by24:               3.6409616280
+ SH4 all comfortable by8:           0.7271599759
+Independent20,000-run grid simulation estimates:0,25.581025,3.639950,0.727750, respectively; all agree within the corresponding nominal95% Monte Carlo intervals (SH1 is identically0).
+The executable two-room grid cohort supports the generated target: all9,600 observed local thermal transitions have positive probability in its generated commands. Runtime estimates from200 runs are0,25.5825,3.635,0.705; sampling uncertainty is wider than in the20,000-run simulation. Positive-support checks alone do not establish correct probabilities; the independent CDF checks and declared environment law provide that additional evidence.
+The experimental backend reuses the ExGenT control model but replaces thermal commands and a predicate. Its source is fully supplied. It is not a general automatic translation from arbitrary Scala. Pre-replacement XMI/trace reports are preserved as control-baseline provenance and are not claimed to validate the new backend.
+
+5. Frozen approximation study
+Before evaluation, thermal implementation hash, grid/noise/population configurations, seed20261107 and20,000 runs were recorded. N={2,3}, sigma={0,0.4,0.8}, h={1,0.5,0.25}:18 grid configurations with paired continuous comparators under common innovations and the same declared canonical selection policy. Bounds are[6,36]; no clipping was observed in these samples, which does not prove tails irrelevant universally. The bounds differ from Stage2's coarse grid, so cross-stage values are not single-factor ablations.
+For sigma=0.4, SH4 estimates are:
+ rooms   continuous    h=1       h=0.5     h=0.25
+ 2       0.68300       0.72775   0.69480   0.68635
+ 3       0.18055       0.18635   0.19040   0.19080
+For two rooms, refinement reduces the observed comfort error. For three rooms, it does not: the h=0.25 difference is+0.01025 with paired95% interval[0.00509,0.01541]. Energy/discomfort errors generally shrink in these sigma0.4 comparisons, but agreement of one metric cannot validate another. At sigma0 the three-room event also remains sensitive to quantization and policy/threshold boundaries. Report all configurations, not only the most favourable one.
+Full72 property comparisons and paired confidence intervals are in thermal_comparison.json. The figure comfort_error.png/.pdf visualizes SH4 differences. Intervals are nominal, not simultaneous bounds; no equivalence margin was invented after seeing the results. Finite grids do not prove convergence or a uniform probability-error bound.
+
+6. Formal contribution developed in this stage
+formal_contract.txt defines the executable schedule, interface assumptions, selection relation, discrete Gaussian kernel and observations. It gives a conditional finite-state preservation proposition by matching assignment, exclusive resolution/writeback, environmental kernel and reward phases, then inducting over periods.
+A same-action coupling yields e_(t+1)<=0.92e_t+h/2, so e_t<=6.25h for equal initial temperature. This is a conditional temperature bound, NOT a threshold-property bound for arbitrary feedback policies. Different actions add2.5|a-aHat|; threshold and integer-priority boundaries can change actions. A general continuous-preservation theorem cannot be inferred from this bound or the empirical tests.
+The mathematical argument is not machine checked and does not prove parser/extractor correctness. Explicit implementation checks, finite-state evidence, mathematical conditions and empirical approximation error are kept separate.
+
+7. Status
+Completed: executable repaired SmartHome; original callback/solver execution; controlled and closed-loop trace validation; policy-divergence diagnosis; implemented Gaussian backend; exact PRISM target evaluation; fixed approximation sensitivity study; explicit conditional semantics and proof obligations.
+Still open: a policy-preserving or policy-bounding transformation for all optimal ties; threshold-aware abstraction-error guarantees; static source-fragment admission and verified parser/translation implementation; independently sourced applications and broader evaluation. Repaired SmartHome remains a case authored for this study.

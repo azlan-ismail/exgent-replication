@@ -1,0 +1,37 @@
+Stage 3 semantic contract and conditional guarantees
+
+Executable source variant
+The original study-authored SmartHome remains untouched. The repaired variant adds explicit SmartHomePorts, exposes occupied/comfortable to sibling ensemble code, and wraps the optional HeatingBudget instance in HeatingRoot. Original state constraints, utilities, syncFields and power callbacks are retained. Optional-root semantics are an explicit integration decision because the original root(Ensemble) did not compile. No assertion is made that this is the only intended repair.
+
+External interfaces and schedule
+Temperature sensor reads the external environment. Motion sensor supplies a Boolean. OccupancyLog estimates the fraction true over the latest W samples; W=1 is the primary contract and W=3 a controlled sensitivity. Startup divides by available samples, not by W. These choices instantiate previously missing interfaces and are assumptions, not recovered original implementations.
+At period t: model.step(t); initialize/sense every heater; initialize/solve/commit controller (which initiates the actual root solver); solve/commit every heater; charge post-resolution power and pre-environment occupied/cold rewards; update temperature and occupancy; observe comfort. Delayed posting of component constraints permits controller assignments between heater init and solve. The model does not introduce message queues for this shared-memory SmartHome integration.
+The closed-loop physical environment is external: T'=T-0.08(T-5)+2.5*power+epsilon, epsilon~N(0,sigma^2). Occupancy departs with 0.08 and arrives with 0.25. All rooms start at16, occupied, Standby. These dynamics come from the study's specification/reference simulation, not from previously executable sensor hardware.
+
+Selection relation
+A feasible selection is empty (optional ensemble) or an eligible subset of size1..2. Eligibility is occupied and T<21. Utility is sum round(100-4T). On the eligible domain utility is strictly positive. Every runtime selection is checked against the set of globally optimal feasible subsets. The backend chooses a particular optimum: larger rounded coldness first, current Heating first, then lower room ID. TCOF does not guarantee this secondary policy. Thus exact member-identity preservation is CONDITIONAL on matching policies, or on uniqueness of the optimum. An arbitrary stable target policy cannot stand for all runtime tie choices.
+The 16/200 continuous paths that first diverge at equal-objective choices demonstrate why this premise matters. Parameter homogeneity alone does not make individual traces or finite-horizon property estimates invariant under policy. For N<=2 with positive eligible utilities, the selected set is unique (all eligible heaters), eliminating this source of ambiguity.
+
+Discrete Gaussian kernel
+The experimental grid has points x_j=6+j*h through36, with h in {1,.5,.25}. Q_h rounds a clipped temperature to the nearest point; half-grid ties round upward. The conditional drift mean is mu(x,a)=0.92*x+0.4+2.5*a. For sigma>0,
+ P(q'=j | q,a) = Phi((b_j-mu(x_q,a))/sigma)-Phi((a_j-mu(x_q,a))/sigma),
+where a_j/b_j are adjacent cell midpoints, the first lower bound is -infinity and last upper bound is +infinity. Tails therefore implement clipping. For sigma=0, one deterministic rounded/clipped successor is used. Room noise and occupancy uniforms are independent; the global environment kernel is the product of local kernels.
+Every kernel row is nonnegative and sums to1. In exact arithmetic this follows because the cells partition the real line; implemented row checks and independently recomputed CDF command checks test numerical realization. Negative probabilities or missing rows fail validation. Tiny floating-point tails may underflow; no intentional tail truncation is used.
+The backend's point predicates are T<18 and T>=21. The old interval-upper-bound cold predicate is explicitly replaced. The backend reuses the tested ExGenT control target, then replaces thermal commands and the cold predicate. The original generated XMI/trace report describes the pre-replacement control baseline, not a new fully validated Gaussian metamodel transformation.
+
+Conditional finite-state preservation proposition
+Fix N, h, bounds, all environmental probabilities, W=1, and a selection policy matching the target. Suppose the executable environment uses exactly Q_h after each thermal update. Relate source boundary states (grid temperatures, occupancy, mirrors) to target phase0 states with equal fields.
+1. Both select the same optimal subset and retain effects on deselected heaters; phase0->1 corresponds to assignment.
+2. Exclusive StateOr, the original constraints and utilities uniquely select Eco when unoccupied/cold, otherwise Heating when assigned and not comfortable, otherwise Standby. syncFields and valve power agree with phase1->2.
+3. Gaussian cell integration and independent occupancy flips give the same distribution of phase0 successors as source environment update; clipping is included in extreme cells.
+4. Thus, by induction on periods, equal initial distributions yield equal boundary-path distributions under these premises. Activity events are sampled at phase2, comfort at phase0 after environment, and reward charged at phase2 exactly once per period. Horizon H corresponds to3H target steps.
+This is a mathematical argument for the declared restricted kernel, not a machine-checked proof of the Java extractor/transformer, nor a theorem for arbitrary Scala or unquantized continuous environments. Runtime tests, generated-command checks and PRISM values provide separate implementation evidence. For the two-room Gaussian target the selection-uniqueness premise holds; for larger populations a policy premise is essential.
+
+Continuous approximation bound and its limits
+Couple a continuous bounded process and a point-grid process with identical Gaussian innovations, the SAME action sequence, and identical initial temperature16. Projection to [6,36] is1-Lipschitz; quantization error is at most h/2. Therefore e_(t+1)<=0.92*e_t+h/2, giving
+ e_t <= (h/2)*(1-0.92^t)/(1-0.92) <=6.25h.
+This bound is conditional on equal actions. With different powers, add2.5*|a_t-aHat_t| at each step. It does not prove property-probability convergence of feedback-controlled runs: threshold predicates, integer-rounded priorities and ties can change actions. A margin condition keeping trajectories away from predicate/priority boundaries would be needed to propagate identical decisions. Nonzero Gaussian noise means such margins cannot be assumed universally.
+No global probability-error bound is established here. Empirical paired differences are estimates under the fixed evaluation distribution and finite horizon, not universal abstraction guarantees. Zero observed clipping in evaluation is not a bound on tail probability.
+
+Still required for broader claims
+Static admission/parser correctness for an explicit source fragment; a verified implementation of the semantic translation; either controlled tie policy or nondeterministic policy bounds; physical-abstraction error guarantees appropriate for threshold observations; and independently sourced applications. Repaired SmartHome remains authored for this study and does not become an independent external case by compiling it.

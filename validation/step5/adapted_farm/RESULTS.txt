@@ -1,0 +1,130 @@
+Bounded smart-farming adaptation — completed evaluation
+4 November 2026 (Asia/Kuala_Lumpur)
+
+Result and scope
+The user-authorized bounded adaptation has been implemented and validated.
+All four configurations passed exhaustive reachable-state transition comparison
+and all 16 bounded reachability probability comparisons. The compiler source
+was unchanged. This supports conditional numerical agreement for the declared
+adapted model. It does not establish unchanged translation of AFCEns, independent
+authorship of the adapted case, empirical prediction accuracy, or general Scala
+soundness. Original S5-E1 independent whole-application success remains unmet;
+the explicitly revised adapted cross-domain experiment is complete.
+
+Executed source reference
+The complete newly authored BoundedFarm controller was compiled against pinned
+TCOF a1ac8c824545768c5f4d87919659b91625b152f1. Its actual classes produced all
+729 combinations of two-drone modes, locations and battery values. Every case
+checked selected-member actuation and retention of non-selected modes. Nine
+local mode/battery cases executed state resolution and writeback. The reference
+chain uses these source-runtime tables; it does not reimplement the selection
+or state-resolution algorithm. A Python implementation separately supplies the
+declared finite environment and constructs its own reachable chain.
+
+Numerical agreement
+Variant              States   Transitions   Maximum row-entry error
+Nominal               2,244       5,917      1.1102230246251565e-16
+Delivery disabled        12          15      0
+Perfect delivery      1,985       5,404      1.1102230246251565e-16
+Slow charging         2,244       5,917      5.551115123125783e-17
+
+6,485 state rows were compared across the four configurations; repeated states
+across configurations are counted separately. Each independently enumerated
+state set matched the corresponding PRISM export exactly. No row exceeded the
+predeclared 1e-12 transition-entry tolerance. Maximum row total variation was
+9.8879238130678e-17. Maximum reference row-normalization error was
+2.220446049250313e-16. All 16 properties agreed within 3.3306690738754696e-16,
+below the declared 1e-10 probability tolerance. These are floating-point finite
+enumerations, not a proof over all parameter settings or a Monte Carlo study.
+
+Property probabilities
+Variant              Crop loss   Birds cleared   Charging     Two active modes
+                     by 20       by 10           by 20        any phase by 20
+Nominal              .224854304   .780537195       .989969822   .867633153
+Delivery disabled    .908739568   .000000000       .000000000   .000000000
+Perfect delivery     .191340895   .803935603       .991473530   .991473530
+Slow charging        .254697331   .780424164       .989969822   .814590099
+
+Nominal delivery probability=.75, charging increment probability=.6.
+Perfect delivery sets delivery to 1; disabled delivery sets it to 0; slow
+charging sets charging to .3. Other inputs are identical. Exact CSV values are
+in evaluation_v2/results.csv. The damage threshold and time periods are declared
+abstraction units; these percentages are not calibrated farm-risk estimates.
+
+Interpretation
+Relative to nominal, perfect delivery lowers the model's crop-loss probability
+by 3.35134 percentage points; slower charging raises it by 2.98430 points. These
+are scenario sensitivities, not causal empirical findings or compiler-superiority
+claims. The unchanged first-charging probability under slow charging is expected:
+the charging rate cannot affect the first entry into charging mode.
+
+Independent analytic negative control
+With delivery disabled, both drones remain idle, birds never clear, and charging
+never starts. Reaching damage 3 by period 20 has probability
+P(Binomial(20,0.25)>=3)=0.9087395675351218. The analytic value, independent
+reference chain, and PRISM result agree exactly at the stored precision.
+
+Important coordination finding
+The selected role contains at most one drone in every one of the 729 source
+controller cases. However, assignment writes persist for non-selected drones.
+Therefore the selected-role cardinality does not impose a global limit of one
+active Patrol mode or one physically guarding drone.
+
+The predeclared fourth property observes any intermediate phase, so its nominal
+86.7633% result includes transient overlaps before state resolution. It must not
+be presented as 86.7633% probability of two physically guarding drones. Separate,
+explicitly post-hoc diagnostics on the unchanged nominal model found:
+  - Two Patrol modes at a period boundary by 20 periods: 0.02115239506655102.
+  - Two drones physically guarding at the field by 20:   0.02055313711269529.
+Both diagnostics agree with independent matrix calculations within 1.1e-17.
+This finding narrows the coordination claim; imposing a hard one-active-drone
+policy would require explicit assignment withdrawal or another policy change.
+
+Resources and execution record
+PRISM elapsed times (including launcher overhead) were 1.32–2.05 seconds in
+single executions. Maximum child resident-set measurements were 108100–114420
+KiB. This is Linux child-process RSS, not simultaneous aggregate process-tree
+memory. These figures are descriptive costs, not a repeated performance
+benchmark. Each exact-model run had a 120-second wall limit, 1 GiB Java heap and
+1 GiB CUDD allocation limit. No scientific run timed out or failed a comparison.
+
+Two harness failures were retained: GNU time was unavailable before PRISM began;
+then a NumPy integer could not be serialized after nominal PRISM completed. A
+portable resource wrapper and scalar conversion fixed these issues. Completed
+PRISM results were reused; model, compiler, reference dynamics, variants,
+horizons and tolerances were unchanged. protocol.json, protocol_v2.json and
+protocol_v3.json record the chronology. The nominal result had been observed
+before the serialization-only resume change; this is disclosed, not labelled
+as a new blind evaluation.
+
+PRISM warnings are preserved: unused progress branches for one-step return trips
+and zero-probability/no-op delivery branches at probabilities 0 or 1. Complete
+row comparison and normalization checks passed despite those warnings.
+
+What this contributes to Step 5
+The adapted case exercises a second domain with recurring environmental events,
+accumulating damage, finite energy and recharge. The strongest evidence is full
+reachable-kernel agreement plus exact bounded-property agreement, supported by
+actual adapted-source execution and an analytic negative control. Scope remains
+two drones, one field and one role; concurrent fields, formations, charging
+contention, physical flight-energy accounting and the original actor simulator
+are excluded. Inputs are investigator-defined. An external review and a truly
+independent supported application would strengthen external validity further.
+
+Artifacts and reproduction
+CONTRACT.txt: explicit abstraction, adaptation mapping and assumptions.
+BoundedFarm.scala / FarmRuntime.scala: adapted controller and actual-source driver.
+farm.json: complete finite environment and requirements.
+build_runtime.py: pinned-core compilation and controller tables.
+reference.py: independent environment and reachable-chain construction.
+protocol_v3.json: final execution harness chronology and input hashes.
+evaluation_v2/: four generated models, source coverage, traces, target state and
+transition exports, exact comparisons, costs, and analytic negative control.
+posthoc_diagnostics/: separately labelled observation clarification.
+
+For a fresh reproduction, make a separate copy of the package, bootstrap the
+existing compiler and PRISM, run build_runtime.py, and run resume_evaluation.py
+with evaluation_v2 absent in that copy. Keep original outputs. Use
+analyse_results.py for the analytic control and supplementary diagnostics.
+The earlier run_evaluation.py and run_evaluation_v2.py are the harnesses of the
+attempts that did not complete; use resume_evaluation.py for the completed version.

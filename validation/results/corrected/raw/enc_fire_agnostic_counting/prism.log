@@ -1,0 +1,184 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 18:27:07 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=5g
+Command line: prism -javamaxmem 5g /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/enc_fire_agnostic_counting/model.sm /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/enc_fire_agnostic_counting/model.props
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/enc_fire_agnostic_counting/model.sm"...
+
+Type:        CTMC
+Modules:     Environment FireBrigade_counts
+Variables:   fire n_FireBrigade_0 n_FireBrigade_1 n_FireBrigade_2 n_FireBrigade_3 n_FireBrigade_4 n_FireBrigade_5 n_FireBrigade_6 n_FireBrigade_7 n_FireBrigade_8 n_FireBrigade_9 n_FireBrigade_10 n_FireBrigade_11 n_FireBrigade_12 n_FireBrigade_13 n_FireBrigade_14 n_FireBrigade_15 n_FireBrigade_16 n_FireBrigade_17 n_FireBrigade_18 n_FireBrigade_19 n_FireBrigade_20 n_FireBrigade_21 n_FireBrigade_22 n_FireBrigade_23 n_FireBrigade_24 n_FireBrigade_25 n_FireBrigade_26 n_FireBrigade_27
+Labels:      "fire_out" "burned_down" "done" "team_formed" "overstaffed"
+Rewards:     "time"
+
+Parsing properties file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/corrected/raw/enc_fire_agnostic_counting/model.props"...
+
+5 properties:
+(1) P=? [ F<=30 "fire_out" ]
+(2) P=? [ F "burned_down" ]
+(3) R{"time"}=? [ F "done" ]
+(4) P=? [ F<=2 "team_formed" ]
+(5) P=? [ F "overstaffed" ]
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=30 "fire_out" ]
+
+Building model (engine:symbolic)...
+
+Computing reachable states...
+
+Reachability (BFS): 90 iterations in 0.09 seconds (average 0.001000, setup 0.00)
+
+Time for model construction: 0.13 seconds.
+
+Warning: Deadlocks detected and fixed in 6096 states
+
+Type:        CTMC
+States:      46626 (1 initial)
+Transitions: 179196
+
+Rate matrix: 3987 nodes (8 terminal), 179196 minterms, vars: 60r/60c
+
+Computing probabilities...
+Engine: Hybrid
+
+Number of non-absorbing states: 44590 of 46626 (95.6%)
+
+Building hybrid MTBDD matrix... [levels=60, nodes=4359] [204.3 KB]
+Adding explicit sparse matrices... [levels=60, num=1, compact] [737.6 KB]
+Creating vector for diagonals... [dist=12, compact] [91.2 KB]
+Allocating iteration vectors... [3 x 364.3 KB]
+TOTAL: [2.1 MB]
+
+Uniformisation: q.t = 13.260000 x 30.000000 = 397.800000
+Fox-Glynn: left = 0, right = 508
+
+Starting iterations...
+
+Iterative method: 508 iterations in 0.35 seconds (average 0.000571, setup 0.06)
+
+Value in the initial state: 0.38258116779526924
+
+Time for model checking: 0.356 seconds.
+
+Result: 0.38258116779526924
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F "burned_down" ]
+
+Diagonals vector: 1334 nodes (12 terminal), 46626 minterms
+Embedded Markov chain: 10790 nodes (30 terminal), 179196 minterms
+
+Prob0: 11 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+Prob1: 38 iterations in 0.03 seconds (average 0.000789, setup 0.00)
+
+yes = 4060, no = 2036, maybe = 40530
+
+Computing remaining probabilities...
+Engine: Hybrid
+
+Building hybrid MTBDD matrix... [levels=60, nodes=10707] [501.9 KB]
+Adding explicit sparse matrices... [levels=60, num=1, compact] [721.9 KB]
+Creating vector for diagonals... [dist=1, compact] [91.1 KB]
+Creating vector for RHS... [dist=2, compact] [91.1 KB]
+Allocating iteration vectors... [2 x 364.3 KB]
+TOTAL: [2.1 MB]
+
+Starting iterations...
+
+Jacobi: 573 iterations in 0.49 seconds (average 0.000716, setup 0.08)
+
+Value in the initial state: 0.6114446335883302
+
+Time for model checking: 0.545 seconds.
+
+Result: 0.6114446335883302 (+/- 6.0131596718316705E-6 estimated; rel err 9.834348592680877E-6)
+
+---------------------------------------------------------------------
+
+Model checking: R{"time"}=? [ F "done" ]
+
+Diagonals vector: 1334 nodes (12 terminal), 46626 minterms
+Embedded Markov chain: 10790 nodes (30 terminal), 179196 minterms
+
+Prob0: 11 iterations in 0.01 seconds (average 0.000909, setup 0.00)
+
+Prob1: 1 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+goal = 6096, inf = 0, maybe = 40530
+
+Computing remaining rewards...
+Engine: Hybrid
+
+Building hybrid MTBDD matrix... [levels=60, nodes=10707] [501.9 KB]
+Adding explicit sparse matrices... [levels=60, num=1, compact] [721.9 KB]
+Creating vector for diagonals... [dist=1, compact] [91.1 KB]
+Creating vector for RHS... [dist=11, compact] [91.2 KB]
+Allocating iteration vectors... [2 x 364.3 KB]
+TOTAL: [2.1 MB]
+
+Starting iterations...
+
+Jacobi: 524 iterations in 0.36 seconds (average 0.000496, setup 0.10)
+
+Value in the initial state: 11.98282329458604
+
+Time for model checking: 0.364 seconds.
+
+Result: 11.98282329458604 (+/- 1.1954618819103598E-4 estimated; rel err 9.976462579152623E-6)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=2 "team_formed" ]
+
+Computing probabilities...
+Engine: Hybrid
+
+Number of non-absorbing states: 20556 of 46626 (44.1%)
+
+Building hybrid MTBDD matrix... [levels=60, nodes=4216] [197.6 KB]
+Adding explicit sparse matrices... [levels=60, num=1, compact] [340.5 KB]
+Creating vector for diagonals... [dist=12, compact] [91.2 KB]
+Allocating iteration vectors... [3 x 364.3 KB]
+TOTAL: [1.7 MB]
+
+Uniformisation: q.t = 13.260000 x 2.000000 = 26.520000
+Fox-Glynn: left = 0, right = 58
+
+Starting iterations...
+
+Iterative method: 58 iterations in 0.06 seconds (average 0.000345, setup 0.04)
+
+Value in the initial state: 0.9988364408699161
+
+Time for model checking: 0.073 seconds.
+
+Result: 0.9988364408699161
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F "overstaffed" ]
+
+Diagonals vector: 1334 nodes (12 terminal), 46626 minterms
+Embedded Markov chain: 10790 nodes (30 terminal), 179196 minterms
+
+yes = 0, no = 46626, maybe = 0
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.003 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Note: There was 1 warning during computation.
+
+Picked up JAVA_TOOL_OPTIONS: 

@@ -1,0 +1,5 @@
+  encodings fire/aware: diff=1.90e-11
+  encodings fire/agnostic: diff=1.78e-15
+  encodings home/aware: diff=2.68e-12
+  encodings home/agnostic: diff=3.55e-15
+  wrote encodings.csv (4 rows)

@@ -1,0 +1,6 @@
+{
+  "status": "launcher_missing_before_PRISM_execution",
+  "missing": "/usr/bin/time",
+  "model_or_compiler_changed": false,
+  "reference_result_retained": true
+}

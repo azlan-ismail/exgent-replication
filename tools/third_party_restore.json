@@ -1,0 +1,159 @@
+{
+  "note": "Files recreated from the pinned upstream revisions by tools/fetch_third_party.py. The only change to TCOF code is the Java 17 string fix in Utils.scala (one call). The other changes are line endings and a final newline.",
+  "sources": {
+    "tcof": {
+      "url": "https://github.com/d3scomp/tcof.git",
+      "commit": "a1ac8c824545768c5f4d87919659b91625b152f1",
+      "export_name": "tcoef",
+      "clone_dir": "tcof",
+      "check_files": {
+        "src/main/scala/tcof/CommonImplicits.scala": "149278e17ea410ce6b4193f434fa8f7bfafa0413d738dfa7eea031d2d59c6ece",
+        "src/main/scala/tcof/Component.scala": "4d52df0da7da8f213236bf56c3598d78b62b6533b8efd894608ca6accdc617f2",
+        "src/main/scala/tcof/Config.scala": "c35a10064af42384d480129382de03a0215137de1c5e86f8be69d233ef565e8b",
+        "src/main/scala/tcof/Ensemble.scala": "1056036e796ec0423bd9713f402d45713440b74c26de7a1f70c2b63525b72124",
+        "src/main/scala/tcof/EnsembleGroup.scala": "3a2d743a2a7953f99f89e10fadd4ef711413682bd453ffb612ccc0c5f29940f4",
+        "src/main/scala/tcof/EnsembleGroupMembers.scala": "a18ac769558b3dc92a6abff195d992c50931cbe2e8283a845d56bfd90b5951e3",
+        "src/main/scala/tcof/InitStages.scala": "7b7d44b85429c06a33eda63b0c5ac5da5e92c589c837bd2f30295e8d8632318e",
+        "src/main/scala/tcof/Initializable.scala": "fdefd85713bb466d5b5ee23a9b832df9dd5ff2e8e0afb4053cfff1beab532a94",
+        "src/main/scala/tcof/Integer.scala": "a0e42747975971a506a534a69274e3e7ef5f4773cdf03728bc5cb07e804e6835",
+        "src/main/scala/tcof/LinkedMember.scala": "6c70603f65442b730b3c26a54d9c25d2fe167da2438a2fe96592b3e0c2624296",
+        "src/main/scala/tcof/Logical.scala": "e9fd683b08007e16f72fc208ee7d27494182a46d431c353fe9192aa9d29ec4ec",
+        "src/main/scala/tcof/LogicalBoolVar.scala": "4a7022a94c53768943a0c2a4ba37dbd4e2d635c758390128a2d33513d73a15ce",
+        "src/main/scala/tcof/LogicalBoolean.scala": "bfd99b8ecc1fba20ab3238474cf08755809f522046026a08203cf1a98d62302d",
+        "src/main/scala/tcof/LogicalLogOp.scala": "48c2d8c063d618bb415ced686fbea80d11d1ce682a626eb8565a37cdc68906ec",
+        "src/main/scala/tcof/LogicalWithILogic.scala": "8ff04daed3dfc40a626ab7df5cfbf7cab509827b6d19ab9fd9dfac62825c954d",
+        "src/main/scala/tcof/Members.scala": "55bf2b6221f07be2a892d22c942f8816d822573075f3bf9b8c40e74745d14f14",
+        "src/main/scala/tcof/Model.scala": "269149e12500bcd2c39c5d9edf84d2c0edf2bf4e3dab2fad076daa8decd42ea3",
+        "src/main/scala/tcof/Role.scala": "182aaa26d55e511481375e699302aadae90dcc2aed81b14e355ba8d89903f0a6",
+        "src/main/scala/tcof/RoleMembers.scala": "a89bdbfe96d627e5fce618ba74196ebc506c2cf87db12066387a079d92478652",
+        "src/main/scala/tcof/RoleMembersCond.scala": "6fd87d1fd47c3a8b66e67353faab922019449a8ed4e6fe8a7e65ca7597b167d6",
+        "src/main/scala/tcof/RoleMembersEquiv.scala": "b9fe81e50fbf4dc2abfd5306b1e853b8c130c6591ba301f46d5ba366d92db36e",
+        "src/main/scala/tcof/RoleMembersStatic.scala": "2d2e16770ba96a7ef8f7f1bc75c1fe98df603f1140feb8d67c5e6ad1feaf2d41",
+        "src/main/scala/tcof/RootEnsemble.scala": "9f7d9eb6ff77cb34a2ef97a0bc334f01178ccd805623f71f9600b33412a30651",
+        "src/main/scala/tcof/RootEnsembleAnchor.scala": "8223faa6bc13e205c0a91fbf27f9bb5d37f174150c4d4d8462b6d92bc3af068b",
+        "src/main/scala/tcof/SolverModel.scala": "2324d92fd47c41050382e6cb726e191c5a44ead0a02ac23c54f81b1cb48544e7",
+        "src/main/scala/tcof/State.scala": "5e9b18eafd49d34b182bebf136df8a921e3065a37c205e63eb2646f7a09dd5e0",
+        "src/main/scala/tcof/StateSet.scala": "223b02d8c0443274a7a82047b6d741ffcf55b7d2a24db8d3e26be646a8084392",
+        "src/main/scala/tcof/StateSetAnd.scala": "3b483385c27770bdaa2b3cfdb2171ea3d8a08cfbb0b91ae8f87eb6d23d4c46ab",
+        "src/main/scala/tcof/StateSetEquiv.scala": "7aaabc88fea05910029f5bb9acd63cdc3595c712799c27c72b6a3d69362a0d62",
+        "src/main/scala/tcof/StateSetMembers.scala": "698c8dbabd21c3d80dab34eacef0161adf241565f8b07ab580b091ce7af7a3b9",
+        "src/main/scala/tcof/StateSetMembersEquiv.scala": "a9054aabdf7a0a9c2ca4da1b379ae64a3a11976c41879ab596193d31f035cfff",
+        "src/main/scala/tcof/StateSetOr.scala": "7dadfd29aa3816d882bc71ac786123ab3c580da9f0fcce6b88adb155ec034114",
+        "src/main/scala/tcof/Utils.scala": "48ad7d821daeb21ca0105dae3c29ed7c36556a6664fbe866e38d77242217e4bc",
+        "src/main/scala/tcof/WithActions.scala": "b9b32c65595e6e32cd8427943360a1bfc3934547fa8ff112adbabdf8ab08a4a6",
+        "src/main/scala/tcof/WithActionsInComponent.scala": "37964ce6a129e621154ee893afeda934734c64658786346e7414cf262169bd19",
+        "src/main/scala/tcof/WithActionsInEnsemble.scala": "f6fcdf6cd1339ffc6a4a3643a2be528bf7fb36abb965906588978d9b14c76dcf",
+        "src/main/scala/tcof/WithConfig.scala": "7c8d4fa4b84ec0da0b773f849592b0a215597762e9f7fdd0203acb26f52cf9e5",
+        "src/main/scala/tcof/WithEnsembleGroups.scala": "942b6ac3ea2025aa874f06787a9d72d9d1e8106a1e7c08aa97b0424efeedbffb",
+        "src/main/scala/tcof/WithID.scala": "1c79ed798b1299645e71fb0d504e9c1f5d460c3ff648b77428be87ff982b915a",
+        "src/main/scala/tcof/WithMembers.scala": "d76ec3d9f919872427b0c999dc045c4f210eb03c9c21807e31e195218dacac49",
+        "src/main/scala/tcof/WithName.scala": "2af48cae531125c47707de65616f303454dc20461ea73537b6af17cd8f63cc94",
+        "src/main/scala/tcof/WithRoles.scala": "cc9bc345ca5b3977841afad202d44cfe29b8105434df5541d5d0b25aad9ad98f",
+        "src/main/scala/tcof/WithStateSets.scala": "2d1d4cc37a465c79ffb954d23d9cba099756527b6617e0af67db1f67c2da7687",
+        "src/main/scala/tcof/WithUtility.scala": "2a4514f23dc96c87d63074c15e50589d8be0594c073076fa7ac6ddcd64b8cfc9"
+      }
+    },
+    "afcens": {
+      "url": "https://github.com/smartarch/afcens.git",
+      "commit": "44ec32c8b30bb7144edad1f1e90cc01b194459af",
+      "export_name": "afcens",
+      "clone_dir": "afcens",
+      "check_files": {
+        "simulator/src/main/scala/afcens/afccase/Scenario.scala": "1a57b9c949012445a31758704f59b60d8cb097facca1978cd82db96a64978f38"
+      }
+    }
+  },
+  "files": {
+    "scenarios/ProtectScenario.scala": {
+      "source": "tcof",
+      "upstream_path": "src/main/scala/rcrs/scenario/ProtectScenario.scala",
+      "changes": [
+        {
+          "op": "crlf"
+        }
+      ],
+      "sha256": "88d66546c563634de7b831756fa22d977c82034f5f58e6aa188dd52e655f6267"
+    },
+    "validation/corrected/scenarios/ProtectScenario.scala": {
+      "source": "tcof",
+      "upstream_path": "src/main/scala/rcrs/scenario/ProtectScenario.scala",
+      "changes": [
+        {
+          "op": "append",
+          "text": "\n"
+        }
+      ],
+      "sha256": "944db8ea7a58613deabf31a39fbbcc944c18cef8a89f8e93776ab720b37fdea7"
+    },
+    "scenarios/Test.scala": {
+      "source": "tcof",
+      "upstream_path": "src/main/scala/rcrs/comm/Test.scala",
+      "changes": [
+        {
+          "op": "crlf"
+        }
+      ],
+      "sha256": "3b9b70fd182ee9564632d1bef78113212361611f89f2bba05d5775fb67edb32c"
+    },
+    "validation/corrected/scenarios/Test.scala": {
+      "source": "tcof",
+      "upstream_path": "src/main/scala/rcrs/comm/Test.scala",
+      "changes": [
+        {
+          "op": "append",
+          "text": "\n"
+        }
+      ],
+      "sha256": "70a8f428400ea0e0bf0891a5cc5d139e1f9d0a80ebd972226aa74c44b9104f22"
+    },
+    "scenarios/TestScenario.scala": {
+      "source": "tcof",
+      "upstream_path": "src/main/scala/example/TestScenario.scala",
+      "changes": [
+        {
+          "op": "crlf"
+        }
+      ],
+      "sha256": "9f87c7466ebe67509386a95ecb22e9b8c863f8d29fea7e6d18162e182e3fa071"
+    },
+    "validation/corrected/scenarios/TestScenario.scala": {
+      "source": "tcof",
+      "upstream_path": "src/main/scala/example/TestScenario.scala",
+      "changes": [
+        {
+          "op": "append",
+          "text": "\n"
+        }
+      ],
+      "sha256": "d94ad839fd135b9dd69b2472c11f0762827328a5ae5573cf97e3b3dc37b144aa"
+    },
+    "validation/runtime/Utils_Java17.scala": {
+      "source": "tcof",
+      "upstream_path": "src/main/scala/tcof/Utils.scala",
+      "changes": [
+        {
+          "op": "replace",
+          "old": "str.lines.map(",
+          "new": "scala.Predef.augmentString(str).lines.map("
+        }
+      ],
+      "sha256": "eb9d46024047822d594f538772e675434d6a54fafe0ed51eb51e824805cb998e"
+    },
+    "validation/step5/runtime/Utils_Java17.scala": {
+      "source": "tcof",
+      "upstream_path": "src/main/scala/tcof/Utils.scala",
+      "changes": [
+        {
+          "op": "replace",
+          "old": "str.lines.map(",
+          "new": "scala.Predef.augmentString(str).lines.map("
+        },
+        {
+          "op": "insert_blank_line_after",
+          "line": 18
+        }
+      ],
+      "sha256": "f9403f031272deec98ce7d8cbf2c8f46b16a79db52cb07434a0b8ebc312847a5"
+    }
+  }
+}

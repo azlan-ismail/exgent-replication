@@ -1,0 +1,110 @@
+Step 5 independent application: AFCEns admission result
+Date: 4 November 2026 (Asia/Kuala_Lumpur)
+
+Outcome
+The externally originated AFCEns smart-farming application was identified,
+retrieved at a fixed revision, inventoried, and assessed using the unchanged
+Step 5 development compiler. Admission FAILED. No requirement probability,
+source-target agreement result, or successful independent transfer is claimed.
+Step 5's successful independent-application objective remains unmet.
+
+Provenance
+Repository: https://github.com/smartarch/afcens
+Revision: 44ec32c8b30bb7144edad1f1e90cc01b194459af
+Commit author: Tomas Bures; commit date 2021-03-05.
+Archive SHA256:
+2ec39df01ae8e2a84b7ab8da98f31d8636fb3e9b0c1993538fa0f9a8efa23fda
+Publication: Hnetynka, Bures, Gerostathopoulos, Pacovsky (2020), Using
+Component Ensembles for Modeling Autonomic Component Collaboration in Smart
+Farming, SEAMS. DOI https://doi.org/10.1145/3387939.3391599
+Author-hosted paper:
+https://s2group.cs.vu.nl/files/pubs/2020-SEAMS-IG-Smart_Farming.pdf
+The paper identifies this repository and describes drones protecting crops,
+flocks, and charging. The inspected revision is later than the paper; it is
+NOT asserted to be the exact publication artifact revision.
+
+This application was not written during this evaluation. Its authors overlap
+the TCOEL/TCOEF research community, so this is not evidence of independent
+framework implementation. Absence of any relationship with all ExGenT authors
+has not been established. No repository license file was found in the archive;
+GitHub metadata reports no recognized license. The paper calls the code open
+source, which does not itself establish a redistribution license. This private
+research checkpoint is not a public artifact-release clearance.
+
+Source and chronology
+All archive files are inventoried with SHA256 values in source_inventory.json.
+The source, compiler, and diagnostic input were hashed before running the
+diagnostic. Manual inspection had already identified incompatibilities, so
+this is a documented admission test, not a blind successful held-out trial.
+No upstream source or compiler was changed. The archive omits the contents
+of the visualizer's git submodule; that UI dependency is not claimed runnable.
+No original simulator build or execution was performed after admission failed.
+
+Whole-application support assessment
+Paths below are relative to simulator/src/main/scala/afcens/.
+
+1. afccase/Scenario.scala:116,358 uses WithAFCEnsTasks and EnsembleSystem,
+   not the extractor's required extends Model/root structure.
+2. Scenario.scala:39-113 declares four component data types. Their runtime
+   behaviour is not expressed as TCOF State/StateOr declarations. Drone.scala
+   implements an Akka Actor, movement, energy and task processing. Treating
+   these entities as state-free initiators drops essential application behaviour.
+3. Scenario.scala:125-356 contains a root coordination system; an abstract
+   approach ensemble and computed/preassigned subclasses; ScareFormation with
+   nested SegmentAssignment; PatrolUnknown; and ChargerAssignment. The
+   extractor recognizes only five direct, parameterized Ensemble declarations.
+   This diagnostic count is NOT a whole-source coverage percentage.
+4. Scenario.scala:192,234,250,252 uses subsetOfComponents, oneOf, rules, and
+   unionOf. These are not the supported single-role role(...) syntax.
+5. Scenario.scala:258-260,330-333 has effective allDisjoint constraints across
+   segment assignments and competing activities. They cannot be discharged
+   by assuming one team or independent per-drone choice.
+6. Scenario.scala:155-173,240-242,302-304 emits movement and charging tasks.
+   Drone.scala:230 onward consumes tasks. These do not match the extractor's
+   selected-member knowledge-assignment pattern.
+7. Scenario.scala:194-196,254-255,323-327 aggregates nested utilities. A local
+   distance ranking alone does not reproduce the global optimization problem.
+8. Drone.scala, Flock.scala, ScenarioMap.scala, Simulation.scala, and
+   Resolver.scala supply environment, geometry, scheduling and solver calls.
+   A finite-domain abstraction would have to declare and validate these effects;
+   the existing fire environment cannot stand in for them.
+
+Executed diagnostic
+The existing Main entry point was run aware/product/DTMC with --no-xmi against
+the unchanged Scenario.scala. diagnostic_spec.json deliberately has empty
+abstraction bindings. It is an incompatibility probe, NOT a proposed application
+specification. Exit code: 2. Error: no `extends Model` class found.
+The report marks all four extracted components as initiator-only and all five
+recognized ensembles as no-behaviour. It contains zero trace links. Its emitted
+target is a one-variable, one-command placeholder, NOT an application model.
+Do not pass rejected_diagnostic/model.sm to PRISM or quote its probabilities.
+The failure is source-language incompatibility established by inspection and
+the diagnostic, not evidence of incorrect translation on admitted inputs.
+
+Reproduction
+Run validation/step5/bootstrap_development.py if compiled classes are absent.
+Then run python3 validation/step5/independent_afcens/reproduce_admission.py
+from the repository root. The script verifies source/compiler hashes, extracts
+into a temporary directory, repeats the diagnostic, and checks its rejection.
+
+Next implementation choices (neither has been silently performed)
+A. Bounded adapted smart-farming case. Define one field, a finite drone fleet,
+   a single protection role, finite battery/location domains and explicit
+   charging/environment dynamics. Port these into supported TCOF syntax and
+   declare omitted concurrent fields, nested formations, shared chargers and
+   global constraints. Validate the port's controller against actual TCOF and
+   its bounded environment independently. This is a useful externally inspired
+   cross-domain case, but investigator-authored adaptation and new abstractions
+   prevent a claim of unchanged independent whole-application transfer. The
+   new finite dynamics and battery/delivery parameters need explicit provenance.
+B. Whole-application language extension. Add an AFCEns frontend, explicit
+   nested group/union semantics, global exclusion and utility optimization,
+   task effects, and a validated finite simulator abstraction. This is a larger
+   compiler-development task. AFCEns becomes a development case; a different,
+   untouched application must then be reserved for a fresh held-out claim.
+
+Research decision
+The original protocol explicitly permits reporting admission failure. This
+checkpoint completes a concrete external-case admission attempt and documents
+the scope boundary. It does not complete the successful-transfer objective.
+The prior fire factorial/reference results remain unchanged and separate.

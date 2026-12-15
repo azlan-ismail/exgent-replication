@@ -1,0 +1,9 @@
+empty,refuge,mirror,states,writeback
+false,false,false,Idle,Idle
+false,false,true,Protecting,Protecting
+false,true,false,Refilling,Refilling
+false,true,true,Refilling,Refilling
+true,false,false,Refilling,Refilling
+true,false,true,Refilling,Refilling
+true,true,false,Refilling,Refilling
+true,true,true,Refilling,Refilling

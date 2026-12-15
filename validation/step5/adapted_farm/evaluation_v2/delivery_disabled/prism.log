@@ -1,0 +1,114 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Tue Nov 03 18:07:07 CST 2026
+Hostname: 538d1989241a
+Memory limits: cudd=1g, java(heap)=1g
+Command line: prism /workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/delivery_disabled/model.sm /workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/delivery_disabled/model.props -mtbdd -epsilon 1e-12 -javamaxmem 1g -cuddmaxmem 1g -exportstates /workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/delivery_disabled/states.sta -exporttrans /workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/delivery_disabled/transitions.tra
+
+Parsing PRISM model file "/workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/delivery_disabled/model.sm"...
+
+Type:        DTMC
+Modules:     Period Drone_1_mode Drone_1_loc Drone_1_battery Drone_2_mode Drone_2_loc Drone_2_battery Environment_birds Environment_damage
+Variables:   ph mode_1 loc_1 prog_1 battery_1 mode_2 loc_2 prog_2 battery_2 birds damage
+Labels:      "crop_loss" "birds_cleared" "charging" "two_active"
+Rewards:     "time"
+
+Parsing properties file "/workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/delivery_disabled/model.props"...
+
+4 properties:
+(1) P=? [ F<=60 "crop_loss" ]
+(2) P=? [ F<=30 "birds_cleared" ]
+(3) P=? [ F<=60 "charging" ]
+(4) P=? [ F<=60 "two_active" ]
+
+Building model (engine:symbolic)...
+
+Warning: Update 1 of command 1 of module "Drone_1_mode" doesn't do anything (line 65, column 261)
+
+Warning: Guard for command 3 of module "Drone_1_loc" is never satisfied.
+
+Warning: Update 1 of command 1 of module "Drone_2_mode" doesn't do anything (line 89, column 260)
+
+Warning: Guard for command 3 of module "Drone_2_loc" is never satisfied.
+
+Computing reachable states...
+
+Reachability (BFS): 12 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+Time for model construction: 0.103 seconds.
+
+Type:        DTMC
+States:      12 (1 initial)
+Transitions: 15
+
+Transition matrix: 88 nodes (4 terminal), 15 minterms, vars: 19r/19c
+
+Exporting reachable states in plain text format to file "/workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/delivery_disabled/states.sta"...
+
+Exporting model in plain text format to file "/workspace/scratch/45c683760697/step5_repo/validation/step5/adapted_farm/evaluation_v2/delivery_disabled/transitions.tra"...
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=60 "crop_loss" ]
+
+Prob0: 10 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+yes = 3, no = 0, maybe = 9
+
+Computing probabilities...
+Engine: MTBDD
+
+Building iteration matrix MTBDD... [nodes=89] [1.7 Kb]
+
+Starting iterations...
+
+Iterative method: 60 iterations in 0.01 seconds (average 0.000167, setup 0.00)
+
+Value in the initial state: 0.9087395675351218
+
+Time for model checking: 0.007 seconds.
+
+Result: 0.9087395675351218 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=30 "birds_cleared" ]
+
+yes = 0, no = 12, maybe = 0
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.0 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=60 "charging" ]
+
+yes = 0, no = 12, maybe = 0
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.001 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=60 "two_active" ]
+
+yes = 0, no = 12, maybe = 0
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.0 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Note: There were 4 warnings during computation.
+

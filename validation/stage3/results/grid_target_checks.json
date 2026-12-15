@@ -1,0 +1,32 @@
+{
+  "periods": 4800,
+  "local_thermal_transitions_checked": 9600,
+  "unsupported_transitions": [],
+  "comparison": [
+    {
+      "property": "SH1",
+      "runtime_estimate": 0.0,
+      "runtime_se": 0.0,
+      "prism": 0.0
+    },
+    {
+      "property": "SH2",
+      "runtime_estimate": 25.5825,
+      "runtime_se": 0.11049099533559853,
+      "prism": 25.584170694363497
+    },
+    {
+      "property": "SH3",
+      "runtime_estimate": 3.635,
+      "runtime_se": 0.07835542651483435,
+      "prism": 3.6409616279608907
+    },
+    {
+      "property": "SH4",
+      "runtime_estimate": 0.705,
+      "runtime_se": 0.032328014206142675,
+      "prism": 0.7271599759317803
+    }
+  ],
+  "interpretation": "All observed thermal transitions supported by generated kernel; probability formula independently checked in gaussian_target_checks.json. Empirical cohort is 200 runs."
+}

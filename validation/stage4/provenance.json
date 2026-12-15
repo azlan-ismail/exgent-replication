@@ -1,0 +1,20 @@
+{
+  "base_commit": "71cc64fda85c9ee4cfd97dce6f9a04ff2eedaa56",
+  "version": "4.0.0",
+  "original_source_unchanged": true,
+  "stage2_and_stage3_evidence_unchanged": true,
+  "source_fingerprints": {
+    "runtime/SmartHomeScenario.scala": "bea575b002d3693d08e23266cea3d6805b2dca2ab99258b4d620a66092fbe266",
+    "runtime/HomeProbe.scala": "728b15a13d86e5dba12d641b1d265e690740e029ed1d71b5f58916a882b7176d",
+    "runtime/ExternalProbe.scala": "89b6490ac3a7ebfaea3f98360215f0b1f6254f5de51bc993b0d609615f37db5b",
+    "run_mdp.py": "f3c791a13bd59de74d175b68182b48c10f3d0790dd1286b8ebf7e0f4b65927c1",
+    "check_target.py": "a7c0e5e71e22a95aacb5ac326002b8da89f0ce2d7acdc7ddd89a2d7024f25540",
+    "run_external.py": "f225188141c6db58c89f5630877ae90c5e6beaed1d0e2063710e0444026a79d5",
+    "run_sensitivity.py": "a3ea5ece8db7214f868b81ecfa14518fd623e5f03b21d6d8fdf18a930a0e7865",
+    "check_sensitivity.py": "c72336111aedbd75e894dcf3b502fe01733e095a7be5422478bd252182f50d4b"
+  },
+  "upstream_TestScenario_sha256": "1404c567494d76ccb086c26fd082b3a88767b46374b4209696855cbbfcb21cae",
+  "discrete_target": "ExGenT corrected control plus experimental sigma0 point-grid thermal replacement",
+  "MDP": "independently constructed semantic reference, not compiler output",
+  "full_historical_rerun_performed": false
+}

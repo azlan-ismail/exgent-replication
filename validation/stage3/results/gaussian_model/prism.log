@@ -1,0 +1,91 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 20:42:58 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=3g
+Command line: prism -javamaxmem 3g /workspace/scratch/be3c403dd1c4/exgent-work/validation/stage3/results/gaussian_model/model.sm /workspace/scratch/be3c403dd1c4/exgent-work/validation/stage3/results/gaussian_model/model.props -explicit
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/stage3/results/gaussian_model/model.sm"...
+
+Type:        DTMC
+Modules:     Period Heater_1_heaterState Heater_1_temp Heater_1_occ Heater_2_heaterState Heater_2_temp Heater_2_occ
+Variables:   ph heaterState_1 temp_1 occ_1 heaterState_2 temp_2 occ_2
+Labels:      "over_budget" "all_comfortable"
+Rewards:     "energy" "discomfort"
+
+Parsing properties file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/stage3/results/gaussian_model/model.props"...
+
+4 properties:
+(1) P=? [ F<=72 (ph=2&"over_budget") ]
+(2) R{"energy"}=? [ C<=72 ]
+(3) R{"discomfort"}=? [ C<=72 ]
+(4) P=? [ F<=24 (ph=0&"all_comfortable") ]
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=72 (ph=2&"over_budget") ]
+
+Building model (engine:explicit)...
+
+Computing reachable states... 22738 28260 32997 states
+Reachable states exploration and model construction done in 8.872 secs.
+Sorting reachable states list...
+
+Time for model construction: 9.292 seconds.
+
+Type:        DTMC
+States:      32997 (1 initial)
+Transitions: 4133997
+
+Starting bounded probabilistic reachability...
+Bounded probabilistic reachability took 72 iterations and 0.294 seconds.
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.347 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"energy"}=? [ C<=72 ]
+Building reward structure...
+
+Starting backwards cumulative rewards computation...
+Backwards cumulative rewards computation took 72 iters and 0.759 seconds.
+
+Value in the initial state: 25.584170694363497
+
+Time for model checking: 0.801 seconds.
+
+Result: 25.584170694363497 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"discomfort"}=? [ C<=72 ]
+Building reward structure...
+
+Starting backwards cumulative rewards computation...
+Backwards cumulative rewards computation took 72 iters and 0.727 seconds.
+
+Value in the initial state: 3.6409616279608907
+
+Time for model checking: 0.74 seconds.
+
+Result: 3.6409616279608907 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=24 (ph=0&"all_comfortable") ]
+
+Starting bounded probabilistic reachability...
+Bounded probabilistic reachability took 24 iterations and 0.259 seconds.
+
+Value in the initial state: 0.7271599759317803
+
+Time for model checking: 0.269 seconds.
+
+Result: 0.7271599759317803 (exact floating point)
+

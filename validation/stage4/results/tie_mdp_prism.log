@@ -1,0 +1,151 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 21:40:04 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=3g
+Command line: prism -javamaxmem 3g /workspace/scratch/be3c403dd1c4/exgent-work/validation/stage4/results/tie_mdp.sm /workspace/scratch/be3c403dd1c4/exgent-work/validation/stage4/results/tie_mdp.props -explicit
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/stage4/results/tie_mdp.sm"...
+
+Type:        MDP
+Modules:     bounded
+Variables:   s
+Labels:      "comfort" "budget"
+Rewards:     "energy" "discomfort"
+
+Parsing properties file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/stage4/results/tie_mdp.props"...
+
+8 properties:
+(1) Pmin=? [ F<=8 "comfort" ]
+(2) Pmax=? [ F<=8 "comfort" ]
+(3) Pmin=? [ F<=8 "budget" ]
+(4) Pmax=? [ F<=8 "budget" ]
+(5) R{"energy"}min=? [ C<=8 ]
+(6) R{"energy"}max=? [ C<=8 ]
+(7) R{"discomfort"}min=? [ C<=8 ]
+(8) R{"discomfort"}max=? [ C<=8 ]
+
+---------------------------------------------------------------------
+
+Model checking: Pmin=? [ F<=8 "comfort" ]
+
+Building model (engine:explicit)...
+
+Computing reachable states... 6075 6977 states
+Reachable states exploration and model construction done in 3.395 secs.
+Sorting reachable states list...
+
+Time for model construction: 4.185 seconds.
+
+Type:        MDP
+States:      6977 (1 initial)
+Transitions: 30720
+Choices:     7172
+Max/avg:     3/1.03
+
+Starting bounded probabilistic reachability (min)...
+Bounded probabilistic reachability (min) took 8 iterations and 0.035 seconds.
+
+Value in the initial state: 0.006820598342961321
+
+Time for model checking: 0.108 seconds.
+
+Result: 0.006820598342961321 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: Pmax=? [ F<=8 "comfort" ]
+
+Starting bounded probabilistic reachability (max)...
+Bounded probabilistic reachability (max) took 8 iterations and 0.022 seconds.
+
+Value in the initial state: 0.03738859124544201
+
+Time for model checking: 0.022 seconds.
+
+Result: 0.03738859124544201 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: Pmin=? [ F<=8 "budget" ]
+
+Starting bounded probabilistic reachability (min)...
+Bounded probabilistic reachability (min) took 8 iterations and 0.011 seconds.
+
+Value in the initial state: 0.9573104653911415
+
+Time for model checking: 0.014 seconds.
+
+Result: 0.9573104653911415 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: Pmax=? [ F<=8 "budget" ]
+
+Starting bounded probabilistic reachability (max)...
+Bounded probabilistic reachability (max) took 8 iterations and 0.022 seconds.
+
+Value in the initial state: 0.9671457524203712
+
+Time for model checking: 0.023 seconds.
+
+Result: 0.9671457524203712 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"energy"}min=? [ C<=8 ]
+Building reward structure...
+
+Starting expected cumulative reward (min)...
+Expected cumulative reward (min) took 8 iterations and 0.07 seconds.
+
+Value in the initial state: 16.01295670204526
+
+Time for model checking: 1.944 seconds.
+
+Result: 16.01295670204526 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"energy"}max=? [ C<=8 ]
+Building reward structure...
+
+Starting expected cumulative reward (max)...
+Expected cumulative reward (max) took 8 iterations and 0.114 seconds.
+
+Value in the initial state: 16.04683851840751
+
+Time for model checking: 1.712 seconds.
+
+Result: 16.04683851840751 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"discomfort"}min=? [ C<=8 ]
+Building reward structure...
+
+Starting expected cumulative reward (min)...
+Expected cumulative reward (min) took 8 iterations and 0.004 seconds.
+
+Value in the initial state: 4.946780468749999
+
+Time for model checking: 0.337 seconds.
+
+Result: 4.946780468749999 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"discomfort"}max=? [ C<=8 ]
+Building reward structure...
+
+Starting expected cumulative reward (max)...
+Expected cumulative reward (max) took 8 iterations and 0.002 seconds.
+
+Value in the initial state: 4.946780468749999
+
+Time for model checking: 0.306 seconds.
+
+Result: 4.946780468749999 (exact floating point)
+

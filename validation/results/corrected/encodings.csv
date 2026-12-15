@@ -1,0 +1,5 @@
+case,mode,N,product_states,counting_states,max_abs_diff
+fire,aware,3,237772,43900,1.9049650745728286e-11
+fire,agnostic,3,252526,46626,1.7763568394002505e-15
+home,aware,3,10648,2024,2.6787461138155777e-12
+home,agnostic,3,13824,2600,3.552713678800501e-15

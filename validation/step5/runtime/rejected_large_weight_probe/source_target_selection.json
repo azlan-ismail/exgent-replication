@@ -1,0 +1,129 @@
+{
+  "cases": 648,
+  "mismatches": 237,
+  "examples": [
+    {
+      "case": {
+        "id": "p1_0_2",
+        "scores": "79;87;99;100",
+        "states": "0;0;0;2",
+        "locations": "0;2;3;1"
+      },
+      "source_selected": [],
+      "target_join": [
+        3
+      ]
+    },
+    {
+      "case": {
+        "id": "p1_0_5",
+        "scores": "79;87;99;100",
+        "states": "0;0;1;2",
+        "locations": "0;2;3;1"
+      },
+      "source_selected": [],
+      "target_join": [
+        3
+      ]
+    },
+    {
+      "case": {
+        "id": "p1_0_6",
+        "scores": "79;87;99;100",
+        "states": "0;0;2;0",
+        "locations": "0;2;3;1"
+      },
+      "source_selected": [],
+      "target_join": [
+        2
+      ]
+    },
+    {
+      "case": {
+        "id": "p1_0_7",
+        "scores": "79;87;99;100",
+        "states": "0;0;2;1",
+        "locations": "0;2;3;1"
+      },
+      "source_selected": [],
+      "target_join": [
+        2
+      ]
+    },
+    {
+      "case": {
+        "id": "p1_0_8",
+        "scores": "79;87;99;100",
+        "states": "0;0;2;2",
+        "locations": "0;2;3;1"
+      },
+      "source_selected": [],
+      "target_join": [
+        2,
+        3
+      ]
+    },
+    {
+      "case": {
+        "id": "p1_0_11",
+        "scores": "79;87;99;100",
+        "states": "0;1;0;2",
+        "locations": "0;2;3;1"
+      },
+      "source_selected": [],
+      "target_join": [
+        3
+      ]
+    },
+    {
+      "case": {
+        "id": "p1_0_14",
+        "scores": "79;87;99;100",
+        "states": "0;1;1;2",
+        "locations": "0;2;3;1"
+      },
+      "source_selected": [],
+      "target_join": [
+        3
+      ]
+    },
+    {
+      "case": {
+        "id": "p1_0_15",
+        "scores": "79;87;99;100",
+        "states": "0;1;2;0",
+        "locations": "0;2;3;1"
+      },
+      "source_selected": [],
+      "target_join": [
+        2
+      ]
+    },
+    {
+      "case": {
+        "id": "p1_0_16",
+        "scores": "79;87;99;100",
+        "states": "0;1;2;1",
+        "locations": "0;2;3;1"
+      },
+      "source_selected": [],
+      "target_join": [
+        2
+      ]
+    },
+    {
+      "case": {
+        "id": "p1_0_17",
+        "scores": "79;87;99;100",
+        "states": "0;1;2;2",
+        "locations": "0;2;3;1"
+      },
+      "source_selected": [],
+      "target_join": [
+        2,
+        3
+      ]
+    }
+  ],
+  "scope": "actual TCOF solver on controlled single-team projection, explicit utility tie refinement; compare effects on non-protecting agents, not full RCRS source execution"
+}

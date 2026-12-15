@@ -1,0 +1,33 @@
+{
+  "files": {
+    "validation/stage2/home_diagnosis.py": "25b43496687ff1ae77f8fcb163fe0476da9dfe0f4b5d9067897b46832ef2a209",
+    "validation/corrected/exgent-v2/src/exgent2/Transform.java": "82e6602328ab6179a11e2d8705b61bcff22358d1d8112408fc45da2a37a3a3a1",
+    "validation/stage2/run_heldout.py": "984003a95fa1d999efec9ba71899ed3770da37b6208bbbbe1c795ea0821af737"
+  },
+  "configs": [
+    [
+      1,
+      1.5
+    ],
+    [
+      4,
+      1.5
+    ],
+    [
+      3,
+      3.0
+    ],
+    [
+      2,
+      0.75
+    ],
+    [
+      3,
+      0.75
+    ]
+  ],
+  "seed": 20261105,
+  "runs": 20000,
+  "timeout_s": 180,
+  "scope": "Held-out configurations, not independent application subjects"
+}

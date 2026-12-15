@@ -1,0 +1,39 @@
+12 errors found
+exgent-work/scenarios/SmartHomeScenario.scala:51: error: not found: value thermometer
+      roomTemperature = thermometer.read(roomId)
+                        ^
+exgent-work/scenarios/SmartHomeScenario.scala:52: error: not found: value occupancyLog
+      occupancyLog.record(roomId, motionSensor.read(roomId))
+      ^
+exgent-work/scenarios/SmartHomeScenario.scala:52: error: not found: value motionSensor
+      occupancyLog.record(roomId, motionSensor.read(roomId))
+                                  ^
+exgent-work/scenarios/SmartHomeScenario.scala:82: error: not found: value valve
+        case HeatingMirror => valve.open(roomId, 1.0)
+                              ^
+exgent-work/scenarios/SmartHomeScenario.scala:83: error: not found: value valve
+        case EcoMirror => valve.open(roomId, 0.5)
+                          ^
+exgent-work/scenarios/SmartHomeScenario.scala:84: error: not found: value valve
+        case _ => valve.close(roomId)
+                  ^
+exgent-work/scenarios/SmartHomeScenario.scala:90: error: not found: value occupancyLog
+    private def occupied: Boolean = occupancyLog.probabilityOfTrue(roomId) > 0.5
+                                    ^
+exgent-work/scenarios/SmartHomeScenario.scala:97: error: inferred type arguments [SmartHomeScenario.this.HeatingBudget] do not conform to method root's type parameter bounds [EnsembleType <: tcof.RootEnsemble]
+    val heatingBudget = root(new HeatingBudget(this))
+                        ^
+exgent-work/scenarios/SmartHomeScenario.scala:97: error: type mismatch;
+ found   : SmartHomeScenario.this.HeatingBudget
+ required: EnsembleType
+    val heatingBudget = root(new HeatingBudget(this))
+                             ^
+exgent-work/scenarios/SmartHomeScenario.scala:104: error: value heaters is not a member of type parameter EnsembleType
+      for (heater <- heatingBudget.instance.heaters.selectedMembers) {
+                                            ^
+exgent-work/scenarios/SmartHomeScenario.scala:114: error: method occupied in class Heater cannot be accessed in SmartHomeScenario.this.Heater
+      heaters.all(heater => heater.occupied && !heater.comfortable) &&
+                                   ^
+exgent-work/scenarios/SmartHomeScenario.scala:114: error: method comfortable in class Heater cannot be accessed in SmartHomeScenario.this.Heater
+      heaters.all(heater => heater.occupied && !heater.comfortable) &&
+                                                       ^

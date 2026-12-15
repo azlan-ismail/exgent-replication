@@ -1,0 +1,16 @@
+{
+  "variant": "110",
+  "attempt": 2,
+  "status": "completed",
+  "returncode": 0,
+  "wall_seconds": 19.56770969900026,
+  "values": [
+    0.8169695737727037,
+    0.028502683227896158,
+    0.84375
+  ],
+  "states": [
+    "200776"
+  ],
+  "reason": "First attempt exited zero without results; same model, properties, engine and limits. No OOM event recorded."
+}

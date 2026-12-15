@@ -1,0 +1,138 @@
+{
+  "scenario": "SmartHome",
+  "source": "../../scenarios/SmartHomeScenario.scala",
+  "period": 1.0,
+  "params": {
+    "N": 3,
+    "TOUT": 5.0,
+    "A": 0.08,
+    "B": 2.5,
+    "TINIT": 16.0,
+    "SIGMA": 0.4,
+    "PARRIVE": 0.25,
+    "PLEAVE": 0.08,
+    "TMIN": 15.0,
+    "DT": 3.0,
+    "TCOLD": 18.0,
+    "TCOMF": 21.0,
+    "TIES": 1.0
+  },
+  "abstraction": {
+    "LT": 3
+  },
+  "components": {
+    "Heater": {
+      "count": "N",
+      "knowledge": {
+        "heaterState": {
+          "enum": "HeaterMirror",
+          "init": "StandbyMirror"
+        },
+        "temp": {
+          "min": 0,
+          "max": "LT",
+          "init": "floor((TINIT - TMIN) / DT)"
+        },
+        "occ": {
+          "bool": true,
+          "init": "true"
+        }
+      },
+      "predicates": {
+        "occupied": "occ",
+        "tooCold": "TMIN + DT * (temp + 1) <= TCOLD",
+        "comfortable": "TMIN + DT * temp >= TCOMF"
+      },
+      "actions": [
+        {
+          "name": "warm",
+          "guard": "temp < LT",
+          "update": {
+            "temp": "temp + 1"
+          },
+          "trait": "StateSpaceTrait",
+          "rate": "max(0, B * (heaterState == HeatingMirror ? 1 : (heaterState == EcoMirror ? 0.5 : 0)) - A * (TMIN + DT * (temp + 0.5) - TOUT)) / DT"
+        },
+        {
+          "name": "cool",
+          "guard": "temp > 0",
+          "update": {
+            "temp": "temp - 1"
+          },
+          "trait": "StateSpaceTrait",
+          "rate": "max(0, A * (TMIN + DT * (temp + 0.5) - TOUT) - B * (heaterState == HeatingMirror ? 1 : (heaterState == EcoMirror ? 0.5 : 0))) / DT"
+        },
+        {
+          "name": "arrive",
+          "guard": "!occ",
+          "update": {
+            "occ": "true"
+          },
+          "trait": "StatisticsTrait",
+          "rate": "PARRIVE"
+        },
+        {
+          "name": "leave",
+          "guard": "occ",
+          "update": {
+            "occ": "false"
+          },
+          "trait": "StatisticsTrait",
+          "rate": "PLEAVE"
+        }
+      ]
+    }
+  },
+  "environment": {
+    "vars": {},
+    "predicates": {},
+    "actions": []
+  },
+  "ensembles": {
+    "HeatingBudget": {
+      "deliveryProb": {
+        "trait": "",
+        "expr": "1"
+      },
+      "priority": {
+        "trait": "StateSpaceTrait",
+        "expr": "LT - temp"
+      }
+    }
+  },
+  "terminal": "false",
+  "labels": {
+    "over_budget": "count(Heater, heaterState == HeatingMirror) > 2",
+    "all_comfortable": "count(Heater, comfortable) == N"
+  },
+  "rewards": {
+    "energy": "count(Heater, heaterState == HeatingMirror) + 0.5 * count(Heater, heaterState == EcoMirror)",
+    "discomfort": "count(Heater, occ && tooCold)"
+  },
+  "properties": [
+    {
+      "id": "SH1",
+      "csl": "P=? [ F<=24 \"over_budget\" ]",
+      "sim": "over_budget_by:24",
+      "req": "More than two heaters run at once within 24 periods (budget violation)."
+    },
+    {
+      "id": "SH2",
+      "csl": "R{\"energy\"}=? [ C<=24 ]",
+      "sim": "energy_cum:24",
+      "req": "Expected heating energy over 24 periods (heater-periods)."
+    },
+    {
+      "id": "SH3",
+      "csl": "R{\"discomfort\"}=? [ C<=24 ]",
+      "sim": "discomfort_cum:24",
+      "req": "Expected occupied-and-cold room-periods over 24 periods."
+    },
+    {
+      "id": "SH4",
+      "csl": "P=? [ F<=8 \"all_comfortable\" ]",
+      "sim": "all_comfortable_by:8",
+      "req": "All rooms reach comfort within 8 periods."
+    }
+  ]
+}

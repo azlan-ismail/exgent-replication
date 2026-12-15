@@ -1,0 +1,41 @@
+# Build output
+bin/
+target/
+build/
+*.class
+
+# Run outputs
+resultFolder/
+models/temp_*
+*.log
+
+# IDE / OS
+.metadata/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# ExGenT v2 raw experiment artefacts (regenerable)
+exgent-v2/build/
+exgent-v2/experiments/raw/
+exgent-v2/experiments/*.log
+__pycache__/
+exgent-v2/build-dtmc/
+
+# Third-party sources downloaded by tools/fetch_third_party.py (not redistributed)
+validation/tools/
+lib/
+scenarios/ProtectScenario.scala
+scenarios/Test.scala
+scenarios/TestScenario.scala
+validation/corrected/scenarios/ProtectScenario.scala
+validation/corrected/scenarios/Test.scala
+validation/corrected/scenarios/TestScenario.scala
+validation/runtime/Utils_Java17.scala
+validation/step5/runtime/Utils_Java17.scala
+
+# Outputs of tools/check.py
+figure4_regenerated.pdf
+prism_rerun_report.json
+validation/toolchain.json

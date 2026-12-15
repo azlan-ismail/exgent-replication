@@ -1,0 +1,5 @@
+{
+  "status": "PASS",
+  "check": "byte-identical model.sm for original fire specification without new factor fields",
+  "scope": "one legacy aware/product/DTMC fixture"
+}

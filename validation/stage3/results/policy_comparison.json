@@ -1,0 +1,248 @@
+{
+  "runs": 200,
+  "identical_full_paths": 184,
+  "first_divergences": [
+    {
+      "case": "run6",
+      "period": 15,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        1,
+        2
+      ],
+      "runtime": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "run20",
+      "period": 6,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        0,
+        2
+      ],
+      "runtime": [
+        0,
+        1
+      ]
+    },
+    {
+      "case": "run34",
+      "period": 6,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        0,
+        2
+      ],
+      "runtime": [
+        0,
+        1
+      ]
+    },
+    {
+      "case": "run37",
+      "period": 20,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        0,
+        2
+      ],
+      "runtime": [
+        0,
+        1
+      ]
+    },
+    {
+      "case": "run69",
+      "period": 17,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        1,
+        2
+      ],
+      "runtime": [
+        0,
+        1
+      ]
+    },
+    {
+      "case": "run75",
+      "period": 9,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        1,
+        2
+      ],
+      "runtime": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "run100",
+      "period": 6,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        0,
+        2
+      ],
+      "runtime": [
+        0,
+        1
+      ]
+    },
+    {
+      "case": "run107",
+      "period": 11,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        1,
+        2
+      ],
+      "runtime": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "run110",
+      "period": 6,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        1,
+        2
+      ],
+      "runtime": [
+        0,
+        1
+      ]
+    },
+    {
+      "case": "run123",
+      "period": 6,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        1,
+        2
+      ],
+      "runtime": [
+        0,
+        1
+      ]
+    },
+    {
+      "case": "run151",
+      "period": 17,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        0,
+        2
+      ],
+      "runtime": [
+        0,
+        1
+      ]
+    },
+    {
+      "case": "run153",
+      "period": 17,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        1,
+        2
+      ],
+      "runtime": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "run159",
+      "period": 15,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        0,
+        2
+      ],
+      "runtime": [
+        0,
+        1
+      ]
+    },
+    {
+      "case": "run170",
+      "period": 8,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        1,
+        2
+      ],
+      "runtime": [
+        0,
+        1
+      ]
+    },
+    {
+      "case": "run174",
+      "period": 19,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        1,
+        2
+      ],
+      "runtime": [
+        0,
+        2
+      ]
+    },
+    {
+      "case": "run195",
+      "period": 12,
+      "cause": "equal-objective membership choice",
+      "canonical": [
+        1,
+        2
+      ],
+      "runtime": [
+        0,
+        1
+      ]
+    }
+  ],
+  "paired_outcome_differences": {
+    "SH1": {
+      "runtime_minus_canonical": 0.005,
+      "ci95": [
+        -0.004800000000000001,
+        0.0148
+      ],
+      "canonical_estimate": 0.965
+    },
+    "SH2": {
+      "runtime_minus_canonical": -0.0025,
+      "ci95": [
+        -0.013478734583973083,
+        0.008478734583973082
+      ],
+      "canonical_estimate": 39.3075
+    },
+    "SH3": {
+      "runtime_minus_canonical": 0.005,
+      "ci95": [
+        -0.004800000000000003,
+        0.014800000000000004
+      ],
+      "canonical_estimate": 8.275
+    },
+    "SH4": {
+      "runtime_minus_canonical": 0.025,
+      "ci95": [
+        0.0033078876387414233,
+        0.04669211236125858
+      ],
+      "canonical_estimate": 0.21
+    }
+  }
+}

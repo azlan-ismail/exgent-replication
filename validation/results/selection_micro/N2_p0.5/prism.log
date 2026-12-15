@@ -1,0 +1,67 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 18:11:08 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=5g
+Command line: prism -javamaxmem 5g -explicit /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/selection_micro/N2_p0.5/model.sm /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/selection_micro/N2_p0.5/model.props
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/selection_micro/N2_p0.5/model.sm"...
+
+Type:        DTMC
+Modules:     Period FireBrigade_1_brigadeState FireBrigade_1_loc FireBrigade_1_water FireBrigade_2_brigadeState FireBrigade_2_loc FireBrigade_2_water Environment_fire
+Variables:   ph brigadeState_1 loc_1 prog_1 water_1 brigadeState_2 loc_2 prog_2 water_2 fire
+Labels:      "fire_out" "burned_down" "done" "team_formed" "overstaffed"
+Rewards:     "time"
+
+Parsing properties file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/selection_micro/N2_p0.5/model.props"...
+
+3 properties:
+(1) P=? [ X (((brigadeState_1=ProtectingMirror?1:0)+(brigadeState_2=ProtectingMirror?1:0))=0) ]
+(2) P=? [ X (((brigadeState_1=ProtectingMirror?1:0)+(brigadeState_2=ProtectingMirror?1:0))=1) ]
+(3) P=? [ X (((brigadeState_1=ProtectingMirror?1:0)+(brigadeState_2=ProtectingMirror?1:0))=2) ]
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ X (((brigadeState_1=ProtectingMirror?1:0)+(brigadeState_2=ProtectingMirror?1:0))=0) ]
+
+Building model (engine:explicit)...
+
+Computing reachable states... 12 states
+Reachable states exploration and model construction done in 0.013 secs.
+Sorting reachable states list...
+
+Time for model construction: 0.057 seconds.
+
+Type:        DTMC
+States:      12 (1 initial)
+Transitions: 17
+
+Value in the initial state: 0.25
+
+Time for model checking: 0.01 seconds.
+
+Result: 0.25 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ X (((brigadeState_1=ProtectingMirror?1:0)+(brigadeState_2=ProtectingMirror?1:0))=1) ]
+
+Value in the initial state: 0.5
+
+Time for model checking: 0.001 seconds.
+
+Result: 0.5 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ X (((brigadeState_1=ProtectingMirror?1:0)+(brigadeState_2=ProtectingMirror?1:0))=2) ]
+
+Value in the initial state: 0.25
+
+Time for model checking: 0.001 seconds.
+
+Result: 0.25 (exact floating point)
+
+Picked up JAVA_TOOL_OPTIONS: 

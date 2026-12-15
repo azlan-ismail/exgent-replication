@@ -1,0 +1,45 @@
+{
+  "protocol_sha256": "71371de83e9d4dbc659f8d7b211eeafedf588549ba63247aef8df38330d12a1f",
+  "script_sha256": "a3ea5ece8db7214f868b81ecfa14518fd623e5f03b21d6d8fdf18a930a0e7865",
+  "design": {
+    "runs": 20000,
+    "seed": 20261108,
+    "N": [
+      2,
+      3,
+      4
+    ],
+    "sigma": [
+      0,
+      0.4,
+      0.8
+    ],
+    "h": [
+      1,
+      0.5,
+      0.25
+    ],
+    "threshold_pairs": [
+      [
+        17.5,
+        20.5
+      ],
+      [
+        18,
+        21
+      ],
+      [
+        18.5,
+        21.5
+      ]
+    ],
+    "horizon": 24,
+    "comfort_horizon": 8,
+    "policies": [
+      "stable",
+      "reverse_id",
+      "switch_first"
+    ],
+    "intervals": "paired normal nominal95; Bonferroni simultaneous family for SH4 only; all configurations retained"
+  }
+}

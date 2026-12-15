@@ -1,0 +1,279 @@
+{
+  "spec": "/home/claude/exgent-tcoel-ctmc/validation/corrected/exgent-v2/specs/firebrigade.json",
+  "mode": "agnostic",
+  "encoding": "counting",
+  "target": "ctmc",
+  "overrides": {
+    "SPEED": 50,
+    "TRAFFIC": 0.0727,
+    "L": 11,
+    "W": 8,
+    "KT": 1,
+    "N": 4
+  },
+  "conformance": {
+    "tcoel2": "valid",
+    "prismctmc": "valid"
+  },
+  "coverage": [{
+      "construct": "Trait",
+      "status": "extracted",
+      "name": "RCRSConnectorTrait",
+      "note": "mixed into model ProtectScenario"
+    }, {
+      "construct": "Trait",
+      "status": "extracted",
+      "name": "Map2DTrait",
+      "note": "mixed into model ProtectScenario"
+    }, {
+      "construct": "Enumeration",
+      "status": "extracted",
+      "name": "MirrorState",
+      "note": "[ProtectingMirror, RefillingMirror, IdleMirror]"
+    }, {
+      "construct": "State",
+      "status": "extracted",
+      "name": "FireBrigade.Protecting",
+      "note": "atomic"
+    }, {
+      "construct": "State",
+      "status": "extracted",
+      "name": "FireBrigade.Refilling",
+      "note": "atomic"
+    }, {
+      "construct": "State",
+      "status": "extracted",
+      "name": "FireBrigade.Idle",
+      "note": "atomic"
+    }, {
+      "construct": "State",
+      "status": "extracted",
+      "name": "FireBrigade.Operational",
+      "note": "StateOr[Protecting, Refilling, Idle]"
+    }, {
+      "construct": "Knowledge",
+      "status": "extracted",
+      "name": "FireBrigade.brigadeState",
+      "note": "enum MirrorState, init IdleMirror"
+    }, {
+      "construct": "Constraint",
+      "status": "extracted",
+      "name": "FireBrigade",
+      "note": "Operational && (Protecting -> (brigadeState == ProtectingMirror)) && (Refilling <-> (refillingAtRefuge || tankEmpty))"
+    }, {
+      "construct": "Utility",
+      "status": "extracted",
+      "name": "FireBrigade",
+      "note": "states.sum(s => if (s == Protecting) 1 else 0)"
+    }, {
+      "construct": "SyncFields",
+      "status": "extracted",
+      "name": "FireBrigade.brigadeState",
+      "note": "2 rules, default IdleMirror"
+    }, {
+      "construct": "Block",
+      "status": "abstracted",
+      "name": "FireBrigade.sensing",
+      "note": "imperative sensing code: effects supplied by the abstraction spec"
+    }, {
+      "construct": "Block",
+      "status": "abstracted",
+      "name": "FireBrigade.actuation",
+      "note": "imperative actuation code: effects supplied by the abstraction spec"
+    }, {
+      "construct": "Component",
+      "status": "initiator",
+      "name": "FireStation",
+      "note": "no states: acts only as ensemble initiator; no CTMC module"
+    }, {
+      "construct": "Ensemble",
+      "status": "modelled",
+      "name": "ProtectionTeam",
+      "note": "role brigades:FireBrigade [2..3], eligibility `(brigadeState == IdleMirror) || (brigadeState == ProtectingMirror) && sameLocations(assignedFireLocation)`, utility proximityToFire, effect brigadeState := ProtectingMirror, initiator FireStation"
+    }, {
+      "construct": "Ensemble",
+      "status": "no-behaviour",
+      "name": "ExtinguishTeam",
+      "note": "no membership condition: never formed in this scenario"
+    }, {
+      "construct": "Ensemble",
+      "status": "discharged",
+      "name": "FireCoordination",
+      "note": "root ensemble constraint `(extinguishTeams.map(_.brigades) ++ protectionTeams.map(_.brigades)).allDisjoint` holds by construction (one team instance; one knowledge value per member)"
+    }, {
+      "construct": "Knowledge",
+      "status": "abstracted",
+      "name": "FireBrigade.loc",
+      "note": "finite abstraction (enum)"
+    }, {
+      "construct": "Knowledge",
+      "status": "abstracted",
+      "name": "FireBrigade.water",
+      "note": "finite abstraction (int)"
+    }, {
+      "construct": "Predicate",
+      "status": "abstracted",
+      "name": "FireBrigade.refillingAtRefuge",
+      "note": "`loc == Refuge && water < W`"
+    }, {
+      "construct": "Predicate",
+      "status": "abstracted",
+      "name": "FireBrigade.tankEmpty",
+      "note": "`water == 0`"
+    }, {
+      "construct": "Action",
+      "status": "abstracted",
+      "name": "FireBrigade.moveToRefuge",
+      "note": "timing via Map2DTrait"
+    }, {
+      "construct": "Action",
+      "status": "abstracted",
+      "name": "FireBrigade.moveToFire",
+      "note": "timing via Map2DTrait"
+    }, {
+      "construct": "Action",
+      "status": "abstracted",
+      "name": "FireBrigade.useWater",
+      "note": "timing via RCRSConnectorTrait"
+    }, {
+      "construct": "Action",
+      "status": "abstracted",
+      "name": "FireBrigade.refill",
+      "note": "timing via RCRSConnectorTrait"
+    }, {
+      "construct": "Knowledge",
+      "status": "abstracted-away",
+      "name": "FireBrigade.assignedFireLocation",
+      "note": "opaque Option[EntityID]; represented only through abstraction predicates/variables"
+    }, {
+      "construct": "Knowledge",
+      "status": "abstracted-away",
+      "name": "FireBrigade.entityID",
+      "note": "opaque EntityID; represented only through abstraction predicates/variables"
+    }, {
+      "construct": "Knowledge",
+      "status": "abstracted-away",
+      "name": "FireBrigade.brigadePosition",
+      "note": "opaque Position; represented only through abstraction predicates/variables"
+    }, {
+      "construct": "Predicate",
+      "status": "abstracted-away",
+      "name": "FireBrigade.inExtinguishingDistanceFromFire",
+      "note": "no abstraction given; allowed only if not referenced by constraints/membership (checked by the rules)"
+    }, {
+      "construct": "Knowledge",
+      "status": "abstracted",
+      "name": "Environment.fire",
+      "note": "finite abstraction (int)"
+    }, {
+      "construct": "Action",
+      "status": "abstracted",
+      "name": "Environment.fireGrow",
+      "note": "timing via RCRSConnectorTrait"
+    }, {
+      "construct": "Action",
+      "status": "abstracted",
+      "name": "Environment.fireShrink",
+      "note": "timing via RCRSConnectorTrait"
+    }, {
+      "construct": "EnsembleUtility",
+      "status": "abstracted",
+      "name": "ProtectionTeam.proximityToFire",
+      "note": "priority `proximity(loc, Fire)` via Map2DTrait"
+    }],
+  "resolution": {
+    "FireBrigade": {
+      "atoms": ["(brigadeState == ProtectingMirror)", "refillingAtRefuge", "tankEmpty"],
+      "tieBreak": "max utility, then fewest states, then smallest state bitmask (declaration order)",
+      "rows": [{
+          "atoms": {
+            "(brigadeState == ProtectingMirror)": false,
+            "refillingAtRefuge": false,
+            "tankEmpty": false
+          },
+          "selected": ["Idle"],
+          "brigadeState": "IdleMirror"
+        }, {
+          "atoms": {
+            "(brigadeState == ProtectingMirror)": true,
+            "refillingAtRefuge": false,
+            "tankEmpty": false
+          },
+          "selected": ["Protecting"],
+          "brigadeState": "ProtectingMirror"
+        }, {
+          "atoms": {
+            "(brigadeState == ProtectingMirror)": false,
+            "refillingAtRefuge": true,
+            "tankEmpty": false
+          },
+          "selected": ["Refilling"],
+          "brigadeState": "RefillingMirror"
+        }, {
+          "atoms": {
+            "(brigadeState == ProtectingMirror)": true,
+            "refillingAtRefuge": true,
+            "tankEmpty": false
+          },
+          "selected": ["Refilling"],
+          "brigadeState": "RefillingMirror"
+        }, {
+          "atoms": {
+            "(brigadeState == ProtectingMirror)": false,
+            "refillingAtRefuge": false,
+            "tankEmpty": true
+          },
+          "selected": ["Refilling"],
+          "brigadeState": "RefillingMirror"
+        }, {
+          "atoms": {
+            "(brigadeState == ProtectingMirror)": true,
+            "refillingAtRefuge": false,
+            "tankEmpty": true
+          },
+          "selected": ["Refilling"],
+          "brigadeState": "RefillingMirror"
+        }, {
+          "atoms": {
+            "(brigadeState == ProtectingMirror)": false,
+            "refillingAtRefuge": true,
+            "tankEmpty": true
+          },
+          "selected": ["Refilling"],
+          "brigadeState": "RefillingMirror"
+        }, {
+          "atoms": {
+            "(brigadeState == ProtectingMirror)": true,
+            "refillingAtRefuge": true,
+            "tankEmpty": true
+          },
+          "selected": ["Refilling"],
+          "brigadeState": "RefillingMirror"
+        }]
+    }
+  },
+  "traitFacts": {},
+  "targetSize": {
+    "modules": 2,
+    "variables": 24,
+    "commands": 25,
+    "formulas": 1,
+    "traceLinks": 66
+  },
+  "countingConfigurations": {
+    "FireBrigade": {
+      "fullProduct": 81,
+      "locallyReachable": 23
+    }
+  },
+  "timing": {
+    "extract_ms": 103.026475,
+    "rules_ms": 27.326168,
+    "encode_ms": 49.074032,
+    "write_ms": 2.561522,
+    "transformation_total_ms": 181.988197,
+    "xmi_ms": 634.010562
+  },
+  "warnings": [],
+  "errors": []
+}

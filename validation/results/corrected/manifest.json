@@ -1,0 +1,7 @@
+{
+  "purpose": "Post-fix exploratory validation; StateOr cardinality fix",
+  "runs": 3000,
+  "seed": 20261102,
+  "started": "2026-11-03T02:13:19.869210+00:00",
+  "finished": "2026-11-03T02:13:47.318094+00:00"
+}

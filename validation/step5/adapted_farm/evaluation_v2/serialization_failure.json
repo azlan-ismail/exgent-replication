@@ -1,0 +1,7 @@
+{
+  "stage": "nominal comparison serialization",
+  "reason": "NumPy int64 row count not serializable by default JSON encoder",
+  "target_completed": true,
+  "reference_and_comparison_recomputed_on_resume": true,
+  "no_model_changes": true
+}

@@ -1,0 +1,91 @@
+{
+  "valid_contract_accepted": true,
+  "unsupported_contracts_rejected": [
+    {
+      "changed": "scope",
+      "rejected": true,
+      "errors": [
+        "scope: expected 'discrete_model', got 'source_runtime'"
+      ]
+    },
+    {
+      "changed": "state_composition",
+      "rejected": true,
+      "errors": [
+        "state_composition: expected 'flat', got 'nested'"
+      ]
+    },
+    {
+      "changed": "ensemble_count",
+      "rejected": true,
+      "errors": [
+        "ensemble_count: expected 1, got 2"
+      ]
+    },
+    {
+      "changed": "utility",
+      "rejected": true,
+      "errors": [
+        "utility: expected 'strictly_positive_additive', got 'signed_additive'"
+      ]
+    },
+    {
+      "changed": "selection",
+      "rejected": true,
+      "errors": [
+        "selection: expected 'stable_rank_then_id', got 'solver_unspecified'"
+      ]
+    },
+    {
+      "changed": "message_delay_periods",
+      "rejected": true,
+      "errors": [
+        "message_delay_periods: expected 0, got 1"
+      ]
+    },
+    {
+      "changed": "environment",
+      "rejected": true,
+      "errors": [
+        "environment: expected 'bounded_mean_preserving_integer_drift', got 'continuous_gaussian'"
+      ]
+    },
+    {
+      "changed": "noise",
+      "rejected": true,
+      "errors": [
+        "noise: expected 'rounding_only', got 'gaussian'"
+      ]
+    },
+    {
+      "changed": "budget_observation_phase",
+      "rejected": true,
+      "errors": [
+        "budget_observation_phase: expected 2, got 0"
+      ]
+    },
+    {
+      "changed": "comfort_observation_phase",
+      "rejected": true,
+      "errors": [
+        "comfort_observation_phase: expected 0, got 2"
+      ]
+    },
+    {
+      "changed": "reward_observation_phase",
+      "rejected": true,
+      "errors": [
+        "reward_observation_phase: expected 2, got 0"
+      ]
+    },
+    {
+      "changed": "claims_source_equivalence",
+      "rejected": true,
+      "errors": [
+        "Source equivalence is not established; claims_source_equivalence must be false"
+      ]
+    }
+  ],
+  "missing_fields_rejected": 12,
+  "property_boundary_regression": true
+}

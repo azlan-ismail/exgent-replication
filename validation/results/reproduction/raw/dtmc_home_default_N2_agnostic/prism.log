@@ -1,0 +1,128 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 18:24:09 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=5g
+Command line: prism -javamaxmem 5g -sparse /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_home_default_N2_agnostic/model.sm /workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_home_default_N2_agnostic/model.props
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_home_default_N2_agnostic/model.sm"...
+
+Type:        DTMC
+Modules:     Period Heater_1_heaterState Heater_1_temp Heater_1_occ Heater_2_heaterState Heater_2_temp Heater_2_occ
+Variables:   ph heaterState_1 temp_1 occ_1 heaterState_2 temp_2 occ_2
+Labels:      "over_budget" "all_comfortable"
+Rewards:     "energy" "discomfort"
+
+Parsing properties file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/results/reproduction/raw/dtmc_home_default_N2_agnostic/model.props"...
+
+4 properties:
+(1) P=? [ F<=72 "over_budget" ]
+(2) R{"energy"}=? [ C<=72 ]
+(3) R{"discomfort"}=? [ C<=72 ]
+(4) P=? [ F<=24 "all_comfortable" ]
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=72 "over_budget" ]
+
+Building model (engine:symbolic)...
+
+Warning: Update 2 of command 1 of module "Heater_1_heaterState" doesn't do anything ("true", line 64, column 335)
+
+Warning: Update 2 of command 1 of module "Heater_1_temp" doesn't do anything (line 71, column 787)
+
+Warning: Update 2 of command 1 of module "Heater_1_occ" doesn't do anything ("true", line 77, column 125)
+
+Warning: Update 2 of command 2 of module "Heater_1_occ" doesn't do anything ("true", line 78, column 123)
+
+Warning: Update 2 of command 1 of module "Heater_2_heaterState" doesn't do anything ("true", line 84, column 334)
+
+Warning: Update 2 of command 1 of module "Heater_2_temp" doesn't do anything (line 91, column 787)
+
+Warning: Update 2 of command 1 of module "Heater_2_occ" doesn't do anything ("true", line 97, column 125)
+
+Warning: Update 2 of command 2 of module "Heater_2_occ" doesn't do anything ("true", line 98, column 123)
+
+Computing reachable states...
+
+Reachability (BFS): 7 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+Time for model construction: 0.026 seconds.
+
+Type:        DTMC
+States:      7 (1 initial)
+Transitions: 7
+
+Transition matrix: 110 nodes (2 terminal), 7 minterms, vars: 16r/16c
+
+yes = 0, no = 7, maybe = 0
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.003 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"energy"}=? [ C<=72 ]
+
+Computing rewards...
+Engine: Sparse
+
+Building sparse matrix... [n=7, nnz=7, compact] [0.0 KB]
+Creating vector for rewards... [dist=2, compact] [0.0 KB]
+Allocating iteration vectors... [2 x 0.1 KB]
+TOTAL: [0.2 KB]
+
+Starting iterations...
+
+Iterative method: 72 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+Value in the initial state: 48.0
+
+Time for model checking: 0.001 seconds.
+
+Result: 48.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"discomfort"}=? [ C<=72 ]
+
+Computing rewards...
+Engine: Sparse
+
+Building sparse matrix... [n=7, nnz=7, compact] [0.0 KB]
+Creating vector for rewards... [dist=2, compact] [0.0 KB]
+Allocating iteration vectors... [2 x 0.1 KB]
+TOTAL: [0.2 KB]
+
+Starting iterations...
+
+Iterative method: 72 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+Value in the initial state: 24.0
+
+Time for model checking: 0.0 seconds.
+
+Result: 24.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=24 "all_comfortable" ]
+
+yes = 0, no = 7, maybe = 0
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.0 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Note: There were 8 warnings during computation.
+
+Picked up JAVA_TOOL_OPTIONS: 

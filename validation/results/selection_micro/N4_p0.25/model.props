@@ -1,0 +1,5 @@
+P=? [ X (((brigadeState_1=ProtectingMirror ? 1 : 0) + (brigadeState_2=ProtectingMirror ? 1 : 0) + (brigadeState_3=ProtectingMirror ? 1 : 0) + (brigadeState_4=ProtectingMirror ? 1 : 0))=0) ]
+P=? [ X (((brigadeState_1=ProtectingMirror ? 1 : 0) + (brigadeState_2=ProtectingMirror ? 1 : 0) + (brigadeState_3=ProtectingMirror ? 1 : 0) + (brigadeState_4=ProtectingMirror ? 1 : 0))=1) ]
+P=? [ X (((brigadeState_1=ProtectingMirror ? 1 : 0) + (brigadeState_2=ProtectingMirror ? 1 : 0) + (brigadeState_3=ProtectingMirror ? 1 : 0) + (brigadeState_4=ProtectingMirror ? 1 : 0))=2) ]
+P=? [ X (((brigadeState_1=ProtectingMirror ? 1 : 0) + (brigadeState_2=ProtectingMirror ? 1 : 0) + (brigadeState_3=ProtectingMirror ? 1 : 0) + (brigadeState_4=ProtectingMirror ? 1 : 0))=3) ]
+P=? [ X (((brigadeState_1=ProtectingMirror ? 1 : 0) + (brigadeState_2=ProtectingMirror ? 1 : 0) + (brigadeState_3=ProtectingMirror ? 1 : 0) + (brigadeState_4=ProtectingMirror ? 1 : 0))=4) ]

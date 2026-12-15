@@ -1,0 +1,214 @@
+{
+  "status": "DEVELOPMENT_CHECKS_PASS",
+  "scope": "generated target one-phase kernels and syntactic factor isolation; no TCOF runtime or whole-application equivalence claim",
+  "numeric_tolerance": 1e-12,
+  "assignment_kernels": [
+    {
+      "variant": "000",
+      "assignment_kernel_max_error": 0.0,
+      "seconds": 1.3765742890000183,
+      "states": 2,
+      "transitions": 2
+    },
+    {
+      "variant": "001",
+      "assignment_kernel_max_error": 0.0,
+      "seconds": 2.1702324689995294,
+      "states": 2,
+      "transitions": 2
+    },
+    {
+      "variant": "010",
+      "assignment_kernel_max_error": 0.0,
+      "seconds": 1.4836841200003619,
+      "states": 9,
+      "transitions": 16
+    },
+    {
+      "variant": "011",
+      "assignment_kernel_max_error": 0.0,
+      "seconds": 1.4411277290000726,
+      "states": 9,
+      "transitions": 16
+    },
+    {
+      "variant": "100",
+      "assignment_kernel_max_error": 0.0,
+      "seconds": 1.360058680000293,
+      "states": 2,
+      "transitions": 2
+    },
+    {
+      "variant": "101",
+      "assignment_kernel_max_error": 0.0,
+      "seconds": 1.46787849500015,
+      "states": 2,
+      "transitions": 2
+    },
+    {
+      "variant": "110",
+      "assignment_kernel_max_error": 0.0,
+      "seconds": 1.339794869999423,
+      "states": 9,
+      "transitions": 16
+    },
+    {
+      "variant": "111",
+      "assignment_kernel_max_error": 0.0,
+      "seconds": 1.5090518719998727,
+      "states": 9,
+      "transitions": 16
+    }
+  ],
+  "factor_isolation": [
+    {
+      "pair": [
+        "000",
+        "001"
+      ],
+      "factor": "P",
+      "changed_lines": 4,
+      "pass": true
+    },
+    {
+      "pair": [
+        "000",
+        "010"
+      ],
+      "factor": "D",
+      "changed_lines": 4,
+      "pass": true
+    },
+    {
+      "pair": [
+        "000",
+        "100"
+      ],
+      "factor": "T",
+      "changed_lines": 20,
+      "pass": true
+    },
+    {
+      "pair": [
+        "001",
+        "011"
+      ],
+      "factor": "D",
+      "changed_lines": 4,
+      "pass": true
+    },
+    {
+      "pair": [
+        "001",
+        "101"
+      ],
+      "factor": "T",
+      "changed_lines": 20,
+      "pass": true
+    },
+    {
+      "pair": [
+        "010",
+        "011"
+      ],
+      "factor": "P",
+      "changed_lines": 4,
+      "pass": true
+    },
+    {
+      "pair": [
+        "010",
+        "110"
+      ],
+      "factor": "T",
+      "changed_lines": 20,
+      "pass": true
+    },
+    {
+      "pair": [
+        "011",
+        "111"
+      ],
+      "factor": "T",
+      "changed_lines": 20,
+      "pass": true
+    },
+    {
+      "pair": [
+        "100",
+        "101"
+      ],
+      "factor": "P",
+      "changed_lines": 4,
+      "pass": true
+    },
+    {
+      "pair": [
+        "100",
+        "110"
+      ],
+      "factor": "D",
+      "changed_lines": 4,
+      "pass": true
+    },
+    {
+      "pair": [
+        "101",
+        "111"
+      ],
+      "factor": "D",
+      "changed_lines": 4,
+      "pass": true
+    },
+    {
+      "pair": [
+        "110",
+        "111"
+      ],
+      "factor": "P",
+      "changed_lines": 4,
+      "pass": true
+    }
+  ],
+  "travel_kernels": [
+    {
+      "variant": "011",
+      "travel_kernel_max_error": 2.220446049250313e-16,
+      "seconds": 1.5019849789996442,
+      "states": 33,
+      "transitions": 64
+    },
+    {
+      "variant": "111",
+      "travel_kernel_max_error": 2.220446049250313e-16,
+      "seconds": 1.5406656700006351,
+      "states": 33,
+      "transitions": 64
+    }
+  ],
+  "negative_controls": [
+    {
+      "factor": "T",
+      "matched_kernel_max_error": 0.0,
+      "scope": "one declared phase and initial state"
+    },
+    {
+      "factor": "D",
+      "matched_kernel_max_error": 0.0,
+      "scope": "one declared phase and initial state"
+    },
+    {
+      "factor": "P",
+      "matched_kernel_max_error": 0.0,
+      "scope": "one declared phase and initial state"
+    }
+  ],
+  "limitations": [
+    "author-defined controlled coordinate map",
+    "initial-state and absorbing-phase probe adapter",
+    "no independent supported case",
+    "no whole-horizon factorial probability results",
+    "no source runtime comparison",
+    "no XMI validation in this run"
+  ]
+}

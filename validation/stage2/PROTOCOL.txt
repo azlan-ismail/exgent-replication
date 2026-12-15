@@ -1,0 +1,7 @@
+Stage 2 protocol frozen before evaluation, 2026-11-03
+Baseline: a19a9f8b5164a182d53c24cb422535256fc08ed5 (Stage 1).
+Preserve baseline and Stage 1 results. Use Stage 1 corrected StateOr variant.
+1. Diagnose home: compare independent discrete-kernel Monte Carlo to generated DTMC, then change environmental noise, discretisation and selection policy separately. Fresh seeds 20261103 and 20261104; 20000 runs each for main configurations. Report Wilson 95% intervals for probabilities and normal mean intervals for rewards. Monte Carlo comparisons are diagnostic, not equivalence proofs.
+2. Compile pinned original ProtectScenario and dependencies; execute original callbacks/codec on a controlled external world with separate station/brigade models. No replacement of solver, callbacks or wire codec. Record any substituted connector/environment functions and compile limitations. Deterministic delivery/latency/loss cases first. Never label this a full RoboCup deployment.
+3. Document a restricted semantic contract and executable admission checks. Unsupported full source claims must fail closed. Distinguish exact finite-state target agreement, abstraction error and original-runtime conformance.
+4. Freeze implementation before held-out configurations and scalability checks; limit each PRISM run to 180 seconds, report timeouts. No claim of independent external case studies from parameter changes. Stop claims at failed gates; retain failed evidence.

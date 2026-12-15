@@ -1,0 +1,18 @@
+{
+  "status": "ALL_24_COMPARISONS_PASS",
+  "variants": 8,
+  "replicates_per_variant": 262144,
+  "total_trajectories": 2097152,
+  "periods_per_trajectory": 30,
+  "actual_TCOF_selection_configurations": 41472,
+  "actual_TCOF_component_resolution_truth_cases": 8,
+  "largest_estimate_target_difference": 0.0011833602171620328,
+  "simultaneous_confidence": 0.99,
+  "hoeffding_half_width": 0.0040208699324413375,
+  "largest_upper_discrepancy_bound": 0.00520423014960337,
+  "declared_absolute_tolerance": 0.01,
+  "assignment_invariant_violations": 0,
+  "scope": "Controlled finite single-fire abstraction with actual TCOF controller tables and independently coded stochastic environment; not the original full RCRS application",
+  "independent_case_admitted": false,
+  "script_sha256": "b74d6d03f7d28618e1deba364e4f9a6bfebd4b4890a5a0f86253f7094cee61ea"
+}

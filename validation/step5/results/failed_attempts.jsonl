@@ -1,0 +1,1 @@
+{"attempt":"second verification run after trace-label correction", "probe":"010", "status":"timeout", "limit_seconds":60, "note":"Initial full run passed; preserve this retry failure separately."}

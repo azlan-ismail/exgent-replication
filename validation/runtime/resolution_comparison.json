@@ -1,0 +1,557 @@
+{
+  "cases": 24,
+  "original_state_matches": 20,
+  "corrected_state_matches": 24,
+  "original_writeback_matches": 23,
+  "corrected_writeback_matches": 24,
+  "rows": [
+    {
+      "case": "fire",
+      "valuation": {
+        "(brigadeState == ProtectingMirror)": false,
+        "refillingAtRefuge": false,
+        "tankEmpty": false
+      },
+      "runtime_selected": [
+        "Idle"
+      ],
+      "runtime_writeback": "Idle",
+      "original_selected": [
+        "Idle"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Idle"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "fire",
+      "valuation": {
+        "(brigadeState == ProtectingMirror)": true,
+        "refillingAtRefuge": false,
+        "tankEmpty": false
+      },
+      "runtime_selected": [
+        "Protecting"
+      ],
+      "runtime_writeback": "Protecting",
+      "original_selected": [
+        "Protecting"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Protecting"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "fire",
+      "valuation": {
+        "(brigadeState == ProtectingMirror)": false,
+        "refillingAtRefuge": true,
+        "tankEmpty": false
+      },
+      "runtime_selected": [
+        "Refilling"
+      ],
+      "runtime_writeback": "Refilling",
+      "original_selected": [
+        "Refilling"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Refilling"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "fire",
+      "valuation": {
+        "(brigadeState == ProtectingMirror)": true,
+        "refillingAtRefuge": true,
+        "tankEmpty": false
+      },
+      "runtime_selected": [
+        "Refilling"
+      ],
+      "runtime_writeback": "Refilling",
+      "original_selected": [
+        "Protecting",
+        "Refilling"
+      ],
+      "original_state_match": false,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Refilling"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "fire",
+      "valuation": {
+        "(brigadeState == ProtectingMirror)": false,
+        "refillingAtRefuge": false,
+        "tankEmpty": true
+      },
+      "runtime_selected": [
+        "Refilling"
+      ],
+      "runtime_writeback": "Refilling",
+      "original_selected": [
+        "Refilling"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Refilling"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "fire",
+      "valuation": {
+        "(brigadeState == ProtectingMirror)": true,
+        "refillingAtRefuge": false,
+        "tankEmpty": true
+      },
+      "runtime_selected": [
+        "Refilling"
+      ],
+      "runtime_writeback": "Refilling",
+      "original_selected": [
+        "Protecting",
+        "Refilling"
+      ],
+      "original_state_match": false,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Refilling"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "fire",
+      "valuation": {
+        "(brigadeState == ProtectingMirror)": false,
+        "refillingAtRefuge": true,
+        "tankEmpty": true
+      },
+      "runtime_selected": [
+        "Refilling"
+      ],
+      "runtime_writeback": "Refilling",
+      "original_selected": [
+        "Refilling"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Refilling"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "fire",
+      "valuation": {
+        "(brigadeState == ProtectingMirror)": true,
+        "refillingAtRefuge": true,
+        "tankEmpty": true
+      },
+      "runtime_selected": [
+        "Refilling"
+      ],
+      "runtime_writeback": "Refilling",
+      "original_selected": [
+        "Protecting",
+        "Refilling"
+      ],
+      "original_state_match": false,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Refilling"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": false,
+        "comfortable": false,
+        "occupied": false,
+        "tooCold": false
+      },
+      "runtime_selected": [
+        "Standby"
+      ],
+      "runtime_writeback": "Standby",
+      "original_selected": [
+        "Standby"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Standby"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": true,
+        "comfortable": false,
+        "occupied": false,
+        "tooCold": false
+      },
+      "runtime_selected": [
+        "Heating"
+      ],
+      "runtime_writeback": "Heating",
+      "original_selected": [
+        "Heating"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Heating"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": false,
+        "comfortable": true,
+        "occupied": false,
+        "tooCold": false
+      },
+      "runtime_selected": [
+        "Standby"
+      ],
+      "runtime_writeback": "Standby",
+      "original_selected": [
+        "Standby"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Standby"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": true,
+        "comfortable": true,
+        "occupied": false,
+        "tooCold": false
+      },
+      "runtime_selected": [
+        "Standby"
+      ],
+      "runtime_writeback": "Standby",
+      "original_selected": [
+        "Standby"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Standby"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": false,
+        "comfortable": false,
+        "occupied": false,
+        "tooCold": true
+      },
+      "runtime_selected": [
+        "Eco"
+      ],
+      "runtime_writeback": "Eco",
+      "original_selected": [
+        "Eco"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Eco"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": true,
+        "comfortable": false,
+        "occupied": false,
+        "tooCold": true
+      },
+      "runtime_selected": [
+        "Eco"
+      ],
+      "runtime_writeback": "Eco",
+      "original_selected": [
+        "Heating",
+        "Eco"
+      ],
+      "original_state_match": false,
+      "original_writeback_match": false,
+      "corrected_selected": [
+        "Eco"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": false,
+        "comfortable": true,
+        "occupied": false,
+        "tooCold": true
+      },
+      "runtime_selected": [
+        "Eco"
+      ],
+      "runtime_writeback": "Eco",
+      "original_selected": [
+        "Eco"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Eco"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": true,
+        "comfortable": true,
+        "occupied": false,
+        "tooCold": true
+      },
+      "runtime_selected": [
+        "Eco"
+      ],
+      "runtime_writeback": "Eco",
+      "original_selected": [
+        "Eco"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Eco"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": false,
+        "comfortable": false,
+        "occupied": true,
+        "tooCold": false
+      },
+      "runtime_selected": [
+        "Standby"
+      ],
+      "runtime_writeback": "Standby",
+      "original_selected": [
+        "Standby"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Standby"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": true,
+        "comfortable": false,
+        "occupied": true,
+        "tooCold": false
+      },
+      "runtime_selected": [
+        "Heating"
+      ],
+      "runtime_writeback": "Heating",
+      "original_selected": [
+        "Heating"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Heating"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": false,
+        "comfortable": true,
+        "occupied": true,
+        "tooCold": false
+      },
+      "runtime_selected": [
+        "Standby"
+      ],
+      "runtime_writeback": "Standby",
+      "original_selected": [
+        "Standby"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Standby"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": true,
+        "comfortable": true,
+        "occupied": true,
+        "tooCold": false
+      },
+      "runtime_selected": [
+        "Standby"
+      ],
+      "runtime_writeback": "Standby",
+      "original_selected": [
+        "Standby"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Standby"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": false,
+        "comfortable": false,
+        "occupied": true,
+        "tooCold": true
+      },
+      "runtime_selected": [
+        "Standby"
+      ],
+      "runtime_writeback": "Standby",
+      "original_selected": [
+        "Standby"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Standby"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": true,
+        "comfortable": false,
+        "occupied": true,
+        "tooCold": true
+      },
+      "runtime_selected": [
+        "Heating"
+      ],
+      "runtime_writeback": "Heating",
+      "original_selected": [
+        "Heating"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Heating"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": false,
+        "comfortable": true,
+        "occupied": true,
+        "tooCold": true
+      },
+      "runtime_selected": [
+        "Standby"
+      ],
+      "runtime_writeback": "Standby",
+      "original_selected": [
+        "Standby"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Standby"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    },
+    {
+      "case": "home",
+      "valuation": {
+        "(heaterState == HeatingMirror)": true,
+        "comfortable": true,
+        "occupied": true,
+        "tooCold": true
+      },
+      "runtime_selected": [
+        "Standby"
+      ],
+      "runtime_writeback": "Standby",
+      "original_selected": [
+        "Standby"
+      ],
+      "original_state_match": true,
+      "original_writeback_match": true,
+      "corrected_selected": [
+        "Standby"
+      ],
+      "corrected_state_match": true,
+      "corrected_writeback_match": true
+    }
+  ]
+}

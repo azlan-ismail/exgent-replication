@@ -1,0 +1,128 @@
+PRISM
+=====
+
+Version: 4.9
+Date: Mon Nov 02 19:27:17 PST 2026
+Hostname: d0254f8e69cd
+Memory limits: cudd=1g, java(heap)=5g
+Command line: prism -javamaxmem 5g -sparse /workspace/scratch/be3c403dd1c4/exgent-work/validation/stage2/results/heldout/N1_DT1.5/model.sm /workspace/scratch/be3c403dd1c4/exgent-work/validation/stage2/results/heldout/N1_DT1.5/model.props
+
+Parsing PRISM model file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/stage2/results/heldout/N1_DT1.5/model.sm"...
+
+Type:        DTMC
+Modules:     Period Heater_1_heaterState Heater_1_temp Heater_1_occ
+Variables:   ph heaterState_1 temp_1 occ_1
+Labels:      "over_budget" "all_comfortable"
+Rewards:     "energy" "discomfort"
+
+Parsing properties file "/workspace/scratch/be3c403dd1c4/exgent-work/validation/stage2/results/heldout/N1_DT1.5/model.props"...
+
+4 properties:
+(1) P=? [ F<=72 (ph=2&"over_budget") ]
+(2) R{"energy"}=? [ C<=72 ]
+(3) R{"discomfort"}=? [ C<=72 ]
+(4) P=? [ F<=24 (ph=0&"all_comfortable") ]
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=72 (ph=2&"over_budget") ]
+
+Building model (engine:symbolic)...
+
+Warning: Update 2 of command 1 of module "Heater_1_heaterState" doesn't do anything ("true", line 51, column 160)
+
+Computing reachable states...
+
+Reachability (BFS): 15 iterations in 0.02 seconds (average 0.001333, setup 0.00)
+
+Time for model construction: 0.064 seconds.
+
+Type:        DTMC
+States:      48 (1 initial)
+Transitions: 81
+
+Transition matrix: 256 nodes (46 terminal), 81 minterms, vars: 9r/9c
+
+yes = 0, no = 48, maybe = 0
+
+Value in the initial state: 0.0
+
+Time for model checking: 0.006 seconds.
+
+Result: 0.0 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"energy"}=? [ C<=72 ]
+
+Computing rewards...
+Engine: Sparse
+
+Building sparse matrix... [n=48, nnz=81, compact] [0.7 KB]
+Creating vector for rewards... [dist=3, compact] [0.1 KB]
+Allocating iteration vectors... [2 x 0.4 KB]
+TOTAL: [1.6 KB]
+
+Starting iterations...
+
+Iterative method: 72 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+Value in the initial state: 13.347179322783607
+
+Time for model checking: 0.003 seconds.
+
+Result: 13.347179322783607 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: R{"discomfort"}=? [ C<=72 ]
+
+Computing rewards...
+Engine: Sparse
+
+Building sparse matrix... [n=48, nnz=81, compact] [0.7 KB]
+Creating vector for rewards... [dist=2, compact] [0.1 KB]
+Allocating iteration vectors... [2 x 0.4 KB]
+TOTAL: [1.6 KB]
+
+Starting iterations...
+
+Iterative method: 72 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+Value in the initial state: 2.316141473877821
+
+Time for model checking: 0.0 seconds.
+
+Result: 2.316141473877821 (exact floating point)
+
+---------------------------------------------------------------------
+
+Model checking: P=? [ F<=24 (ph=0&"all_comfortable") ]
+
+Prob0: 10 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+yes = 4, no = 0, maybe = 44
+
+Computing probabilities...
+Engine: Sparse
+
+Building sparse matrix... [n=48, nnz=77, compact] [0.7 KB]
+Creating vector for yes... [dist=2, compact] [0.1 KB]
+Allocating iteration vectors... [2 x 0.4 KB]
+TOTAL: [1.6 KB]
+
+Starting iterations...
+
+Iterative method: 24 iterations in 0.00 seconds (average 0.000000, setup 0.00)
+
+Value in the initial state: 0.9762677160125839
+
+Time for model checking: 0.003 seconds.
+
+Result: 0.9762677160125839 (exact floating point)
+
+---------------------------------------------------------------------
+
+Note: There was 1 warning during computation.
+
+Picked up JAVA_TOOL_OPTIONS: 

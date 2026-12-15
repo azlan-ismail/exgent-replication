@@ -1,0 +1,2 @@
+P=? [ X (((brigadeState_1=ProtectingMirror ? 1 : 0))=0) ]
+P=? [ X (((brigadeState_1=ProtectingMirror ? 1 : 0))=1) ]

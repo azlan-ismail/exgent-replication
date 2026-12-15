@@ -1,0 +1,14 @@
+{
+  "N": 2,
+  "DT": 1,
+  "sigma": 0.4,
+  "bounds": [
+    6,
+    36
+  ],
+  "thermal": "integrated Gaussian mass over nearest-point cells with clipped tails",
+  "control": "ExGenT Stage1 corrected StateOr target, original SmartHome extraction/specification",
+  "predicate_change": "point-temperature tooCold <18",
+  "traceability": "Original ExGenT report/XMI describes control baseline BEFORE Gaussian backend; it is not a validated XMI representation of this replacement",
+  "claims_general_automatic_translation": false
+}

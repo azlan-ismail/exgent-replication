@@ -1,0 +1,6 @@
+{
+  "elapsed_seconds": 1.3218103799990786,
+  "exit_code": 0,
+  "maximum_child_RSS_KiB": 114420,
+  "memory_scope": "Linux maximum child resident set; not simultaneous aggregate process-tree memory"
+}
